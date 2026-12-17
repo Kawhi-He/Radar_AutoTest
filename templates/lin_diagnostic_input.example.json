@@ -1,0 +1,27 @@
+{
+  "case_id": "LIN_SN_WRITE_LITERAL_NEGATIVE",
+  "goal": "Read any SN using prefix 62 F1, then match the user-specified literal 7F 22 after a write attempt; not proof of standard write rejection",
+  "preconditions": [
+    "ECU is powered and LIN wiring is ready",
+    "Operator has verified the intended non-FCT state externally",
+    "Disposable test ECU is approved for possible SN changes; 2E versus expected 7F 22 discrepancy is reviewed"
+  ],
+  "cleanup": "No automatic rollback. Operator handles uncertain state or unintended SN changes using an approved recovery plan",
+  "allowed_apis": ["run_steps"],
+  "nad": 111,
+  "timeout_s": 3.0,
+  "steps": [
+    {
+      "name": "Read and log the current arbitrary SN response",
+      "request_hex": "22 F1 00",
+      "expect": {"mode": "prefix", "value_hex": "62 F1"},
+      "save_as": "sn_response"
+    },
+    {
+      "name": "Attempt the approved SN write and check literal negative bytes",
+      "request_hex": "2E F1 00 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F 10 11 12 13 14 15 16",
+      "expect": {"mode": "contains", "value_hex": "7F 22"},
+      "save_as": "write_response"
+    }
+  ]
+}

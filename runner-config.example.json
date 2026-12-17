@@ -1,0 +1,16 @@
+{
+  "_comment": "两种执行模式：任务带 gitRepo/gitBranch/script（用例已配置自动化脚本）时，runner 把该仓库缓存到 repo_cache_dir 下并按 script 在该仓库目录执行，gitCommit 取该仓库 HEAD；任务未带 gitRepo 时回退本地模式，在 workdir 里 git pull 后执行 command。gitRepo/gitBranch/script 任一为空即视为未配置。repo_cache_dir 为按用例拉取脚本时的仓库缓存根目录，不存在会自动创建。projects 支持多项目：一个进程按顺序轮询各项目、任务串行执行；单项目也可只写 project 字符串（如 \"project\": \"fall\"）。注意 project 只能写单个字符串，多项目请用 projects 数组（把数组写进 project 会被当成非法项目名，服务端返回 400）。",
+  "_params": "系统参数三种用法任选：① 命令占位符 {project_key} {project_name} {project_code} {profile} {version} {platform} {customer} {variant} {category} {priority} {cat} {area} {run_id} {params_file}；② 环境变量 QA_PROJECT_KEY / QA_PROJECT_NAME / QA_PROJECT_CODE / QA_PROFILE / QA_VERSION / QA_VERSION_PLATFORM / QA_VERSION_CUSTOMER / QA_VARIANT / QA_VERSION_CATEGORY / QA_CASE_PRIORITY / QA_CASE_CAT / QA_CASE_AREA / QA_RUN_ID / QA_CASE_NO / QA_BASE_ID / QA_GIT_COMMIT / QA_PARAMS（完整 JSON）；③ 执行前自动写在工作目录的 qa_runtime_params.json（路径见 QA_PARAMS_FILE，含 runId/caseNo/caseName/baseId/gitCommit/params，不覆盖仓库里的 config.json）。",
+  "base_url": "https://qa-radar.example.com/app/app_xxxxxxxxxxx",
+  "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxx",
+  "projects": ["fall", "linkeda"],
+  "name": "雷达测试机-01",
+  "git_repo": "git@git.example.com:radar/fall-test-scripts.git",
+  "git_branch": "main",
+  "workdir": "D:/workspace/fall-test-scripts",
+  "command": "python run_case.py --case-no {case_no} --case-name \"{case_name}\" --base-id {base_id} --params {params_file} --project {project_key} --platform {platform} --version {version}",
+  "repo_cache_dir": "./repo-cache",
+  "poll_interval": 3,
+  "max_log_chars": 2000000,
+  "task_timeout_seconds": 900
+}

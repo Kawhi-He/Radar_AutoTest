@@ -1,0 +1,34 @@
+{
+  "device_index": 0,
+  "dll_dir": null,
+  "lin_channel": 0,
+  "lin_bitrate": 19200,
+  "diagnostic_timeout_ms": 1000,
+  "can_channel": 0,
+  "can_bitrate": 500000,
+  "can_termination": true,
+  "fct_mode_01_003": {
+    "timeout_ms": 5000,
+    "max_attempts": 5,
+    "settle_s": 0.3,
+    "nad": 111,
+    "request_id": 60,
+    "response_id": 61,
+    "separation_ms": 5,
+    "precheck_did_f100": true,
+    "raw_request_retries": 2,
+    "raw_response_wait_s": 1.2,
+    "raw_poll_interval_s": 0.015
+  },
+  "upgrade": {
+    "firmware_file": "D:\\Radar\\AM100AA_F_1.20_1.017.010_FR_BETA20261126\\APP.bin",
+    "send_id": 0,
+    "receive_id": 1,
+    "enhanced_checksum": true,
+    "frame_interval_ms": 10,
+    "node": 1,
+    "firmware_type": "APP",
+    "verify_intermediate": false,
+    "post_flash_wait_s": 300
+  }
+}

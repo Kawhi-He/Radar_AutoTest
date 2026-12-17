@@ -1,0 +1,29 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run FCT_Mode-01-001_1 hardware case",
+			"type": "shell",
+			"command": "& '${workspaceFolder}\\.venv-run\\Scripts\\python.exe' -m pytest 'tests/FCT_Mode-01-001_1.py' -v -s",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Validate LIN Skills offline",
+			"type": "shell",
+			"command": "& '${workspaceFolder}\\.venv-run\\Scripts\\python.exe' -m pytest unit_tests --offline -q -o addopts= --tb=short --junitxml=log/lin_skills_unit.xml",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "Run read-only LIN Skills demos",
+			"type": "shell",
+			"command": "& '${workspaceFolder}\\.venv-run\\Scripts\\python.exe' -m pytest tests/test_lin_skill_demo.py examples/generated/test_sn_stability.py -v -s --junitxml=log/lin_skills_hardware.xml",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

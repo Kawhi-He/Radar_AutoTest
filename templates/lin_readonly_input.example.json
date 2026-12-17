@@ -1,0 +1,14 @@
+{
+  "case_id": "LIN_SKILL_READONLY_SN",
+  "goal": "Read the current device SN twice and verify stable complete data",
+  "allowed_apis": ["lin.read_sn", "asserts.assert_equal"],
+  "preconditions": ["ECU is powered", "UTA0504 LIN wiring is ready"],
+  "nad": 111,
+  "timeout_s": 3.0,
+  "expected_sn_length": 23,
+  "require_stable_sn": true,
+  "allow_mode_change": false,
+  "allow_persistent_write": false,
+  "allow_upgrade": false,
+  "cleanup": "No state change; existing lin_bus fixture drains the queue"
+}
