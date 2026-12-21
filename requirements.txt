@@ -1,1 +1,2 @@
 pytest>=7,<10
+pyserial>=3.5,<4

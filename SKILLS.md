@@ -1,8 +1,11 @@
-# LIN Skill 公共契约
+# Hardware Skills 公共契约
 
-Author: Kawhi.He。核对日期：2026-12-15。
+Author: Kawhi.He。核对日期：2026-12-21。
 
 > 2026-12-15：运行策略实现与 VS Code 任务已同步，旧硬件/状态变更授权 CLI 已移除；硬件 fixture 默认连接真机，`--offline` 显式跳过，API 默认 `True` 并兼容显式 `False`。Validate LIN Skills offline：**232 passed in 29.46s，无警告**。本次未执行真机、未部署平台。
+
+> 2026-12-21：按附件改为 SUI-201 调试命令 `>>GetVal`；COM54 实测成功，获得电压/电流/功率/电量四项读数。此前通用 SCPI 指令错误，已移除。详见 [docs/ELECTRICAL_METER_SKILL.md](docs/ELECTRICAL_METER_SKILL.md)。
+> 2026-12-21：SUI-201 协议更新后离线 Skills 回归 **254 passed in 28.36s**，无失败。六个测量 API 均已在 COM54 实机调用；观测结果及限制见 [docs/ELECTRICAL_METER_SKILL.md](docs/ELECTRICAL_METER_SKILL.md)。
 
 ## 平台生成日志规则（2026-12-15）
 
@@ -12,7 +15,7 @@ Author: Kawhi.He。核对日期：2026-12-15。
 - 日志样式来自框架实现。平台知识库需更新本文、生成指南和日志规范，执行仓库同步同版本实现；只上传文档不能改变旧测试机的日志行为。
 - 硬件 fixture 默认连接真机；`--offline` 显式跳过硬件 fixture。执行前仍需人工审核、供电接线确认及单设备串行，不以 API 默认值代替风险审核。
 
-本文面向**看不到驱动源码**的 AI 用例生成系统；仅凭本文即可选择公开接口、理解结果与失败，并遵守硬件边界。实现依据是当前 [qa_skills/lin.py](qa_skills/lin.py)、[qa_skills/diagnostic.py](qa_skills/diagnostic.py)、[qa_skills/steps.py](qa_skills/steps.py)、[qa_skills/asserts.py](qa_skills/asserts.py)、[qa_skills/errors.py](qa_skills/errors.py) 和 [qa_skills/__init__.py](qa_skills/__init__.py)，不是历史规划中的能力清单。生成规则见 [docs/SKILL_GENERATOR_GUIDE.md](docs/SKILL_GENERATOR_GUIDE.md)。
+本文面向**看不到驱动源码**的 AI 用例生成系统；仅凭本文即可选择公开接口、理解结果与失败，并遵守硬件边界。实现依据是当前 [qa_skills/lin.py](qa_skills/lin.py)、[qa_skills/diagnostic.py](qa_skills/diagnostic.py)、[qa_skills/steps.py](qa_skills/steps.py)、[qa_skills/asserts.py](qa_skills/asserts.py)、[qa_skills/electrical_meter.py](qa_skills/electrical_meter.py)、[qa_skills/errors.py](qa_skills/errors.py) 和 [qa_skills/__init__.py](qa_skills/__init__.py)，不是历史规划中的能力清单。生成规则见 [docs/SKILL_GENERATOR_GUIDE.md](docs/SKILL_GENERATOR_GUIDE.md)。
 
 ## 1. 范围、导入与安全边界
 
@@ -26,7 +29,7 @@ from qa_skills import QaSkillError, asserts, lin, run_steps
 
 - 通用 `exchange`/`run_steps` 保留 `allow_state_change: bool` 兼容，默认 `True`，允许任意符合格式契约的 SID；显式 `False` 时限制非 `0x22` 请求，用于只读限制，**不是审批或权限系统**。默认允许不证明请求无风险或已获批准；写入及模式变更仍须人工审核。历史 mode API 不受该参数控制，不因此改变旧签名或旧行为。
 - 可通过公开 `lin.exchange` 传任意符合本契约的 UDS 请求，包括经审核的写 SN 和负响应字节匹配；不再因请求是写入/NRC 就一刀切 `UNSUPPORTED`。没有独立高层 `write_sn` API，也没有自动解释 NRC 或判断业务拒绝原因的功能。
-- **不支持** raw-frame 原始帧接口、自动电源、CAN、串口或完整刷机编排。即使其他工程层有入口，也不得绕过此契约；确实依赖这些未实现能力的需求反馈 `UNSUPPORTED`，不猜接口或写空壳。
+- 不支持 raw-frame 原始帧接口、自动电源、CAN、任意串口协议或完整刷机编排。独立例外是本契约第 5 节的 Electrical Meter Skill：只支持其列出的只读电流/电压查询，不得借此进行任意串口I/O。
 - 不允许生成系统直接导入驱动、构造裸帧、调用 `lin_bus.device`、自行打开/关闭会话，或直接调用 `lin_bus` 的通信方法。
 - 真机由人工供电并确认 LIN 接线。没有自动上电、断电、重启或掉电恢复功能。
 - 超时/失败不得触发重启、刷机、自动重复运行 pytest 或无限真机重试。先保留错误、停止当前流程并交人工处理。
@@ -520,3 +523,18 @@ def test_generated_readonly_sn(lin_bus, lab_config):
 完整规范见 [docs/TEST_LOGGING.md](docs/TEST_LOGGING.md)。日志由框架自动接入，生成用例只在**已批准的步骤**前使用 `print('Step: ...')`；不初始化日志、不伪造 TX/RX/PASS、不吞异常，不为日志新增设备动作或外层重试。保留现有 API 白名单、精确签名、批准 expected 与 actual 校验，缺失上下文不得猜填；禁止 dump 配置或复制 IMEI、SIM PUK 等敏感内容。
 
 日志按脚本 stem 归属，每个参数化 item 独立文件，函数/参数区别看 Node ID。snapshot 可能重复且不代表事件/硬件采样时间；最终结果须看全部 phase，teardown 失败仍 FAIL，SKIP 不算 PASS。Runner 尚无新增日志自动上传接口；本次离线回归通过不表示平台已部署或已获得真机结果。
+
+## 9. Electrical Meter Skill（只读电流/电压）
+
+硬件测量接口及协议边界见 [docs/ELECTRICAL_METER_SKILL.md](docs/ELECTRICAL_METER_SKILL.md)。本 Skill 用 SUI-201 明文调试命令 `>>GetVal` 只读取得一行 V/I/P/W 快照，不等于通用串口 API；不发送配置、寄存器写入或输出控制命令。
+
+| 操作 | 公开签名 | 返回 |
+|---|---|---|
+| 瞬时电流 | `read_current(electrical_meter: ElectricalMeter) -> MeterReading` | `value` 与 `unit="A"` |
+| 区间平均电流 | `average_current(electrical_meter, duration_s, *, sample_interval_s=0.1) -> MeterStatistics` | 平均、最小、最大、样本数、区间和单位 |
+| 瞬时电压 | `read_voltage(electrical_meter: ElectricalMeter) -> MeterReading` | `value` 与 `unit="V"` |
+| 区间平均电压 | `average_voltage(electrical_meter, duration_s, *, sample_interval_s=0.1) -> MeterStatistics` | 平均、最小、最大、样本数、区间和单位 |
+| 区间电流极值 | `current_extrema(electrical_meter, duration_s, *, sample_interval_s=0.1) -> MeterStatistics` | 读取 `minimum` / `maximum` 获取极小/极大值 |
+| 区间电压极值 | `voltage_extrema(electrical_meter, duration_s, *, sample_interval_s=0.1) -> MeterStatistics` | 读取 `minimum` / `maximum` 获取极小/极大值 |
+
+区间值是本机按间隔轮询得到的样本统计，非仪表内部连续采样统计；测量次数、采样精度受仪表响应速度、串口超时和调度影响。fixture 使用当前 Runner 任务的 `params.meterComPort`，缺失时失败且不从机器旧配置猜端口。用例使用独立 `electrical_meter` fixture，不依赖 LIN/UTA0504；`--offline` 显式跳过硬件 fixture。串口测量按附件中的 `>>GetVal` 协议并已在 COM54 实测六个公开 API。附件中的自定义帧和 Modbus RTU 寄存器接口未封装，不允许生成器据此增加写操作。任意其他串口协议仍 `UNSUPPORTED`。

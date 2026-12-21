@@ -1,6 +1,6 @@
 # LIN Skill 用例生成指南
 
-Author: Kawhi.He。核对日期：2026-12-15。
+Author: Kawhi.He。核对日期：2026-12-21。
 
 > 2026-12-15：运行策略实现与 VS Code 任务已同步，旧授权 CLI 已移除；Validate LIN Skills offline 完成 **232 passed in 29.46s，无警告**，真实模板及独立生成脚本已使用 fake 验证。本次未执行真机、未部署平台；发布知识包仍须绑定同版本实现快照。
 
@@ -31,10 +31,16 @@ Author: Kawhi.He。核对日期：2026-12-15。
 旧业务操作继续可用：lin.read_sn、lin.read_software_version、lin.read_hardware_version、
 lin.enter_fct_mode、lin.enter_customer_mode、asserts.assert_equal。
 
+电流计仅可使用 Electrical Meter Skill 公共操作：read_current、average_current、
+current_extrema、read_voltage、average_voltage、voltage_extrema；fixture 名为
+electrical_meter。参数从当前平台任务 params.meterComPort 读取。不得自行导入pyserial、
+打开串口或发送任意命令。设备协议为 SUI-201 调试读取：只发送附件定义的只读
+`>>GetVal` 命令；不生成 SCPI、Modbus 写寄存器或其他自定义帧。
+
 只能经公开 Skill 操作设备。使用框架 lin_bus，不调用其方法、不访问 lin_bus.device，
 不导入驱动/SDK/ctypes、不另开或关闭会话、不手写 LIN 原始帧。
 公开 lin.exchange 允许传符合契约的任意 UDS；经审核的写请求和负响应字节匹配不应一律拒绝。
-但不支持 raw-frame、电源、CAN、串口或完整刷机编排；这些未实现需求输出 UNSUPPORTED。
+但不支持 raw-frame、电源、CAN、任意串口协议或完整刷机编排。只读电流/电压测量可使用随附 ELECTRICAL_METER_SKILL.md 中明确列出的 Electrical Meter API；超出该契约的串口需求仍输出 UNSUPPORTED。
 
 通用请求只含 UDS bytes，不含 3C/3D PID、NAD、PCI 或填充，长度 1..4095。
 默认 nad=111、timeout_s=3.0 秒；NAD 为 0..255 真整数，预算为有限正数，拒绝 bool。
@@ -187,7 +193,7 @@ run_steps已输出Step和预期，不为补日志新增设备动作或外层重�
 
 ## 6. 生成、拒绝与交付审核
 
-1. 分类为通用诊断或兼容SN；确认每项动作均由公开Skill实现。任意UDS/写SN/负响应匹配不再自动判超界；raw-frame、电源、CAN、串口和完整刷机编排等缺能力才 `UNSUPPORTED`。
+1. 分类为通用诊断、兼容SN或 Electrical Meter Skill；确认每项动作均由公开Skill实现。任意UDS/写SN/负响应匹配不再自动判超界；raw-frame、电源、CAN、非该Skill列明的任意串口协议和完整刷机编排等缺能力才 `UNSUPPORTED`。电流计串口参数使用平台 `params.meterComPort`，只按附件发送 `>>GetVal`。
 2. 审核请求、预期/来源、匹配强度、NAD、预算、前后置风险和状态变更授权；缺少必要信息用 `NEEDS_INPUT`。前缀/包含字节成立不等于完整业务正确，不能用实测自证制造值。
 3. 选择profile并明确数据落地；通用模板及独立写SN示例使用API默认值，不读取授权CLI、不传allow_state_change；JSON不允许该字段，不承担运行策略。简单流程提供JSON即可复用统一种子，复杂流程生成仅使用公共接口的新脚本。
 4. 保留准备/正文/清理分区；不隐藏模式切换、重试或恢复动作。通用run_steps不自动清理，末尾恢复步骤不能保证执行；旧业务硬件版本须明确FCT准备及已批准的后置模式。

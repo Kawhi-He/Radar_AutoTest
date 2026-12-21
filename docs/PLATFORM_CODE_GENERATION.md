@@ -1,6 +1,6 @@
 # 平台自动生成测试代码：接入清单
 
-Author: Kawhi.He。文档契约更新日期：2026-12-15；历史验证日期保持不变。
+Author: Kawhi.He。文档契约更新日期：2026-12-21；历史验证日期保持不变。
 
 > 2026-12-15：运行策略实现与 VS Code 任务已同步，旧授权 CLI 已移除；Validate LIN Skills offline 完成 **232 passed in 29.46s，无警告**。本次未执行真机、未部署平台；本地离线通过不代表平台发布完成。
 
@@ -19,6 +19,7 @@ Author: Kawhi.He。文档契约更新日期：2026-12-15；历史验证日期保
 | 可选兼容 | [templates/lin_readonly_input.example.json](../templates/lin_readonly_input.example.json) | 旧SN profile需求示例，不可直接作为lab配置 |
 | 可选兼容 | [examples/generated/test_sn_stability.py](../examples/generated/test_sn_stability.py) | 已按旧文档生成的SN范例，不证明新通用路径通过 |
 | 按需 | [tests/test_platform_version.py](../tests/test_platform_version.py) | 无硬件读取平台测试版本的范例 |
+| 电流/电压测试 | [docs/ELECTRICAL_METER_SKILL.md](ELECTRICAL_METER_SKILL.md) | SUI-201只读 `>>GetVal` 查询、平台 `meterComPort` 参数及协议限制 |
 
 前三份文档与两份新通用模板组成推荐生成核心包，完整示例入口为 [examples/generated/test_lin_sn_write_negative.py](../examples/generated/test_lin_sn_write_negative.py)。无需向模型暴露驱动/SDK 源码、真实 Runner 配置、API key 或生产 SN。fixture 契约已在公共文档说明；执行端仍必须保留实际实现。历史盘点文档不是当前能力白名单。
 
@@ -42,7 +43,7 @@ Author: Kawhi.He。文档契约更新日期：2026-12-15；历史验证日期保
 
 `allow_state_change` 保留bool兼容，默认True允许任意符合契约的SID；显式False限制非0x22请求，仅用于只读限制，不是审批或权限系统。通用模板及独立写SN示例不读取授权CLI、不传该参数，使用默认值；JSON不允许该字段，schema不变，不承担运行策略。默认允许不代替人工风险审核，也不取消格式、超时与断言预检。负响应原样返回，NRC78不自动等最终响应；无自动请求重发，SDK读取0字节仅轮询RX，其他SDK异常失败，cooperative预算含drain/TX/RX、DLL不可抢占。旧业务API才保留最多两次共享预算/每轮窗口至多1.2s，不能混用。
 
-仅raw-frame、自动电源、CAN、串口及完整刷机编排等未实现能力返回 `UNSUPPORTED`；不能因是写SN、任意UDS或NRC字节匹配而一律拒绝。示例读22F100匹配prefix62F1，写2EF100+00..16共23字节数据匹配contains7F22，详见 [生成指南](SKILL_GENERATOR_GUIDE.md)：写请求需要人工风险审核及明确前后置计划，原始预期回显SID不符必须WARNING，不修正、不解释成标准写入拒绝。
+仅raw-frame、自动电源、CAN、任意串口协议及完整刷机编排等未实现能力返回 `UNSUPPORTED`；只读电流/电压测量限用 [Electrical Meter Skill](ELECTRICAL_METER_SKILL.md) 的 `>>GetVal` 公开API。平台任务须下发字符串参数 `params.meterComPort`（例如 `COM54`）。附件中的寄存器写入、改波特率/地址、清电量等不属于该Skill；生成器不得调用。不能因是写SN、任意UDS或NRC字节匹配而一律拒绝。示例读22F100匹配prefix62F1，写2EF100+00..16共23字节数据匹配contains7F22，详见 [生成指南](SKILL_GENERATOR_GUIDE.md)：写请求需要人工风险审核及明确前后置计划，原始预期回显SID不符必须WARNING，不修正、不解释成标准写入拒绝。
 
 ## 3. 平台版本与设备版本必须分开
 

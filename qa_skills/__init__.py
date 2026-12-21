@@ -1,6 +1,6 @@
-"""Supported public API for generated LIN tests. Author: Kawhi.He."""
+"""Supported public API for generated hardware tests. Author: Kawhi.He."""
 
-from . import asserts, lin
+from . import asserts, electrical_meter, lin
 from .asserts import assert_equal
 from .asserts import assert_response
 from .diagnostic import exchange
@@ -14,9 +14,25 @@ from .lin import (
     read_sn,
     read_software_version,
 )
+from .electrical_meter import (
+    ElectricalMeter,
+    MeterReading,
+    MeterSnapshot,
+    MeterStatistics,
+    average_current,
+    average_voltage,
+    current_extrema,
+    read_current,
+    read_voltage,
+    voltage_extrema,
+)
 
 __all__ = [
-    "lin", "asserts", "QaSkillError", "LinReading", "assert_equal",
+    "lin", "asserts", "electrical_meter", "QaSkillError", "LinReading",
+    "MeterReading", "MeterSnapshot", "MeterStatistics", "ElectricalMeter",
+    "read_current",
+    "average_current", "current_extrema", "read_voltage", "average_voltage",
+    "voltage_extrema", "assert_equal",
     "enter_customer_mode", "enter_fct_mode", "read_sn",
     "read_hardware_version", "read_software_version",
     "exchange", "assert_response", "run_steps",

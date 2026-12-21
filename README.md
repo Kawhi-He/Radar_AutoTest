@@ -3,6 +3,7 @@
 Windows 下基于 pytest、UTA0504 的雷达自动化测试框架，包含现有 FCT、LIN Skill、生成模板及离线单测。
 
 > 2026-12-15：运行策略实现与 VS Code 任务已同步，移除旧硬件/状态变更授权 CLI，硬件 fixture 默认连接真机，`--offline` 显式跳过；API 默认 `allow_state_change=True`，兼容显式 `False`。Validate LIN Skills offline 已完成 **232 passed in 29.46s，无警告**；本次未执行真机、未部署平台。
+> 2026-12-21：新增只读 SUI-201 Electrical Meter Skill；附件的 `>>GetVal` 命令已在 COM54 读取 V/I/P/W，并实测六个公开测量操作。此前试发的通用 SCPI 命令已认定为错误且移除。
 
 ## 新测试机部署
 
@@ -60,7 +61,7 @@ Windows 下基于 pytest、UTA0504 的雷达自动化测试框架，包含现有
 - 明确指定但不可读取/格式错误的参数会报错，不静默使用旧值；所有渠道都没有版本则断言失败。不写入示例版本，不修改设备配置，不打印完整参数或凭据。
 - 该用例只验证**平台测试版本参数可读且非空**，不读取 ECU 固件，也不证明 ECU 版本与平台一致。需人工核对日志与平台所选版本；运行结果以对应执行记录为准。
 
-## LIN Skill 与脚本生成系统
+## Skill 与脚本生成系统
 
 - [docs/PLATFORM_CODE_GENERATION.md](docs/PLATFORM_CODE_GENERATION.md)：平台接入资料清单、任务输入及版本核查方式。
 - [SKILLS.md](SKILLS.md)：公开API契约，含通用LIN诊断收发、字节匹配/数据驱动执行器和兼容旧业务API。
@@ -69,6 +70,7 @@ Windows 下基于 pytest、UTA0504 的雷达自动化测试框架，包含现有
 - [templates/lin_diagnostic_case.py](templates/lin_diagnostic_case.py)、[templates/lin_diagnostic_input.example.json](templates/lin_diagnostic_input.example.json)：新通用模板与输入示例；与上述三份文档组成推荐生成核心包。
 - [templates/lin_readonly_case.py](templates/lin_readonly_case.py)、[templates/lin_readonly_input.example.json](templates/lin_readonly_input.example.json)：保留的可选旧只读SN兼容模板，不自动转换为通用profile。
 - [docs/LIN_SKILL_VALIDATION.md](docs/LIN_SKILL_VALIDATION.md)：历史mock与真机范围，不代表新通用路径已验证。
+- [docs/ELECTRICAL_METER_SKILL.md](docs/ELECTRICAL_METER_SKILL.md)：通过平台参数传入电流计串口，使用 SUI-201 `>>GetVal` 只读瞬时值及区间统计；COM54 实机验证记录见文档。
 
 通用公开入口为 `lin.exchange(lin_bus, request: bytes, *, nad=111, timeout_s=3.0, allow_state_change=True) -> bytes`、`asserts.assert_response(actual, expected, *, mode="exact", mask=None, length=None, label="UDS response") -> None`、`qa_skills.run_steps(lin_bus, steps: list, *, nad=111, timeout_s=3.0, allow_state_change=True) -> dict`。请求只含UDS、不含3C/3D/NAD/PCI，长度1..4095bytes；自动SF最多6bytes，MF首帧5bytes/后续每帧最多6bytes。标准协议路径与003专用旧路径独立，不替换旧业务格式。
 

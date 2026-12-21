@@ -1,7 +1,5 @@
 from pathlib import Path
 
-import pytest
-
 pytest_plugins = ["pytester"]
 
 
@@ -117,3 +115,52 @@ def test_removed_options_are_not_registered():
     assert parser.options["--offline"]["action"] == "store_true"
     assert "--hardware" not in parser.options
     assert "--allow-lin-state-change" not in parser.options
+
+
+def test_meter_fixture_is_independent_and_closes_its_serial_session(pytester):
+    framework_root = Path(__file__).resolve().parents[1]
+    trace = pytester.path / "meter-trace.txt"
+    pytester.makeconftest(
+        f"""
+import importlib.util
+import sys
+from pathlib import Path
+sys.path.insert(0, {str(framework_root)!r})
+spec = importlib.util.spec_from_file_location(
+    'meter_plugin', {str(framework_root / 'conftest.py')!r})
+plugin = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(plugin)
+TRACE = Path({str(trace)!r})
+class FakeMeter:
+    def __init__(self, port, **kwargs):
+        with TRACE.open('a') as output: output.write('open:' + port + '\\n')
+    def close(self):
+        with TRACE.open('a') as output: output.write('close\\n')
+plugin.read_meter_com_port = lambda: 'COM54'
+plugin.ElectricalMeter = FakeMeter
+pytest_addoption = plugin.pytest_addoption
+pytest_configure = plugin.pytest_configure
+lab_config = plugin.lab_config
+electrical_meter = plugin.electrical_meter
+"""
+    )
+    pytester.makepyfile(
+        test_meter="""
+def test_meter_fixture(electrical_meter):
+    assert electrical_meter is not None
+"""
+    )
+    pytester.makeini("[pytest]\n")
+
+    result = pytester.runpytest_subprocess(
+        "--confcutdir", str(pytester.path), "test_meter.py", "-q"
+    )
+
+    result.assert_outcomes(passed=1)
+    assert trace.read_text().splitlines() == ["open:COM54", "close"]
+
+    result = pytester.runpytest_subprocess(
+        "--confcutdir", str(pytester.path), "test_meter.py", "--offline", "-q"
+    )
+    result.assert_outcomes(skipped=1)
+    assert trace.read_text().splitlines() == ["open:COM54", "close"]

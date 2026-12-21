@@ -10,8 +10,12 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 
 from GenaraApi import UTA0504
-from framework.runtime_params import read_test_version  # noqa: E402
+from framework.runtime_params import (  # noqa: E402
+    read_meter_com_port,
+    read_test_version,
+)
 from framework.session import DeviceSession
+from qa_skills.electrical_meter import ElectricalMeter  # noqa: E402
 
 pytest_plugins = ["framework.case_logging"]
 
@@ -89,3 +93,31 @@ def can_bus(device_session, lab_config):
             device_session.clear_can()
         else:
             logger.error("Skipping CAN buffer clear because device session is unhealthy")
+
+
+@pytest.fixture(scope="session")
+def electrical_meter(request, lab_config):
+    """Open a separate read-only meter session without creating a UTA0504.
+
+    Args:
+        request: Pytest request used to honor the explicit offline option.
+        lab_config: Optional local serial settings under electrical_meter.
+    Returns:
+        An open ElectricalMeter, closed when the session fixture ends.
+    Author: Kawhi.He.
+    """
+    if request.config.getoption("--offline"):
+        pytest.skip("Hardware tests are disabled by --offline")
+    port = read_meter_com_port()
+    settings = lab_config.get("electrical_meter", {})
+    if not isinstance(settings, dict):
+        raise ValueError("lab_config.electrical_meter must be a JSON object")
+    meter = ElectricalMeter(
+        port,
+        baudrate=settings.get("baudrate", 9600),
+        timeout_s=settings.get("timeout_s", 1.0),
+    )
+    try:
+        yield meter
+    finally:
+        meter.close()
