@@ -1,6 +1,6 @@
 # Hardware Skills 公共契约
 
-Author: Kawhi.He。核对日期：2026-12-21。
+Author: Kawhi.He。核对日期：2026-12-28。
 
 > 2026-12-15：运行策略实现与 VS Code 任务已同步，旧硬件/状态变更授权 CLI 已移除；硬件 fixture 默认连接真机，`--offline` 显式跳过，API 默认 `True` 并兼容显式 `False`。Validate LIN Skills offline：**232 passed in 29.46s，无警告**。本次未执行真机、未部署平台。
 
@@ -11,7 +11,7 @@ Author: Kawhi.He。核对日期：2026-12-21。
 
 - 每个 pytest item 仅生成一份精简主日志，无详细日志文件。
 - 主日志自动标记 `【STEP n】`、`【SEND】`、`【RECV】`、`【EXPECT】`、`【RESULT】` 并汇总阶段与失败原因。SEND/RECV 是完整 UDS 请求/重组响应，不是原始 LIN 帧或 ECU 已执行证明。
-- 生成用例复用 `lin.exchange` + `asserts.assert_response` 或 `run_steps`。前者每条操作前打印 `Step: <意图>`；后者已自动输出步骤，不再重复打印。不手写收发记录、不创建日志 handler、不生成第二份日志、不吞异常。
+- UDS 用例复用 `lin.exchange` + `asserts.assert_response` 或 `run_steps`；普通 LIN 帧用例复用 `lin.send_frame` / `lin.read_frame`，再用 `asserts.assert_response` 校验接收数据。前者每条操作前打印 `Step: <意图>`；`run_steps` 已自动输出步骤，不再重复打印。不手写收发记录、不创建日志 handler、不生成第二份日志、不吞异常。
 - 日志样式来自框架实现。平台知识库需更新本文、生成指南和日志规范，执行仓库同步同版本实现；只上传文档不能改变旧测试机的日志行为。
 - 硬件 fixture 默认连接真机；`--offline` 显式跳过硬件 fixture。执行前仍需人工审核、供电接线确认及单设备串行，不以 API 默认值代替风险审核。
 
@@ -25,12 +25,12 @@ Author: Kawhi.He。核对日期：2026-12-21。
 from qa_skills import QaSkillError, asserts, lin, run_steps
 ```
 
-通用诊断公开 `lin.exchange`、`asserts.assert_response`、`qa_skills.run_steps`（上述导入后写作 `run_steps`）；历史业务 API `lin.read_sn`、`lin.read_hardware_version`、`lin.read_software_version`、`lin.enter_customer_mode`、`lin.enter_fct_mode`、`asserts.assert_equal` 继续兼容。包根重导出同名函数，不增加设备能力。`LinReading` 和 `QaSkillError` 是公共数据类型与错误类型。
+通用诊断公开 `lin.exchange`、`asserts.assert_response`、`qa_skills.run_steps`（上述导入后写作 `run_steps`）；普通 LIN 单帧公开 `lin.send_frame` / `lin.read_frame`；历史业务 API `lin.read_sn`、`lin.read_hardware_version`、`lin.read_software_version`、`lin.enter_customer_mode`、`lin.enter_fct_mode`、`asserts.assert_equal` 继续兼容。包根重导出同名函数，不增加设备能力。`LinReading` 和 `QaSkillError` 是公共数据类型与错误类型。
 
 - 通用 `exchange`/`run_steps` 保留 `allow_state_change: bool` 兼容，默认 `True`，允许任意符合格式契约的 SID；显式 `False` 时限制非 `0x22` 请求，用于只读限制，**不是审批或权限系统**。默认允许不证明请求无风险或已获批准；写入及模式变更仍须人工审核。历史 mode API 不受该参数控制，不因此改变旧签名或旧行为。
 - 可通过公开 `lin.exchange` 传任意符合本契约的 UDS 请求，包括经审核的写 SN 和负响应字节匹配；不再因请求是写入/NRC 就一刀切 `UNSUPPORTED`。没有独立高层 `write_sn` API，也没有自动解释 NRC 或判断业务拒绝原因的功能。
-- 不支持 raw-frame 原始帧接口、自动电源、CAN、任意串口协议或完整刷机编排。独立例外是本契约第 5 节的 Electrical Meter Skill：只支持其列出的只读电流/电压查询，不得借此进行任意串口I/O。
-- 不允许生成系统直接导入驱动、构造裸帧、调用 `lin_bus.device`、自行打开/关闭会话，或直接调用 `lin_bus` 的通信方法。
+- 支持通过 `lin.send_frame` / `lin.read_frame` 发送或读取单个普通 LIN 数据帧；这是受约束的 Skill 接口，不等同于可自行构造 PID、校验和或 LIN break 的 raw-frame 注入，也不实现多帧业务调度/刷机编排。仍不支持自动电源、CAN 或任意串口协议。独立例外是本契约第 5 节的 Electrical Meter Skill：只支持其列出的只读电流/电压查询，不得借此进行任意串口I/O。
+- 不允许生成系统直接导入驱动、手工构造 LIN wire frame/PID/校验和、调用 `lin_bus.device`、自行打开/关闭会话，或直接调用 `lin_bus` 的通信方法。普通应用 payload 可按已审核步骤传给 `lin.send_frame`。
 - 真机由人工供电并确认 LIN 接线。没有自动上电、断电、重启或掉电恢复功能。
 - 超时/失败不得触发重启、刷机、自动重复运行 pytest 或无限真机重试。先保留错误、停止当前流程并交人工处理。
 
@@ -408,6 +408,40 @@ Python 相等不是强制类型相同，如 `1 == True`；需要类型校验时�
 按顺序对每步调用一次 exchange 并匹配；每条独立预算，首个失败立即停止，异常含步骤名及原异常链。**无自动清理、回滚、请求重发或变量替换**，`save_as` 结果不能插入后续 request。仅在匹配成功后保存完整 UDS bytes，全部成功才返回 `dict[str, bytes]`；没有 save_as 时返回空字典，失败不返回部分结果，也不证明先前动作被撤销。fixture 收尾仍按既有规则清队列/关闭，不恢复业务状态。
 
 每步自动打印 `Step:`、Expected UDS；exchange 输出实际响应，断言保留 expected/actual。如果预期以 7F 开头且第二字节不同于请求 SID，会打印 WARNING，但仍原样字节匹配，不自动纠正或将其解释成该请求的标准拒绝。完整示例与审核方式见 [生成指南](docs/SKILL_GENERATOR_GUIDE.md)。
+
+### 4.10 普通 LIN 单帧操作
+
+#### `lin.send_frame(lin_bus: object, frame_id: int, data: bytes, *, enhanced_checksum: bool = False) -> None`
+
+发送一个普通 LIN 帧，不进行 UDS NAD/PCI 封装，也不等待 ECU 响应。
+
+| 参数 | 约束与含义 |
+|---|---|
+| `lin_bus` | 框架管理且 healthy 的 LIN 会话；不直接操作其底层 device |
+| `frame_id` | 真整数 `0..63`，不接受 bool；传 6 位 frame ID，不传包含奇偶校验位的 PID。例如截图的 PID `D3` 对应 frame ID `0x13` |
+| `data` | `bytes`，长度 `1..8`；不接受 `bytearray` 或空数据 |
+| `enhanced_checksum` | 真 bool；默认 `False`（classic），为 `True` 时请求驱动使用 enhanced checksum |
+
+SDK 写调用正常返回时函数返回 `None`。这仅表示本地发送调用完成，不证明 ECU 收到、执行或回复。失败抛 `QaSkillError`；Skill 不自动重试。当前驱动由 SDK 根据 frame ID 生成 PID，并由 SDK 处理所选 checksum 类型；调用者不传 PID 或 checksum 字节。
+
+#### `lin.read_frame(lin_bus: object, frame_id: int, *, timeout_s: float = 1.0) -> bytes`
+
+在指定 frame ID 上轮询接收一个普通 LIN 帧。`frame_id` 遵循上表的 6 位整数规则；`timeout_s` 是有限正数秒且拒绝 bool。成功返回 payload 原始 `bytes`（不含 PID/checksum），有效长度 `1..8`。没有帧则在协作式预算耗尽后抛 `QaSkillError`；SDK 的 `LIN_EX_MasterRead` 返回码 `0` 视为“当前无帧”并继续轮询，其他 SDK 错误立即失败。SDK 原生调用不能被 Python 截断，因此不是硬实时截止。此函数不发送请求、不清理队列、不验证帧 checksum，也不判断数据业务含义；测试必须依据需求使用 `asserts.assert_response` / `asserts.assert_equal` 校验字节。
+
+#### 生成脚本范式与边界
+
+普通帧步骤不是 UDS，不能放入 `run_steps` 的 `request_hex`。生成 Python 测试时应从已审核步骤提取 frame ID、payload、checksum 模式和接收期望，调用公开 API；不得改用 `lin_bus.device.lin_write/lin_read`。例如截图发送步骤可表达为：
+
+```python
+print("Step: Send LIN frame ID 0x13 and verify response frame ID 0x14")
+lin.send_frame(
+    lin_bus, 0x13, bytes.fromhex("20 00 00 00 64 00 11"),
+    enhanced_checksum=True,
+)
+response = lin.read_frame(lin_bus, 0x14, timeout_s=1.0)
+```
+
+示例仅复现截图中明确的发送配置和接收帧 ID；截图未给出精确响应 payload 的完整判定位置/规则。生成器必须取得批准的 byte/bit 位置、掩码、长度及必要的等待时序后，再添加断言；不能只凭收到一帧就报告“投影灯亮/亮度电流正常”，也不能把接收超时自动重发发送帧。普通帧的 `assert_response` 只对 payload bytes 做匹配，不解释物理量、LIN PID 或 checksum。
 
 ## 5. 历史业务 API：可复制的只读端到端用例
 

@@ -3,6 +3,7 @@
 Author: Kawhi.He.
 """
 
+import logging
 import math
 import time
 from dataclasses import dataclass
@@ -13,9 +14,12 @@ from GenaraApi import GeneralMethods as _driver
 from .errors import QaSkillError
 from .diagnostic import exchange
 
+logger = logging.getLogger(__name__)
+
 __all__ = [
     "LinReading", "exchange", "read_sn", "read_software_version",
     "read_hardware_version", "enter_customer_mode", "enter_fct_mode",
+    "send_frame", "read_frame",
 ]
 
 
@@ -128,6 +132,113 @@ def _validate_inputs(
             )
     except Exception as exc:
         raise QaSkillError(_identity(lin_bus), action, str(exc)) from exc
+
+
+def _validate_frame_id(frame_id: int) -> None:
+    """Validate a six-bit LIN frame identifier.
+
+    Args:
+        frame_id: LIN frame ID before PID parity bits are added.
+    Returns:
+        None on success; raises ValueError for invalid identifiers.
+    Author: Kawhi.He.
+    """
+    if type(frame_id) is not int or not 0 <= frame_id <= 0x3F:
+        raise ValueError("frame_id must be an integer in 0..63")
+
+
+def send_frame(
+    lin_bus: object, frame_id: int, data: bytes, *,
+    enhanced_checksum: bool = False,
+) -> None:
+    """Send one ordinary LIN frame through the framework-owned session.
+
+    Args:
+        lin_bus: Existing framework-owned LIN session.
+        frame_id: Six-bit frame ID (0..63), not the parity-protected PID.
+        data: LIN payload bytes, with a length from 1 through 8.
+        enhanced_checksum: Whether to request enhanced checksum; default False.
+    Returns:
+        None after the native write succeeds; this does not prove ECU response.
+        Raises QaSkillError for invalid input, session or transport failures.
+    Author: Kawhi.He.
+    """
+    action = "send_frame"
+    try:
+        _validate_frame_id(frame_id)
+        if not isinstance(data, bytes) or not 1 <= len(data) <= 8:
+            raise ValueError("data must be bytes with length 1..8")
+        if type(enhanced_checksum) is not bool:
+            raise ValueError("enhanced_checksum must be a boolean")
+        lin_bus.require_healthy()
+        logger.info(
+            "LIN ordinary TX frame_id=0x%02X data=%s checksum=%s",
+            frame_id, data.hex(" ").upper(),
+            "enhanced" if enhanced_checksum else "classic",
+        )
+        lin_bus.device.lin_write(
+            lin_bus.lin_channel, frame_id, data,
+            enhanced_checksum=enhanced_checksum,
+        )
+    except Exception as exc:
+        raise QaSkillError(_identity(lin_bus), action, str(exc)) from exc
+
+
+def read_frame(
+    lin_bus: object, frame_id: int, *, timeout_s: float = 1.0,
+) -> bytes:
+    """Poll for one ordinary LIN frame without retransmitting any request.
+
+    Args:
+        lin_bus: Existing framework-owned LIN session.
+        frame_id: Six-bit LIN frame ID (0..63), not the protected PID.
+        timeout_s: Finite positive cooperative receive budget in seconds.
+    Returns:
+        Received payload bytes, excluding PID and checksum.
+        Raises QaSkillError when invalid, transport-failed or no frame arrives.
+    Author: Kawhi.He.
+    """
+    action = "read_frame"
+    started = time.monotonic()
+    try:
+        _validate_frame_id(frame_id)
+        if (
+            isinstance(timeout_s, bool)
+            or not isinstance(timeout_s, (int, float))
+            or not math.isfinite(timeout_s) or timeout_s <= 0
+        ):
+            raise ValueError(
+                "timeout_s must be a finite positive number of seconds"
+            )
+        lin_bus.require_healthy()
+        deadline = started + timeout_s
+        while time.monotonic() < deadline:
+            try:
+                data = lin_bus.device.lin_read(lin_bus.lin_channel, frame_id)
+            except _driver.ToomossError as exc:
+                if exc.operation != "LIN_EX_MasterRead" or exc.code != 0:
+                    raise
+                data = b""
+            if time.monotonic() >= deadline:
+                break
+            if data:
+                if not isinstance(data, bytes) or len(data) > 8:
+                    raise ValueError(
+                        "received LIN payload must contain 1..8 bytes"
+                    )
+                logger.info(
+                    "LIN ordinary RX frame_id=0x%02X data=%s",
+                    frame_id, data.hex(" ").upper(),
+                )
+                return data
+            time.sleep(min(0.015, max(0.0, deadline - time.monotonic())))
+        raise TimeoutError("no LIN frame received within timeout budget")
+    except Exception as exc:
+        elapsed_s = time.monotonic() - started
+        raise QaSkillError(
+            _identity(lin_bus), action,
+            f"{exc}; elapsed_s={elapsed_s:.3f}; timeout_s={timeout_s!r}",
+        ) from exc
 
 
 def _read(

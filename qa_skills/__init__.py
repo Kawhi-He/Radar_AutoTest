@@ -10,9 +10,11 @@ from .lin import (
     LinReading,
     enter_customer_mode,
     enter_fct_mode,
+    read_frame,
     read_hardware_version,
     read_sn,
     read_software_version,
+    send_frame,
 )
 from .electrical_meter import (
     ElectricalMeter,
@@ -35,5 +37,6 @@ __all__ = [
     "voltage_extrema", "assert_equal",
     "enter_customer_mode", "enter_fct_mode", "read_sn",
     "read_hardware_version", "read_software_version",
+    "send_frame", "read_frame",
     "exchange", "assert_response", "run_steps",
 ]

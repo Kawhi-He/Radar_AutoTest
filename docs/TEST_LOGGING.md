@@ -191,7 +191,7 @@ RuntimeError: device cleanup failed
 
 **日志由插件自动接入；只为尚未由执行器输出的获批准步骤增加 `print('Step: ...')`，不为日志增加设备动作、不修改批准预期、不初始化日志、不吞异常。** 通用 `run_steps` 已自动打印步骤及预期，exchange与断言提供actual；不重复拼日志假冒硬件I/O。
 
-通用模板及独立写SN示例不读取授权CLI、不传 `allow_state_change`，使用API默认True，允许任意符合契约的SID。Python API保留bool兼容，显式False限制非0x22请求，用于只读限制而非审批；JSON不允许该字段，schema不变，不承担运行策略。硬件fixture默认连接真机，`--offline` 显式跳过；仍须人工供电接线、风险审核和单设备串行。请求只含UDS、不含3C/3D/NAD/PCI，使用自动SF（最多6bytes）或MF（FF5bytes、CF最多6bytes）；不是raw-frame或自动电源/CAN/串口/完整刷机接口。日志规范及API默认值不授权任何新状态变更。
+通用模板及独立写SN示例不读取授权CLI、不传 `allow_state_change`，使用API默认True，允许任意符合契约的SID。Python API保留bool兼容，显式False限制非0x22请求，用于只读限制而非审批；JSON不允许该字段，schema不变，不承担运行策略。硬件fixture默认连接真机，`--offline` 显式跳过；仍须人工供电接线、风险审核和单设备串行。UDS请求只含UDS、不含3C/3D/NAD/PCI，使用自动SF（最多6bytes）或MF（FF5bytes、CF最多6bytes）；该路径不是raw-frame。普通LIN帧须经 `lin.send_frame` / `lin.read_frame`，日志使用底层驱动的 LIN TX/RX 记录，不能把帧payload标成UDS或把调用成功写成ECU通过。仍无任意raw-frame注入、自动电源/CAN/串口或完整刷机接口。日志规范及API默认值不授权任何新状态变更。
 
 `run_steps` 全量预检后才由执行器I/O（不覆盖fixture前置连接/清队列），每条独立预算、失败即停，无自动清理/回滚/变量替换。不得在日志中声称末尾恢复步骤必定运行或设备已恢复；获批的额外清理也必须以实际结果为准。标准协议与旧003专用路径独立，不能以日志格式相同声称已验证路径等价。
 

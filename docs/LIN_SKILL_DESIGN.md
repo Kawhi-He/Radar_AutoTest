@@ -4,11 +4,13 @@ Author: Kawhi.He。范围采用用户明确缩小后的 LIN + demo + 生成模�
 
 > 下文保留最初薄封装设计基线；其中“本轮”指旧 LIN-only 交付，不是现行能力限制。当前通用诊断与运行契约以 [SKILLS.md](../SKILLS.md) 为准。2026-12-15 文档同步：硬件 fixture 默认连接真机，`--offline` 显式跳过；纯 `unit_tests` 无需开关仍 fake/mock 无真机。无参数 pytest 会收集业务硬件测试，须指定目标文件；离线使用 `pytest unit_tests -q -o addopts=`，可追加 `--offline`。
 
+现行补充：普通 LIN 单帧可通过 `lin.send_frame` / `lin.read_frame` 受控发送和接收，普通帧不再整体视为 UNSUPPORTED；任意 raw-frame 注入、LIN break 及其余未实现能力仍不支持。完整参数契约见 [SKILLS.md](../SKILLS.md) 第 4.10 节。
+
 ## 现行通用诊断补充
 
 - `lin.exchange` / `run_steps` 保留 `allow_state_change: bool` 兼容，默认 True 允许任意符合契约的 SID；显式 False 限制非0x22请求，用于只读限制，不是审批。
 - 通用模板及独立写SN示例不读取授权CLI、不传该参数，使用默认值。JSON 不允许 `allow_state_change` 字段，schema不变，不承担运行策略。
-- 人工供电接线、风险审核、单设备串行和格式/超时/断言全量预检不变；默认允许不代替人工审核。无raw-frame、自动电源/CAN/串口或完整刷机编排能力。
+- 人工供电接线、风险审核、单设备串行和格式/超时/断言全量预检不变；默认允许不代替人工审核。无任意raw-frame注入、LIN break、自动电源/CAN/串口或完整刷机编排能力。
 - 2026-12-15：运行策略实现与 VS Code 任务已同步，旧授权 CLI 已移除；Validate LIN Skills offline 完成 **232 passed in 29.46s，无警告**。fake 集成覆盖默认连接与离线无设备构造/无 I/O，直接 API 的默认允许及 False 限制、真实模板与独立脚本均已离线验证；本次未执行真机、未部署平台。
 
 ## 公共 API 面
@@ -31,7 +33,7 @@ Author: Kawhi.He。范围采用用户明确缩小后的 LIN + demo + 生成模�
 - QaSkillError(RuntimeError)：device / action / reason 均为 str，底层异常通过 raise ... from ... 保留。
 - 公共操作失败抛 QaSkillError；成功无返回值的模式切换/断言返回 None，这不属于失败哨兵。
 - fixture 连接/清理保持旧行为，其异常发生在 Skill 之外，不能承诺也转换为 QaSkillError。
-- 旧设计基线未暴露原始帧、任意 UDS、异常长度请求、写 SN 或刷机；现行通用接口允许符合契约的任意 UDS/写SN/负响应字节匹配，不应一律标记 UNSUPPORTED。未实现的raw-frame、电源/CAN/串口与完整刷机编排仍反馈 UNSUPPORTED，不猜接口。
+- 旧设计基线未暴露原始帧、任意 UDS、异常长度请求、写 SN 或刷机；现行通用接口允许符合契约的任意 UDS/写SN/负响应字节匹配，普通 LIN 单帧也有受控公开API，不应一律标记 UNSUPPORTED。未实现的任意 raw-frame 注入、LIN break、电源/CAN/串口与完整刷机编排仍反馈 UNSUPPORTED，不猜接口。
 
 ## 复用与兼容
 
