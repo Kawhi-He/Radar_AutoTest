@@ -12,16 +12,19 @@ from qa_skills import asserts, lin
 
 @pytest.mark.hardware
 @pytest.mark.lin
-def test(lin_bus):
+def test(lin_bus, lin_activation=None):
     """Execute the user's three steps without an external case JSON.
 
     Args:
         lin_bus: Framework-owned LIN session, using the configured channel.
+        lin_activation: Completed 10-second activation warm-up; remains active
+            through the test.
     Returns:
         None on matching responses; raises QaSkillError on any failure.
         Matching 7F 22 is not proof that the 2E request was rejected.
     Author: Kawhi.He.
     """
+    del lin_activation  # Fixture setup is the intended activation behavior.
     # TEST SETUP: The operator prepares the bench before running this case.
     nad = 0x6F
     timeout_s = 3.0

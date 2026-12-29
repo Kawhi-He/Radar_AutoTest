@@ -6,6 +6,7 @@ Author: Kawhi.He.
 import logging
 import math
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Optional
 
@@ -19,7 +20,7 @@ logger = logging.getLogger(__name__)
 __all__ = [
     "LinReading", "exchange", "read_sn", "read_software_version",
     "read_hardware_version", "enter_customer_mode", "enter_fct_mode",
-    "send_frame", "read_frame",
+    "send_frame", "read_frame", "keep_active",
 ]
 
 
@@ -176,10 +177,14 @@ def send_frame(
             frame_id, data.hex(" ").upper(),
             "enhanced" if enhanced_checksum else "classic",
         )
-        lin_bus.device.lin_write(
-            lin_bus.lin_channel, frame_id, data,
-            enhanced_checksum=enhanced_checksum,
-        )
+        writer = getattr(lin_bus, "write_lin", None)
+        if writer is None:
+            lin_bus.device.lin_write(
+                lin_bus.lin_channel, frame_id, data,
+                enhanced_checksum=enhanced_checksum,
+            )
+        else:
+            writer(frame_id, data, enhanced_checksum=enhanced_checksum)
     except Exception as exc:
         raise QaSkillError(_identity(lin_bus), action, str(exc)) from exc
 
@@ -214,7 +219,11 @@ def read_frame(
         deadline = started + timeout_s
         while time.monotonic() < deadline:
             try:
-                data = lin_bus.device.lin_read(lin_bus.lin_channel, frame_id)
+                reader = getattr(lin_bus, "read_lin", None)
+                data = (
+                    reader(frame_id) if reader is not None
+                    else lin_bus.device.lin_read(lin_bus.lin_channel, frame_id)
+                )
             except _driver.ToomossError as exc:
                 if exc.operation != "LIN_EX_MasterRead" or exc.code != 0:
                     raise
@@ -239,6 +248,36 @@ def read_frame(
             _identity(lin_bus), action,
             f"{exc}; elapsed_s={elapsed_s:.3f}; timeout_s={timeout_s!r}",
         ) from exc
+
+
+@contextmanager
+def keep_active(
+    lin_bus: object, frames, *, interval_s: float = None,
+    cycle_interval_s: float = None,
+):
+    """Send a repeating activation schedule while the caller runs a test.
+
+    Args:
+        lin_bus: Framework-owned LIN session.
+        frames: Ordered write pairs (frame_id, payload), explicit write
+            tuples ("write", frame_id, payload[, enhanced_checksum]), or
+            read tuples ("read", frame_id). Read results are discarded.
+            IDs 0x3C and 0x3D are reserved for diagnostic traffic.
+        interval_s: Delay between successive operations; legacy behavior.
+        cycle_interval_s: Start-to-start period for the entire frame schedule.
+    Returns:
+        A context in which the activation frames are sent by a background
+        worker; the worker is stopped and joined on context exit.
+    Raises:
+        ValueError: For an invalid schedule or interval.
+        RuntimeError: If a keepalive frame write fails.
+    Author: Kawhi.He.
+    """
+    with lin_bus.keep_lin_active(
+        frames, interval_s=interval_s,
+        cycle_interval_s=cycle_interval_s,
+    ):
+        yield
 
 
 def _read(

@@ -3,9 +3,13 @@
 Author: Kawhi.He. No native driver or hardware is used.
 """
 
+import threading
+import time
+
 import pytest
 
 from framework.session import DeviceSession
+from framework.kick_lin_activation import KICK_LIN_NORMAL_SCHEDULE
 from GenaraApi import GeneralMethods as gm
 from qa_skills import QaSkillError, lin
 
@@ -74,14 +78,14 @@ def make_bus(received=()):
     return bus
 
 
-def test_send_screenshot_frame_with_enhanced_checksum():
+def test_send_frame_with_enhanced_checksum():
     bus = make_bus()
     lin.send_frame(
-        bus, 0x13, bytes.fromhex("20 00 00 00 64 00 11"),
+        bus, 0x13, bytes.fromhex("20 00 00 00 00 00 00 11"),
         enhanced_checksum=True,
     )
     assert bus.device.sent == [
-        (2, 0x13, bytes.fromhex("20 00 00 00 64 00 11"), True)
+        (2, 0x13, bytes.fromhex("20 00 00 00 00 00 00 11"), True)
     ]
 
 
@@ -162,3 +166,181 @@ def test_unhealthy_bus_rejects_send_without_io():
     with pytest.raises(QaSkillError, match="not available"):
         lin.send_frame(bus, 0x13, b"\x20")
     assert bus.device.sent == []
+
+
+def test_keepalive_continues_during_diagnostic_exchange_without_rx_mixup():
+    class KeepaliveDevice(FakeFrameDevice):
+        def __init__(self):
+            super().__init__()
+            self.keepalive_count = 0
+            self.first_keepalive = threading.Event()
+            self.first_scheduled_read = threading.Event()
+
+        def receive_lin(self, channel, max_frames=100):
+            del channel, max_frames
+            return []
+
+        def lin_write(
+            self, channel, frame_id, data, *, enhanced_checksum=False
+        ):
+            super().lin_write(
+                channel, frame_id, data,
+                enhanced_checksum=enhanced_checksum,
+            )
+            if frame_id == 0x14:
+                self.keepalive_count += 1
+                self.first_keepalive.set()
+
+        def lin_read(self, channel, frame_id):
+            self.read_ids.append((channel, frame_id))
+            if frame_id == 0x15:
+                self.first_scheduled_read.set()
+                return bytes.fromhex("AA BB CC DD EE FF 00 11")
+            if frame_id != 0x3D:
+                raise AssertionError(
+                    "unexpected LIN read frame ID"
+                )
+            if self.keepalive_count < 3:
+                raise gm.ToomossError("LIN_EX_MasterRead", 0)
+            return bytes.fromhex("6F 03 62 F1 00 FF FF FF")
+
+    device = KeepaliveDevice()
+    bus = DeviceSession(device, lin_channel=2)
+    bus.connected = True
+
+    with lin.keep_active(
+        bus, [
+            ("read", 0x15),
+            (0x14, bytes.fromhex("00 FF FF FF FF FF FF")),
+        ],
+        interval_s=0.005,
+    ):
+        assert device.first_keepalive.wait(timeout=1.0)
+        assert device.first_scheduled_read.wait(timeout=1.0)
+        response = lin.exchange(bus, bytes.fromhex("22 F1 00"), timeout_s=1.0)
+
+    assert response == bytes.fromhex("62 F1 00")
+    assert device.keepalive_count >= 3
+    assert (2, 0x15) in device.read_ids
+    assert (2, 0x3D) in device.read_ids
+    assert any(frame_id == 0x14 for _, frame_id, _, _ in device.sent)
+
+
+def test_keepalive_repeats_complete_schedule_on_cycle_period():
+    class CycleDevice(FakeFrameDevice):
+        def __init__(self):
+            super().__init__()
+            self.enough_writes = threading.Event()
+            self.write_times = []
+
+        def lin_write(
+            self, channel, frame_id, data, *, enhanced_checksum=False
+        ):
+            super().lin_write(
+                channel, frame_id, data,
+                enhanced_checksum=enhanced_checksum,
+            )
+            self.write_times.append(time.monotonic())
+            if len(self.sent) >= 4:
+                self.enough_writes.set()
+
+    device = CycleDevice()
+    bus = DeviceSession(device, lin_channel=2)
+    bus.connected = True
+    frames = [(0x14, b"\x01"), (0x15, b"\x02")]
+
+    with lin.keep_active(bus, frames, cycle_interval_s=0.05):
+        assert device.enough_writes.wait(timeout=1.0)
+
+    assert [frame_id for _, frame_id, _, _ in device.sent[:4]] == [
+        0x14, 0x15, 0x14, 0x15,
+    ]
+    cycle_gap = device.write_times[2] - device.write_times[0]
+    assert 0.04 <= cycle_gap < 0.5
+    first_cycle = device.sent[0]
+    assert first_cycle[2] == b"\x01"
+
+
+@pytest.mark.parametrize("kwargs", [
+    {},
+    {"interval_s": 0.01, "cycle_interval_s": 0.01},
+])
+def test_keepalive_requires_exactly_one_interval_mode(kwargs):
+    bus = make_bus()
+    with pytest.raises(ValueError, match="exactly one"):
+        with lin.keep_active(bus, [(0x14, b"\x00")], **kwargs):
+            pytest.fail("invalid interval selection must not start")
+
+
+@pytest.mark.parametrize("frames,interval_s", [
+    ([], 0.01),
+    ([(0x3C, b"\x00")], 0.01),
+    ([(0x3D, b"\x00")], 0.01),
+    ([(0x14, b"\x00")], 0),
+    ([(0x14, bytes(9))], 0.01),
+])
+def test_keepalive_rejects_invalid_schedule(frames, interval_s):
+    bus = make_bus()
+    with pytest.raises(ValueError):
+        with lin.keep_active(bus, frames, interval_s=interval_s):
+            pytest.fail("invalid keepalive schedule must not start")
+
+
+def test_keepalive_reserved_read_id_cannot_be_read_by_foreground():
+    bus = make_bus()
+    with lin.keep_active(bus, [("read", 0x15)], interval_s=0.01):
+        with pytest.raises(QaSkillError, match="polled by keepalive"):
+            lin.read_frame(bus, 0x15, timeout_s=0.1)
+    assert bus.healthy
+
+
+def test_kick_activation_uses_lcf_normal_schedule_with_detection_on():
+    class ScheduleDevice(FakeFrameDevice):
+        def __init__(self):
+            super().__init__()
+            self.operations = []
+            self.schedule_complete = threading.Event()
+
+        def lin_write(
+            self, channel, frame_id, data, *, enhanced_checksum=False
+        ):
+            super().lin_write(
+                channel, frame_id, data,
+                enhanced_checksum=enhanced_checksum,
+            )
+            self.operations.append(("write", frame_id))
+            if len(self.operations) == 6:
+                self.schedule_complete.set()
+
+        def lin_read(self, channel, frame_id):
+            self.read_ids.append((channel, frame_id))
+            self.operations.append(("read", frame_id))
+            if len(self.operations) == 6:
+                self.schedule_complete.set()
+            if frame_id == 0x14:
+                return bytes.fromhex("00 FF FF FF FF FF FF FF")
+            raise gm.ToomossError("LIN_EX_MasterRead", 0)
+
+    device = ScheduleDevice()
+    bus = DeviceSession(device, lin_channel=2)
+    bus.connected = True
+
+    with lin.keep_active(
+        bus, KICK_LIN_NORMAL_SCHEDULE, interval_s=0.001,
+    ):
+        assert device.schedule_complete.wait(timeout=1.0)
+
+    assert device.operations[:6] == [
+        ("write", 0x13),
+        ("read", 0x15),
+        ("read", 0x14),
+        ("write", 0x16),
+        ("read", 0x17),
+        ("write", 0x18),
+    ]
+    assert device.sent[:3] == [
+        (2, 0x13, bytes.fromhex("20 00 00 00 00 00 00 11"), True),
+        (2, 0x16, bytes.fromhex("00 00 FF FF 00 00 00 00"), True),
+        (2, 0x18, bytes.fromhex("FF FF 00 00 00 00 00 00"), True),
+    ]
+    assert device.sent[0][2][0] & 0x20

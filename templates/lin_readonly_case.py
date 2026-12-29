@@ -14,16 +14,19 @@ from qa_skills import QaSkillError, asserts, lin
 
 @pytest.mark.hardware
 @pytest.mark.lin
-def test_generated_readonly_sn(lin_bus, lab_config):
+def test_generated_readonly_sn(lin_bus, lab_config, lin_activation=None):
     """Read SN twice, verify stable bytes and optionally an approved exact SN.
 
     Args:
         lin_bus: Framework-owned LIN session; never open/close it in this case.
         lab_config: Framework JSON; optional skills_readonly settings.
+        lin_activation: Completed 10-second radar warm-up; remains active
+            through the test.
     Returns:
         None on success. Raises QaSkillError for setup or assertion failures.
     Author: Kawhi.He.
     """
+    del lin_activation  # Fixture setup is the intended activation behavior.
     # TEST SETUP: Validate settings before communication.
     # No hidden mode switch.
     device = "UTA0504/LIN"

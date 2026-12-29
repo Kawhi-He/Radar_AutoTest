@@ -78,7 +78,7 @@ Windows 下基于 pytest、UTA0504 的雷达自动化测试框架，包含现有
 
 `allow_state_change` 保留 bool 兼容，默认 True 允许任意符合契约的 SID；显式 False 限制非0x22请求，用于只读限制而不是审批。通用模板及独立写SN示例不读取授权 CLI、不传该参数，使用默认值。JSON 不允许 `allow_state_change` 字段，schema 不变，不承担运行策略。默认允许不代替人工供电、接线、风险审核和单设备串行；格式、超时及断言预检仍保留。经审核可通过公开 `lin.exchange` 传任意UDS和匹配负响应字节；普通 LIN 单帧通过 `lin.send_frame` / `lin.read_frame` 操作，不直接调用 `lin_bus.device`。该接口不支持任意 raw-frame 注入、LIN break、电源/CAN/任意串口或完整刷机编排。
 
-普通帧 API：`lin.send_frame(lin_bus, frame_id, data, enhanced_checksum=...)` 发送一个 1..8-byte payload，frame_id 为0..63（非 PID）；`lin.read_frame(lin_bus, frame_id, timeout_s=...)` 接收指定 ID 并返回 payload。截图中的 TX 映射为 ID `0x13`、payload `20 00 00 00 64 00 11`、enhanced checksum；接收 ID `0x14`。生成脚本范式和位断言缺失信息的处理见 [docs/SKILL_GENERATOR_GUIDE.md](docs/SKILL_GENERATOR_GUIDE.md) 与 [SKILLS.md](SKILLS.md)。
+普通帧 API：`lin.send_frame(lin_bus, frame_id, data, enhanced_checksum=...)` 发送一个 1..8-byte payload，frame_id 为0..63（非 PID）；`lin.read_frame(lin_bus, frame_id, timeout_s=...)` 接收指定 ID 并返回 payload。领科协议用例启动时由 `lin_activation` 按 LDF `FM_Normal_LHZCU_LIN8` 循环调度，并将 `KickSnsrDetnEnb_l` 置 ON；完整帧表及生成脚本规则见 [docs/SKILL_GENERATOR_GUIDE.md](docs/SKILL_GENERATOR_GUIDE.md) 与 [SKILLS.md](SKILLS.md)。
 
 通用接口负响应原样返回，NRC78不自动等待最终响应；无自动请求重发，SDK读取0字节仅轮询RX，其他SDK异常失败。cooperative预算包含drain/TX/RX，DLL不可抢占；旧五个业务LIN API才保留最多两次共享预算、每轮响应窗口至多1.2s的旧语义。失败不证明设备未执行。
 

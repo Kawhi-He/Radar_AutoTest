@@ -2,7 +2,7 @@ import json
 import logging
 import sys
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 
 import pytest
 
@@ -15,7 +15,13 @@ from framework.runtime_params import (  # noqa: E402
     read_test_version,
 )
 from framework.session import DeviceSession
+from framework.kick_lin_activation import (  # noqa: E402
+    KICK_LIN_NORMAL_SCHEDULE,
+    KICK_LIN_SLOT_INTERVAL_S,
+    KICK_LIN_WARMUP_S,
+)
 from qa_skills.electrical_meter import ElectricalMeter  # noqa: E402
+from qa_skills import lin  # noqa: E402
 
 pytest_plugins = ["framework.case_logging"]
 
@@ -80,6 +86,36 @@ def lin_bus(device_session):
             device_session.drain_lin()
         else:
             logger.error("Skipping queue drain because device session is unhealthy")
+
+
+@pytest.fixture
+def lin_activation(lin_bus):
+    """Run the approved Kick LDF normal schedule around a test.
+
+    Args:
+        lin_bus: Framework-owned LIN session.
+    Returns:
+        None after a 10-second warm-up; the schedule remains active until the
+        requesting test finishes.
+    Raises:
+        RuntimeError: If activation transmission fails during warm-up.
+    Author: Kawhi.He.
+    """
+    logger.info(
+        "Starting Kick LDF normal schedule (%d slots; %.0f-ms slot; "
+        "%.0f-second warm-up)",
+        len(KICK_LIN_NORMAL_SCHEDULE),
+        KICK_LIN_SLOT_INTERVAL_S * 1000,
+        KICK_LIN_WARMUP_S,
+    )
+    with lin.keep_active(
+        lin_bus,
+        KICK_LIN_NORMAL_SCHEDULE,
+        interval_s=KICK_LIN_SLOT_INTERVAL_S,
+    ):
+        sleep(KICK_LIN_WARMUP_S)
+        lin_bus.require_healthy()
+        yield
 
 
 @pytest.fixture

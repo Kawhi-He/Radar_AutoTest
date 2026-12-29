@@ -16,7 +16,7 @@ from qa_skills import QaSkillError, asserts, lin
 
 @pytest.mark.hardware
 @pytest.mark.lin
-def test_sn_stability(lin_bus, lab_config):
+def test_sn_stability(lin_bus, lab_config, lin_activation=None):
     """Read two complete SN values in the current mode and compare all bytes.
 
     Preconditions: Manually power and wire the device; its current mode must
@@ -25,11 +25,14 @@ def test_sn_stability(lin_bus, lab_config):
     Args:
         lin_bus: Framework-owned LIN session; never opened or closed here.
         lab_config: Lab JSON with optional skills_readonly.nad and timeout_s.
+        lin_activation: Completed 10-second activation warm-up; remains active
+            through the test.
     Returns:
         None on success. Configuration or check failures raise QaSkillError;
         read failures propagate unchanged. This is not manufacturing proof.
     Author: Kawhi.He.
     """
+    del lin_activation  # Fixture setup is the intended activation behavior.
     # TEST SETUP: Validate local settings without changing device state.
     try:
         settings = lab_config.get("skills_readonly", {})

@@ -16,7 +16,7 @@ Author: Kawhi.He。核对日期：2026-12-21。
 | [templates/lin_diagnostic_case.py](../templates/lin_diagnostic_case.py) | 通用 profile 可执行种子；读取需求 JSON，调用 run_steps 使用 API 默认值，不读取授权 CLI、不传 allow_state_change |
 | [templates/lin_diagnostic_input.example.json](../templates/lin_diagnostic_input.example.json) | 通用 profile 需求示例；不是硬件执行授权或 lab 配置 |
 
-上述五项构成新的推荐核心包。种子默认读取配套示例，也可通过 `--lin-case-file` 指定另一份 JSON；相对路径按运行进程工作目录解析。示例包含写入尝试，不能当只读 demo 执行。发布知识包须连同实现同步版本并重新索引平台缓存。
+上述五项构成新的推荐核心包。种子默认读取配套示例，也可通过 `--lin-case-file` 指定另一份 JSON；相对路径按运行进程工作目录解析。模板依赖框架的 `lin_activation` fixture；它按 `framework/kick_lin_activation.py` 执行 LDF `FM_Normal_LHZCU_LIN8`，开启 `KickSnsrDetnEnb_l`，以10ms槽间隔循环六个帧槽，预热10秒后保持运行至测试结束。示例包含写入尝试，不能当只读 demo 执行。发布知识包须连同实现同步版本并重新索引平台缓存。
 
 可选兼容材料：[templates/lin_readonly_case.py](../templates/lin_readonly_case.py)、[templates/lin_readonly_input.example.json](../templates/lin_readonly_input.example.json)、[tests/test_lin_skill_demo.py](../tests/test_lin_skill_demo.py) 和 [examples/generated/test_sn_stability.py](../examples/generated/test_sn_stability.py)。它们保留旧两次 SN 读取的格式/稳定性流程，不自动变成通用执行器。
 
@@ -40,7 +40,7 @@ electrical_meter。参数从当前平台任务 params.meterComPort 读取。不�
 
 只能经公开 Skill 操作设备。使用框架 lin_bus，不调用其方法、不访问 lin_bus.device，
 不导入驱动/SDK/ctypes、不另开或关闭会话、不手写 LIN PID/校验和/帧收发；
-普通单帧仅通过 lin.send_frame / lin.read_frame。
+普通单帧仅通过 lin.send_frame / lin.read_frame。领科协议目录已有用例由目录级 autouse fixture 自动启用 lin_activation；其他新生成的领科 LIN 用例（包括复制到其他目录的脚本）必须在测试签名显式声明 lin_activation。fixture 按已提供的 LDF `FM_Normal_LHZCU_LIN8` 六槽调度循环发送，并将 `KickSnsrDetnEnb_l` 设为 ON；槽间隔10ms，预热10秒后开始测试并保持到测试结束。不要用其他诊断命令替代这条唤醒调度。
 公开 lin.exchange 允许传符合契约的任意 UDS；经审核的写请求和负响应字节匹配不应一律拒绝。
 普通帧 API 限定单个 frame ID 和最多 8-byte payload，调用由驱动处理 PID/checksum；不支持任意 raw-frame 注入、break 控制或多帧业务编排。
 仍不支持电源、CAN、任意串口协议或完整刷机编排。只读电流/电压测量可使用随附 ELECTRICAL_METER_SKILL.md 中明确列出的 Electrical Meter API；超出该契约的串口需求仍输出 UNSUPPORTED。
@@ -85,7 +85,7 @@ run_steps已输出Step和预期，不为补日志新增设备动作或外层重�
 【EXPECT】预期与【RESULT】步骤结果。使用exchange时操作前print('Step: <意图>')；
 使用run_steps时不重复打印步骤或收发，生成器不得伪造这些标签作为设备证据。
 主日志保留简短异常链、阶段和首个失败摘要，不含长堆栈和INFO逐帧噪声。
-函数test_命名，LIN硬件用例有hardware/lin markers；注释/docstring英语，含概述、Args、Returns、Author: Kawhi.He。
+函数test_命名，LIN硬件用例有hardware/lin markers；领科 LIN 用例签名显式声明lin_activation fixture参数；注释/docstring英语，含概述、Args、Returns、Author: Kawhi.He。
 不要dump配置、环境变量、凭据、IMEI、SIM PUK或生产标识。
 
 平台版本用platform_version fixture，返回(version,source)，不重复解析环境变量。
@@ -118,14 +118,12 @@ run_steps已输出Step和预期，不为补日志新增设备动作或外层重�
 
 ### 3.1 普通 LIN 帧 profile（脚本生成）
 
-截图类用例按“发送普通帧 → 接收指定帧 → 按已批准的字节/位规则断言”生成 pytest；使用 `lin.send_frame` / `lin.read_frame` 以及 `asserts.assert_response`，不使用 UDS `run_steps`。例如已明确的发送项是 frame ID `0x13`（工具显示 PID `D3`）、payload `20 00 00 00 64 00 11`、enhanced checksum；接收 frame ID 为 `0x14`。示例调用：
+普通帧用例按“发送普通帧 → 接收指定帧 → 按已批准的字节/位规则断言”生成 pytest；使用 `lin.send_frame` / `lin.read_frame` 以及 `asserts.assert_response`，不使用 UDS `run_steps`。不要把单帧测试 API 范式误认为领科激活序列；领科激活由公共 `lin_activation` fixture 按 [LDF 调度实现](../framework/kick_lin_activation.py) 执行，其中 frame ID `0x13` 把 `KickSnsrDetnEnb_l` 设为 ON，完整序列见 [SKILLS.md](../SKILLS.md)。
 
 ```python
-lin.send_frame(
-  lin_bus, 0x13, bytes.fromhex("20 00 00 00 64 00 11"),
-  enhanced_checksum=True,
-)
-response = lin.read_frame(lin_bus, 0x14, timeout_s=1.0)
+lin.send_frame(lin_bus, approved_frame_id, approved_payload,
+               enhanced_checksum=True)
+response = lin.read_frame(lin_bus, approved_response_id, timeout_s=1.0)
 ```
 
 用例的预期文字若描述“bit 4 和 bit 0 为 0”，必须从需求确认它们相对于哪个接收 byte、位编号方向及 mask；截图没有给出这些映射和完整 payload 约束时输出 `NEEDS_INPUT`，不得猜索引、超时、长度或把帧到达当作灯光/电流实测通过。若映射确认为首 byte 的 bit4/bit0，可对实际 payload 使用 masked `assert_response`，mask 对应 byte 为 `0x11`，同时按需求决定 length。匹配数据只证明字节条件，不证明“投影灯亮”或物理电流/亮度正常；这些结果需有独立可测来源和判定方法。

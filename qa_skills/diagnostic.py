@@ -6,6 +6,7 @@ Author: Kawhi.He.
 import logging
 import math
 import time
+from contextlib import nullcontext
 
 from GenaraApi.GeneralMethods import ToomossError
 
@@ -97,14 +98,30 @@ def exchange(
             f"request={request.hex(' ').upper()}; "
             f"timeout_s={timeout_s}; attempts=1"
         )
-        for index, frame in enumerate(_frames(request, nad)):
-            if index:
-                time.sleep(min(0.01, max(0.0, deadline - time.monotonic())))
-            check_budget()
-            sent = True  # A failing native write can still have sent data.
-            logger.info("LIN diagnostic TX 3C %s", frame.hex(" ").upper())
-            lin_bus.device.lin_write(lin_bus.lin_channel, 0x3C, frame)
-            check_budget()
+        transmit_transaction = getattr(
+            lin_bus, "lin_transmit_transaction", None
+        )
+        transaction = (
+            transmit_transaction()
+            if transmit_transaction is not None else nullcontext()
+        )
+        with transaction:
+            for index, frame in enumerate(_frames(request, nad)):
+                if index:
+                    time.sleep(
+                        min(0.01, max(0.0, deadline - time.monotonic()))
+                    )
+                check_budget()
+                sent = True  # A failing native write can still have sent data.
+                logger.info("LIN diagnostic TX 3C %s", frame.hex(" ").upper())
+                writer = getattr(lin_bus, "write_lin", None)
+                if writer is None:
+                    lin_bus.device.lin_write(
+                        lin_bus.lin_channel, 0x3C, frame
+                    )
+                else:
+                    writer(0x3C, frame)
+                check_budget()
 
         payload = bytearray()
         expected_length = None
@@ -112,7 +129,11 @@ def exchange(
         while True:
             check_budget()
             try:
-                frame = lin_bus.device.lin_read(lin_bus.lin_channel, 0x3D)
+                reader = getattr(lin_bus, "read_lin", None)
+                frame = (
+                    reader(0x3D) if reader is not None
+                    else lin_bus.device.lin_read(lin_bus.lin_channel, 0x3D)
+                )
             except ToomossError as exc:
                 # Zero bytes means no frame yet, not a request retransmission.
                 if exc.operation != "LIN_EX_MasterRead" or exc.code != 0:

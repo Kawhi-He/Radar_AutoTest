@@ -13,6 +13,7 @@ import os
 import platform
 import re
 import time
+from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
 from time import perf_counter
@@ -151,9 +152,19 @@ def _lin_uds_exchange(
                 attempt + 1, channel, nad)
         try:
             if raw_frame:
-                device.lin_write(channel, 0x3C, command)
+                transaction_factory = getattr(
+                    lin_bus, "lin_transmit_transaction", None
+                )
+                transaction = (
+                    transaction_factory()
+                    if transaction_factory is not None else nullcontext()
+                )
+                with transaction:
+                    _session_lin_write(
+                        lin_bus, device, channel, 0x3C, command
+                    )
             else:
-                _write_lin_uds_command(device, channel, command)
+                _write_lin_uds_command(lin_bus, device, channel, command)
         except ToomossError as exc:
             logger.warning("LIN request attempt %d failed: %s", attempt + 1, exc)
             continue
@@ -168,7 +179,7 @@ def _lin_uds_exchange(
         read_error = None
         while time.monotonic() < deadline:
             try:
-                frame = device.lin_read(channel, 0x3D)
+                frame = _session_lin_read(lin_bus, device, channel, 0x3D)
             except ToomossError as exc:
                 read_error = exc
             else:
@@ -207,18 +218,46 @@ def _lin_uds_exchange(
     return None
 
 
-def _write_lin_uds_command(device, channel: int, command: bytes) -> None:
+def _session_lin_write(lin_bus, device, channel, frame_id, data):
+    writer = getattr(lin_bus, "write_lin", None)
+    if writer is None:
+        device.lin_write(channel, frame_id, data)
+    else:
+        writer(frame_id, data)
+
+
+def _session_lin_read(lin_bus, device, channel, frame_id):
+    reader = getattr(lin_bus, "read_lin", None)
+    if reader is None:
+        return device.lin_read(channel, frame_id)
+    return reader(frame_id)
+
+
+def _write_lin_uds_command(lin_bus, device, channel: int, command: bytes) -> None:
     # The radar's working request format uses 0x7F before the single-frame command.
-    if len(command) <= 7:
-        device.lin_write(channel, 0x3C, (b"\x7F" + command).ljust(8, b"\xFF"))
-        return
-    length = len(command)
-    first_frame = bytes([0xF0 | ((length >> 8) & 0x0F), length & 0xFF]) + command[:6]
-    device.lin_write(channel, 0x3C, first_frame)
-    for sequence, offset in enumerate(range(6, length, 7), 1):
-        time.sleep(0.01)
-        frame = bytes([0x20 | (sequence & 0x0F)]) + command[offset:offset + 7]
-        device.lin_write(channel, 0x3C, frame.ljust(8, b"\xFF"))
+    transaction_factory = getattr(lin_bus, "lin_transmit_transaction", None)
+    transaction = (
+        transaction_factory()
+        if transaction_factory is not None else nullcontext()
+    )
+    with transaction:
+        if len(command) <= 7:
+            _session_lin_write(
+                lin_bus, device, channel, 0x3C,
+                (b"\x7F" + command).ljust(8, b"\xFF"),
+            )
+            return
+        length = len(command)
+        first_frame = bytes(
+            [0xF0 | ((length >> 8) & 0x0F), length & 0xFF]
+        ) + command[:6]
+        _session_lin_write(lin_bus, device, channel, 0x3C, first_frame)
+        for sequence, offset in enumerate(range(6, length, 7), 1):
+            time.sleep(0.01)
+            frame = bytes([0x20 | (sequence & 0x0F)]) + command[offset:offset + 7]
+            _session_lin_write(
+                lin_bus, device, channel, 0x3C, frame.ljust(8, b"\xFF")
+            )
 
 
 class _DeviceInfo(ctypes.Structure):

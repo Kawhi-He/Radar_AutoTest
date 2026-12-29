@@ -10,17 +10,20 @@ from qa_skills import QaSkillError, run_steps
 
 @pytest.mark.hardware
 @pytest.mark.lin
-def test(lin_bus, request):
+def test(lin_bus, request, lin_activation=None):
     """Run the selected reviewed JSON using framework-owned communication.
 
     Args:
         lin_bus: Framework-owned LIN session; never created or closed here.
         request: Pytest request selecting JSON with --lin-case-file.
+        lin_activation: Completed 10-second radar warm-up; remains active
+            through the test.
     Returns:
         None on success; raises QaSkillError for input, transport or
         assertion errors.
     Author: Kawhi.He.
     """
+    del lin_activation  # Fixture setup is the intended activation behavior.
     # TEST SETUP: Parse data only; never execute strings or grant JSON
     # permissions.
     path = request.config.getoption("--lin-case-file")

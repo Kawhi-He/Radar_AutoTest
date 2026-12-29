@@ -15,13 +15,14 @@ Author: Kawhi.He。文档契约更新日期：2026-12-21；历史验证日期保
 | 必需 | [docs/TEST_LOGGING.md](TEST_LOGGING.md) | 步骤、预期、实测、失败与自动日志要求 |
 | 必需 | [templates/lin_diagnostic_case.py](../templates/lin_diagnostic_case.py) | 通用可执行种子；读取JSON并调用run_steps使用默认值，不读取授权CLI、不传allow_state_change |
 | 必需 | [templates/lin_diagnostic_input.example.json](../templates/lin_diagnostic_input.example.json) | 通用请求/匹配数据示例，不是lab配置或硬件执行授权 |
+| 必需（执行端） | [conftest.py](../conftest.py)、[tests/conftest.py](../tests/conftest.py) 与 [tests/projects/kick/protocol/conftest.py](../tests/projects/kick/protocol/conftest.py) | LIN 激活后台任务与领科/FCT 协议用例的统一预热入口 |
 | 可选兼容 | [templates/lin_readonly_case.py](../templates/lin_readonly_case.py) | 旧只读SN可执行种子，不是任意业务模板引擎 |
 | 可选兼容 | [templates/lin_readonly_input.example.json](../templates/lin_readonly_input.example.json) | 旧SN profile需求示例，不可直接作为lab配置 |
 | 可选兼容 | [examples/generated/test_sn_stability.py](../examples/generated/test_sn_stability.py) | 已按旧文档生成的SN范例，不证明新通用路径通过 |
 | 按需 | [tests/test_platform_version.py](../tests/test_platform_version.py) | 无硬件读取平台测试版本的范例 |
 | 电流/电压测试 | [docs/ELECTRICAL_METER_SKILL.md](ELECTRICAL_METER_SKILL.md) | SUI-201只读 `>>GetVal` 查询、平台 `meterComPort` 参数及协议限制 |
 
-前三份文档与两份新通用模板组成推荐生成核心包，完整示例入口为 [examples/generated/test_lin_sn_write_negative.py](../examples/generated/test_lin_sn_write_negative.py)。无需向模型暴露驱动/SDK 源码、真实 Runner 配置、API key 或生产 SN。fixture 契约已在公共文档说明；执行端仍必须保留实际实现。历史盘点文档不是当前能力白名单。
+前三份文档与两份新通用模板组成推荐生成核心包，完整示例入口为 [examples/generated/test_lin_sn_write_negative.py](../examples/generated/test_lin_sn_write_negative.py)。生成的领科 LIN 测试必须声明 `lin_activation`；该 fixture 执行 [Kick 激活调度](../framework/kick_lin_activation.py)：循环 LDF `FM_Normal_LHZCU_LIN8` 六个槽，将 `KickSnsrDetnEnb_l` 置 ON，按10ms槽间隔运行并预热10秒，测试期间保持激活。平台执行包必须同步两层 conftest、调度实现、LIN Skill、模板和文档；不需要额外的本地 `kick_lin_activation_frames` 配置。无需向模型暴露驱动/SDK 源码、真实 Runner 配置、API key 或生产 SN。fixture 契约已在公共文档说明；执行端仍必须保留实际实现。历史盘点文档不是当前能力白名单。
 
 ## 2. 每次生成请求还必须提供什么
 
@@ -55,7 +56,7 @@ Author: Kawhi.He。文档契约更新日期：2026-12-21；历史验证日期保
 
 ## 4. 测试机部署包（不是模型知识包）
 
-测试机应拉取完整对应版本仓库，保留 [qa_skills/](../qa_skills/)、[framework/](../framework/)、[GenaraApi/](../GenaraApi/)、[sdk/](../sdk/)、[conftest.py](../conftest.py)、[pytest.ini](../pytest.ini)、[requirements.txt](../requirements.txt)、模板和获审核的测试脚本。
+测试机应拉取完整对应版本仓库，保留 [qa_skills/](../qa_skills/)、[framework/](../framework/)、[GenaraApi/](../GenaraApi/)、[sdk/](../sdk/)、[根 conftest.py](../conftest.py)、[tests/conftest.py](../tests/conftest.py)、[领科协议目录夹具](../tests/projects/kick/protocol/conftest.py)、[pytest.ini](../pytest.ini)、[requirements.txt](../requirements.txt)、模板和获审核的测试脚本。激活调度为版本化的 LDF 实现，不要求额外提交实验室激活帧配置。
 
 按 [README.md](../README.md) 创建本机 Python 环境、安装依赖与厂商 USB 驱动，提供本机 lab 配置及 Runner 凭据。凭据、环境、运行时参数和日志不入库。Runner 命令使用本机绝对解释器路径，不假设仓库缓存带有虚拟环境。
 
