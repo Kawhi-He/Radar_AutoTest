@@ -27,7 +27,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are verified manually by the operator.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     fct_request = bytes.fromhex("10 62 52 24 64 59")
     expected_prefix = bytes.fromhex("50 62")

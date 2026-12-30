@@ -34,7 +34,7 @@ def test(lin_bus):
     # TEST SETUP: Preconditions are handled externally.
     # - Radar power-on: manual operation (Skill does not control power).
     # - Flat road condition: environmental requirement, not verified by script.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     eol_session_request = bytes.fromhex("10 64")
     expected_negative_response = bytes.fromhex("7F 10 31")

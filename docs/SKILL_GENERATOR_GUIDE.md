@@ -47,7 +47,7 @@ electrical_meter。参数从当前平台任务 params.meterComPort 读取。不�
 
 通用请求只含 UDS bytes，不含 3C/3D PID、NAD、PCI 或填充，长度 1..4095。
 默认 nad=111、timeout_s=3.0 秒；NAD 为 0..255 真整数，预算为有限正数，拒绝 bool。
-针对 Kick LDF 项目时覆盖该通用 NAD 默认值：所有 UDS 诊断调用（包括 run_steps 与旧业务诊断 API）均显式传 `nad=0x7F`；JSON 数值写为 `127`。请求 PID `0x3C` 与响应 PID `0x3D` 由实现固定处理，不得放入 UDS payload 或 `request_hex`。不要将 Kick UDS 地址规则套用于普通 LIN 帧测试或其他项目。
+针对 Kick LDF 项目时，所有 UDS 诊断调用（包括 run_steps 与旧业务诊断 API）均显式传 `nad=0x6F`；JSON 数值写为 `111`。请求 PID `0x3C` 与响应 PID `0x3D` 由实现固定处理，不得放入 UDS payload 或 `request_hex`。不要将 Kick UDS 地址规则套用于普通 LIN 帧测试或其他项目。
 exchange/run_steps 保留 allow_state_change bool，默认 True 允许任意符合契约的 SID；
 显式 False 限制非0x22请求，用于只读限制，不是审批或权限系统。
 模板及独立写SN示例不读取授权 CLI、不传 allow_state_change，使用 API 默认值。

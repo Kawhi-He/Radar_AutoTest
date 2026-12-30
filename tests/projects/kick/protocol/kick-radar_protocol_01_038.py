@@ -7,7 +7,7 @@ Skill references:
   - SKILLS.md 4.6 asserts.assert_equal: general equality check.
   - SKILLS.md 2.1 lin_bus fixture: framework-managed LIN session; no direct device access.
 
-Inputs: Powered radar ECU on LIN bus; NAD=0x7F (127); read DID 0xF187.
+Inputs: Powered radar ECU on LIN bus; NAD=0x6F (111); read DID 0xF187.
 Returns: None on exact positive response match; raises QaSkillError otherwise.
 Author: Kawhi.He.
 """
@@ -29,7 +29,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are prepared manually before running this case.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     request_hex = "22 F1 87"
     expected_hex = "62 F1 87 33 45 52 39 36 32 32 33 35 20 20"

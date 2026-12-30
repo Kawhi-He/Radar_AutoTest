@@ -30,7 +30,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Use default NAD and timeout per confirmed answers.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     print("Step: 1 - Precondition: radar powered and LIN ready (manual)")
     print("Power-on state is externally confirmed; not verified automatically")

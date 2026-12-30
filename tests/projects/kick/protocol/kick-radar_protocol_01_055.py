@@ -32,7 +32,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Use default NAD and timeout per user confirmation.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
 
     # TEST BODY

@@ -29,7 +29,7 @@ Author: Kawhi.He。文档契约更新日期：2026-12-21；历史验证日期保
 - 用例标识、目标/摘要：明确是格式、稳定性，还是批准值的精确正确性。
 - 人工确认的前置条件、逐步动作和每步预期、明确后置/清理要求。
 - 选择通用诊断或兼容旧SN profile，以及本次允许的公开API集合。经审核可用 `lin.exchange` 传任意UDS（包括写SN）并用 `asserts.assert_response` 匹配负响应字节；模式/写入等状态变更须单独审核及明确后置风险计划，输入布尔值不代替审批。
-- **Kick LIN UDS 必须覆盖通用默认值：**显式将 NAD 设为 `0x7F`（JSON 中写数值 `127`），并在生成代码中对 `lin.exchange`、`run_steps` 或旧业务诊断 API 显式传入该 NAD。诊断请求 PID `0x3C`、响应 PID `0x3D` 已由实现固定管理，不属于 UDS 请求字节，不能拼进 `request_hex`。普通 LIN 帧用例不应用该 UDS 地址规则。
+- **Kick LIN UDS 必须显式声明地址：**将 NAD 设为 `0x6F`（JSON 中写数值 `111`），并在生成代码中对 `lin.exchange`、`run_steps` 或旧业务诊断 API 显式传入该 NAD。诊断请求 PID `0x3C`、响应 PID `0x3D` 已由实现固定管理，不属于 UDS 请求字节，不能拼进 `request_hex`。普通 LIN 帧用例不应用该 UDS 地址规则。
 - 通信参数：NAD、秒单位预算；省略时只接受明确的默认值 111/3.0。
 - 预期字节、匹配mode及可追溯来源；prefix/contains不等于完整业务正确。旧业务值区SN为23bytes、软件版本64bytes、硬件版本3bytes，通用接口返回完整UDS而非值区。缺必要预期返回 `NEEDS_INPUT`，不以读数自证正确。
 - 参数落地方式：通用模板通过 `--lin-case-file` 读取JSON，省略时使用配套示例；从中绑定steps/nad/timeout_s。旧SN仍只读lab配置的 `skills_readonly`，非默认通信值/批准SN需显式映射。平台需求JSON不能直接传作lab配置，也不能授权执行。

@@ -33,7 +33,7 @@ def test(lin_bus, lin_activation):
     Author: Kawhi.He.
     """
     # TEST SETUP: Use default NAD and timeout per public contract.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     request_hex = "10 01"
     expected_hex = "50 01"
@@ -44,7 +44,7 @@ def test(lin_bus, lin_activation):
     print("Step: 1 - Radar powered and LIN activation running (fixture)")
     print("Power-on state is a manual precondition, not verified automatically")
 
-    # Wire request: 3C 7F 02 10 01 FF FF FF (SF, NAD=0x7F, UDS=10 01).
+    # Wire request: 3C 6F 02 10 01 FF FF FF (SF, NAD=0x6F, UDS=10 01).
     print("Step: 2 - Send UDS 10 01 to enter customer mode")
     response = lin.exchange(
         lin_bus,

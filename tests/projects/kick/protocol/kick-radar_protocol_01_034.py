@@ -33,7 +33,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Communication parameters; power-on is a manual precondition.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     did_request = bytes.fromhex("22 F1 89")
     expected_prefix = bytes.fromhex("62 F1 89")

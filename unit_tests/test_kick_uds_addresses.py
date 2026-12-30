@@ -78,13 +78,13 @@ def _assigned_nad_values(function):
     return values
 
 
-def test_kick_uds_cases_explicitly_use_nad_0x7f():
+def test_kick_uds_cases_explicitly_use_nad_0x6f():
     """Require an explicit Kick NAD for every discovered diagnostic case.
 
     Args:
         None.
     Returns:
-        None when each Kick UDS test explicitly configures NAD 0x7F.
+        None when each Kick UDS test explicitly configures NAD 0x6F.
     Author: Kawhi.He.
     """
     checked = 0
@@ -92,8 +92,9 @@ def test_kick_uds_cases_explicitly_use_nad_0x7f():
         tree = ast.parse(case_path.read_text(encoding="utf-8"))
         for function in _diagnostic_test_functions(tree):
             checked += 1
-            assert _assigned_nad_values(function) == [0x7F], (
-                f"{case_path.name}::{function.name} must explicitly use NAD 0x7F"
+            assert _assigned_nad_values(function) == [0x6F], (
+                f"{case_path.name}::{function.name} must explicitly use "
+                "NAD 0x6F"
             )
 
     assert checked > 0, "No Kick UDS diagnostic cases were discovered"

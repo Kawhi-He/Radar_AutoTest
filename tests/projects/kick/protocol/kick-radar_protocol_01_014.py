@@ -7,7 +7,7 @@ Skill references:
   - SKILLS.md 2.1 lin_bus fixture: framework-managed session; no direct device calls.
   - TEST_LOGGING.md: use print('Step: ...') for approved steps; no fake logs.
 
-Inputs: Powered radar ECU on LIN with NAD=0x7F; write request is allowed by default.
+Inputs: Powered radar ECU on LIN with NAD=0x6F; write request is allowed by default.
 Returns: None on exact negative response match; raises QaSkillError on any failure.
 Author: Kawhi.He.
 """
@@ -30,7 +30,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are verified externally by the operator.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     request_hex = "2E 60 01"
     expected_hex = "7F 2E 31"

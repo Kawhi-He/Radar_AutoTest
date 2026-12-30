@@ -7,7 +7,7 @@ Skill references:
   - SKILLS.md 4.8 asserts.assert_response: exact/prefix/contains/masked
     byte matching for UDS responses.
   - SKILLS.md 2.1 lin_bus fixture: framework-managed LIN session.
-Inputs: Powered radar ECU on LIN bus; NAD 0x7F, 3.0s timeout.
+Inputs: Powered radar ECU on LIN bus; NAD 0x6F, 3.0s timeout.
 Returns: None on exact negative response match; raises QaSkillError otherwise.
 Author: Kawhi.He.
 """
@@ -31,7 +31,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are externally confirmed.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     request_hex = "22 60 00"
     expected_hex = "7F 22 31"

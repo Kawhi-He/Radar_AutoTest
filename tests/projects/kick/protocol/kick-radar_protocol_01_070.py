@@ -33,7 +33,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Operator powers the ECU manually; no automatic power control.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     did = 0xF17C
     # 23 arbitrary bytes for the write payload (data1..data23).

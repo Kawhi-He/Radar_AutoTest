@@ -31,7 +31,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are manual; no automatic power or wake-up.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     request = bytes.fromhex("22 F0 04")
     expected_prefix = bytes.fromhex("62 F0 04")

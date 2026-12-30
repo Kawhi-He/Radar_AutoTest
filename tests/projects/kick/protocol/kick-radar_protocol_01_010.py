@@ -30,7 +30,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are externally confirmed; no power control.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     write_payload = bytes(range(23))  # data1..23: 00..16 hex, arbitrary per request.
 

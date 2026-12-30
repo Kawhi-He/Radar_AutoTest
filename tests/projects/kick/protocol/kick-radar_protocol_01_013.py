@@ -28,7 +28,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Communication parameters; power and bench setup are manual.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     read_target_count_request = bytes.fromhex("22 60 00")
     write_index_request = bytes.fromhex("2E 60 01 06")

@@ -29,7 +29,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are externally confirmed.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     expected_response = bytes.fromhex("62 F1 93 48 30 34")
 

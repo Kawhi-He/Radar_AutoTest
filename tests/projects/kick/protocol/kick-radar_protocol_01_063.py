@@ -8,7 +8,7 @@ Skill references:
   - SKILLS.md 2.1: lin_bus fixture manages session; do not open/close here.
 Selected interface: lin.exchange + asserts.assert_response (exact mode).
 
-Inputs: Powered radar ECU on LIN bus; NAD=0x7F (127); 31 01 F0 00 routine control request.
+Inputs: Powered radar ECU on LIN bus; NAD=0x6F (111); 31 01 F0 00 routine control request.
 Returns: None on exact negative response match; raises QaSkillError on any failure.
 Author: Kawhi.He.
 """
@@ -31,7 +31,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are verified manually by the operator.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     request_hex = "31 01 F0 00"
     expected_hex = "7F 31 31"

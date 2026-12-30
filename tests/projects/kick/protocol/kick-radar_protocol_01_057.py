@@ -30,7 +30,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are prepared externally; no power control here.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     # UDS request: 10 64 52 24 64 59 (6 bytes => single SF on wire).
     # Original LIN frame shown in spec: 3C 7F 06 10 64 52 24 64 59.

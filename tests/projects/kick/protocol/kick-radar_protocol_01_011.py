@@ -29,7 +29,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Communication parameters; power-on is handled externally.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     voltage_did_request = bytes.fromhex("22 F0 04")
     voltage_positive_prefix = bytes.fromhex("62 F0 04")

@@ -37,7 +37,7 @@ def test(lin_bus, lin_activation):
     del lin_activation  # Fixture setup is the intended activation behavior.
 
     # TEST SETUP: Fixed communication parameters for this approved case.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
 
     # TEST BODY: Preconditions are externally confirmed.

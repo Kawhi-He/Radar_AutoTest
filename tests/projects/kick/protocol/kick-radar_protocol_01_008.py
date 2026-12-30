@@ -31,7 +31,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Communication parameters; power-on is a manual precondition.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     print("Step: 1 - ECU powered on manually; precondition not verified by script")
 

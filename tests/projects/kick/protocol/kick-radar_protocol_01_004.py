@@ -29,7 +29,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Use default NAD and timeout per reviewed configuration.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     # UDS request extracted from LIN frame 3C 7F 06 10 62 52 24 64 57:
     # PCI length is 6 bytes; UDS payload = 10 62 52 24 64 57.

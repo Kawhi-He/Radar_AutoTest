@@ -52,7 +52,7 @@ from qa_skills import QaSkillError, asserts, lin, run_steps
 
 硬件 fixture 默认连接真机，`--offline` 显式跳过硬件 fixture，不将业务用例改为 fake 执行。纯 `unit_tests` 使用 fake/mock，无需该开关也不访问真机。领科协议目录内的用例由目录级 autouse fixture 自动依赖 `lin_activation`；根 `tests/` 下带 `fct` 与 `lin` 标记的旧用例也由 [tests/conftest.py](tests/conftest.py) 自动启用；其他生成 LIN 用例须在测试参数中声明该 fixture。激活严格执行 `framework/kick_lin_activation.py` 中的 LDF `FM_Normal_LHZCU_LIN8` 六个调度槽，槽间隔10ms（整轮约60ms），不再要求实验室本地配置激活帧。`KickSnsrDetnEnb_l` 在 frame ID `0x13` 的 bit 5 置 ON，对应 payload `20 00 00 00 00 00 00 11`，使用增强校验；完整帧表见下方。fixture 启动后先运行10秒预热，测试期间持续循环，结束后停止。通用模板及独立写 SN 示例不读取授权 CLI、不传 `allow_state_change`，使用 API 默认 `True`；需要只读限制的 Python 调用可显式传 `False`。JSON 不允许 `allow_state_change` 字段，schema 不变，也不承担运行策略；`allowed_apis` 或审批文字不能代替人工风险审核。单设备禁止 pytest-xdist 并行（`-n`、`--numprocesses`、worker 等）；当前 pytest 配置钩子主动拒绝并行 worker。不得通过另一进程同时占用设备。
 
-**Kick LIN UDS 专用通信配置：**所有 Kick 诊断请求的 NAD 必须显式使用 `0x7F`（JSON 数值为 `127`），包括 `lin.exchange`、`run_steps` 与旧业务诊断 API；不得依赖通用 API 的 NAD 默认值 `111`。诊断请求 PID 固定为 `0x3C`、响应 PID 固定为 `0x3D`，由标准诊断实现管理；它们不是 UDS payload，不要添加到 `request` / `request_hex`，也不要给普通 LIN 帧 API 使用。此专用规则不改变其他项目的通用 NAD 默认值。生成或复制 Kick UDS 用例时，必须显式传 `nad=0x7F`；Kick 普通 LIN 帧用例不使用 UDS NAD。
+**Kick LIN UDS 专用通信配置：**所有 Kick 诊断请求的 NAD 必须显式使用 `0x6F`（JSON 数值为 `111`），包括 `lin.exchange`、`run_steps` 与旧业务诊断 API；不要依赖通用 API 的 NAD 默认值。诊断请求 PID 固定为 `0x3C`、响应 PID 固定为 `0x3D`，由标准诊断实现管理；它们不是 UDS payload，不要添加到 `request` / `request_hex`，也不要给普通 LIN 帧 API 使用。此专用规则不改变其他项目的通用 NAD 默认值。生成或复制 Kick UDS 用例时，必须显式传 `nad=0x6F`；Kick 普通 LIN 帧用例不使用 UDS NAD。
 
 无参数 `pytest` 会收集业务硬件测试，应始终指定目标文件或 `unit_tests` 目录；不要把整个业务目录当作安全默认执行目标。设备未连接、无响应或连接失败不是正常离线跳过，须按实际 setup/通信错误处理。
 

@@ -7,7 +7,7 @@ Skill references:
   - SKILLS.md 4.8 asserts.assert_response (exact byte matching)
   - SKILLS.md 2.1 lin_bus fixture (framework-managed session)
 
-Inputs: Powered radar ECU on LIN with NAD=0x7F; operator confirms preconditions.
+Inputs: Powered radar ECU on LIN with NAD=0x6F; operator confirms preconditions.
 Returns: None on exact positive response match; raises QaSkillError otherwise.
 Author: Kawhi.He.
 """
@@ -31,7 +31,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are verified manually by the operator.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     print("Step: 1 - Radar powered and LIN bus ready (manual precondition)")
     print("Preconditions: flat road, radar powered-on, LIN wiring confirmed")

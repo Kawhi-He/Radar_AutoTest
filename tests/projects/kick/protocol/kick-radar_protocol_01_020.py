@@ -35,7 +35,7 @@ def test(lin_bus, lin_activation):
     del lin_activation  # Fixture setup is the intended activation behavior.
 
     # TEST SETUP: Fixed communication parameters for this case.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     did_zero_degree = bytes.fromhex("22 60 01")
     did_full_angle = bytes.fromhex("22 60 00")

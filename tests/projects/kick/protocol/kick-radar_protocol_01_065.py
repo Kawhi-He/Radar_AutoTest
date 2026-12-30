@@ -29,7 +29,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are externally confirmed; no automatic power control.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     request_hex = "31 03 F0 00"
     expected_hex = "7F 31 78"

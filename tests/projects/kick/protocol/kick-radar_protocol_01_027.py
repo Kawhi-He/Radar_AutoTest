@@ -32,7 +32,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are externally confirmed; no automatic power control.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     # UDS payload extracted from wire frame 3C 7F 04 10 61 52 24 64 51:
     #   NAD=7F, PCI=04 (SF, length=4), UDS = 10 61 52 24 64 51 (6 bytes).

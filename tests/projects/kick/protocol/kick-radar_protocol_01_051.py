@@ -32,7 +32,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Validate static parameters; power-on is a manual precondition.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     request = bytes.fromhex("22 F1 95")
     expected_payload = bytes.fromhex(

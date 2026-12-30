@@ -5,7 +5,7 @@ Skill references:
   - SKILLS.md 4.7 lin.exchange: send UDS request over LIN diagnostic, auto SF/MF framing.
   - SKILLS.md 4.8 asserts.assert_response: exact byte match for UDS response.
   - SKILLS.md 2.1 lin_bus fixture: framework-managed session, no manual open/close.
-Inputs: Powered ECU on bench (manual), lin_bus fixture, NAD=0x7F, 3.0s budget.
+Inputs: Powered ECU on bench (manual), lin_bus fixture, NAD=0x6F, 3.0s budget.
 Returns: None on exact positive response match; raises QaSkillError otherwise.
 Author: Kawhi.He.
 """
@@ -28,7 +28,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are manual; no automatic power or mode rollback.
-    nad = 0x7F
+    nad = 0x6F
     timeout_s = 3.0
     # UDS request extracted from wire frame 3C 7F 06 10 61 52 24 64 59:
     # PCI length = 6, service = 0x10, sub-function = 0x61, data = 52 24 64 59.
