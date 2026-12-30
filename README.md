@@ -80,7 +80,7 @@ Windows 下基于 pytest、UTA0504 的雷达自动化测试框架，包含现有
 
 普通帧 API：`lin.send_frame(lin_bus, frame_id, data, enhanced_checksum=...)` 发送一个 1..8-byte payload，frame_id 为0..63（非 PID）；`lin.read_frame(lin_bus, frame_id, timeout_s=...)` 接收指定 ID 并返回 payload。领科协议用例启动时由 `lin_activation` 按 LDF `FM_Normal_LHZCU_LIN8` 循环调度，并将 `KickSnsrDetnEnb_l` 置 ON；完整帧表及生成脚本规则见 [docs/SKILL_GENERATOR_GUIDE.md](docs/SKILL_GENERATOR_GUIDE.md) 与 [SKILLS.md](SKILLS.md)。
 
-通用接口负响应原样返回，NRC78不自动等待最终响应；无自动请求重发，SDK读取0字节仅轮询RX，其他SDK异常失败。cooperative预算包含drain/TX/RX，DLL不可抢占；旧五个业务LIN API才保留最多两次共享预算、每轮响应窗口至多1.2s的旧语义。失败不证明设备未执行。
+通用接口默认原样返回负响应，NRC78不自动等待最终响应；长耗时 routine 可按批准规范显式启用 `wait_for_final_response=True`，该模式继续接收但不重发请求。SDK读取0字节仅轮询RX，其他SDK异常失败。cooperative预算包含drain/TX/RX，DLL不可抢占；旧五个业务LIN API才保留最多两次共享预算、每轮响应窗口至多1.2s的旧语义。失败不证明设备未执行。
 
 独立用例 [examples/generated/test_lin_sn_write_negative.py](examples/generated/test_lin_sn_write_negative.py) 直接列出上电前置、读取、写入及匹配逻辑，不依赖外部JSON，不消费 `--lin-case-file`。需要JSON驱动时直接运行 [templates/lin_diagnostic_case.py](templates/lin_diagnostic_case.py)，用 `--lin-case-file` 选择数据。两种写法都读22F100匹配prefix62F1，写2EF100+00..16共23字节数据匹配contains7F22；均使用 API 默认值，执行前须审核写入风险，保留SID不匹配警告，不当作标准写入拒绝证明或只读demo。**真实模板与独立脚本已使用 fake 验证；生成完成和离线通过均不是通用路径真机通过结论。**
 

@@ -29,6 +29,7 @@ Author: Kawhi.He。文档契约更新日期：2026-12-21；历史验证日期保
 - 用例标识、目标/摘要：明确是格式、稳定性，还是批准值的精确正确性。
 - 人工确认的前置条件、逐步动作和每步预期、明确后置/清理要求。
 - 选择通用诊断或兼容旧SN profile，以及本次允许的公开API集合。经审核可用 `lin.exchange` 传任意UDS（包括写SN）并用 `asserts.assert_response` 匹配负响应字节；模式/写入等状态变更须单独审核及明确后置风险计划，输入布尔值不代替审批。
+- **Kick LIN UDS 必须覆盖通用默认值：**显式将 NAD 设为 `0x7F`（JSON 中写数值 `127`），并在生成代码中对 `lin.exchange`、`run_steps` 或旧业务诊断 API 显式传入该 NAD。诊断请求 PID `0x3C`、响应 PID `0x3D` 已由实现固定管理，不属于 UDS 请求字节，不能拼进 `request_hex`。普通 LIN 帧用例不应用该 UDS 地址规则。
 - 通信参数：NAD、秒单位预算；省略时只接受明确的默认值 111/3.0。
 - 预期字节、匹配mode及可追溯来源；prefix/contains不等于完整业务正确。旧业务值区SN为23bytes、软件版本64bytes、硬件版本3bytes，通用接口返回完整UDS而非值区。缺必要预期返回 `NEEDS_INPUT`，不以读数自证正确。
 - 参数落地方式：通用模板通过 `--lin-case-file` 读取JSON，省略时使用配套示例；从中绑定steps/nad/timeout_s。旧SN仍只读lab配置的 `skills_readonly`，非默认通信值/批准SN需显式映射。平台需求JSON不能直接传作lab配置，也不能授权执行。
@@ -42,7 +43,7 @@ Author: Kawhi.He。文档契约更新日期：2026-12-21；历史验证日期保
 
 步骤仅接受name/request_hex/expect/save_as，expect仅mode/value_hex/mask_hex/length（mode/value_hex必填）；全组预检后才由执行器I/O，fixture可能已先连接/清队列。每条独立预算、失败即停；返回save_as对应的完整UDS bytes，无自动清理/回滚/变量替换。请求仅UDS、不含3C/3D/NAD/PCI，长度1..4095bytes，自动SF最多6bytes、MF首帧5bytes/后续每帧最多6bytes；不是raw-frame接口，标准路径与旧003专用路径独立。
 
-`allow_state_change` 保留bool兼容，默认True允许任意符合契约的SID；显式False限制非0x22请求，仅用于只读限制，不是审批或权限系统。通用模板及独立写SN示例不读取授权CLI、不传该参数，使用默认值；JSON不允许该字段，schema不变，不承担运行策略。默认允许不代替人工风险审核，也不取消格式、超时与断言预检。负响应原样返回，NRC78不自动等最终响应；无自动请求重发，SDK读取0字节仅轮询RX，其他SDK异常失败，cooperative预算含drain/TX/RX、DLL不可抢占。旧业务API才保留最多两次共享预算/每轮窗口至多1.2s，不能混用。
+`allow_state_change` 保留bool兼容，默认True允许任意符合契约的SID；显式False限制非0x22请求，仅用于只读限制，不是审批或权限系统。通用模板及独立写SN示例不读取授权CLI、不传该参数，使用默认值；JSON不允许该字段，schema不变，不承担运行策略。默认允许不代替人工风险审核，也不取消格式、超时与断言预检。负响应原样返回，NRC78默认不等待最终响应；对规范确认的长耗时routine，可在单个 `lin.exchange` 调用显式设置 `wait_for_final_response=True`，在同一预算内只轮询响应、不重发请求。SDK读取0字节仅轮询RX，其他SDK异常失败，cooperative预算含drain/TX/RX、DLL不可抢占。旧业务API才保留最多两次共享预算/每轮窗口至多1.2s，不能混用。
 
 任意raw-frame注入、LIN break控制、自动电源、CAN、任意串口协议及完整刷机编排等未实现能力返回 `UNSUPPORTED`；普通LIN单帧使用 `lin.send_frame` / `lin.read_frame` 的受限Skill API，不能绕过并直调驱动。只读电流/电压测量限用 [Electrical Meter Skill](ELECTRICAL_METER_SKILL.md) 的 `>>GetVal` 公开API。平台任务须下发字符串参数 `params.meterComPort`（例如 `COM54`）。附件中的寄存器写入、改波特率/地址、清电量等不属于该Skill；生成器不得调用。不能因是写SN、任意UDS或NRC字节匹配而一律拒绝。示例读22F100匹配prefix62F1，写2EF100+00..16共23字节数据匹配contains7F22，详见 [生成指南](SKILL_GENERATOR_GUIDE.md)：写请求需要人工风险审核及明确前后置计划，原始预期回显SID不符必须WARNING，不修正、不解释成标准写入拒绝。
 

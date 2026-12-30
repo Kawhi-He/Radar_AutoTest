@@ -29,13 +29,13 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are externally confirmed.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     print("Step: 1 - Precondition: radar powered on and on flat road")
     print("Power-on state and road condition are manual preconditions, not verified automatically")
 
     # TEST BODY: Send diagnostic session control (10 01 = default/customer mode).
-    # Wire frame: 3C 6F 02 10 01; the exchange API handles PID/NAD/PCI automatically.
+    # Wire frame: 3C 7F 02 10 01; the exchange API handles PID/NAD/PCI automatically.
     print("Step: 2 - Send UDS 10 01 to enter customer mode")
     response = lin.exchange(
         lin_bus,
@@ -44,7 +44,7 @@ def test(lin_bus):
         timeout_s=timeout_s,
     )
 
-    # Expected positive response: 50 01 (full UDS; wire 3D 6F 02 50 01).
+    # Expected positive response: 50 01 (full UDS; wire 3D 7F 02 50 01).
     print("Step: 3 - Verify exact positive response 50 01")
     asserts.assert_response(
         response,

@@ -28,7 +28,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are manual; no automatic power or mode change.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     expected_version = bytes.fromhex("30 30 30 39")  # data1..data4: "0009"
     expected_response = bytes.fromhex("62 F1 89") + expected_version
@@ -37,7 +37,7 @@ def test(lin_bus):
     print("Power-on health and road condition are manual preconditions, not verified here")
 
     # TEST BODY: Send UDS 22 F1 89 and expect exact positive response with 4 data bytes.
-    # Raw LIN frame on wire would be 3C 6F 03 22 F1 89 ...; exchange handles PID/NAD/PCI.
+    # LIN diagnostic frame uses PID 3C and NAD 7F; exchange handles PID/NAD/PCI.
     print("Step: 2 - Send UDS read DID F189 and expect exact 62 F1 89 30 30 30 39")
     response = lin.exchange(
         lin_bus,

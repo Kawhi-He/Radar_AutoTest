@@ -31,7 +31,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Operator powers the ECU and confirms bench readiness.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     eol_request = bytes.fromhex("10 64 52 24 64 59")
     read_did = bytes.fromhex("22 F1 8C")

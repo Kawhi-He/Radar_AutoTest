@@ -63,8 +63,9 @@ def _frames(request, nad):
 def exchange(
     lin_bus: object, request: bytes, *, nad: int = 111,
     timeout_s: float = 3.0, allow_state_change: bool = True,
+    wait_for_final_response: bool = False,
 ) -> bytes:
-    """Send one standard LIN diagnostic request, without request retries.
+    """Send one LIN diagnostic request and optionally wait past NRC 0x78.
 
     Args:
         lin_bus: Existing framework-owned LIN session.
@@ -72,16 +73,21 @@ def exchange(
         nad: Node address in 0..255, default 111.
         timeout_s: Shared cooperative budget for drain, TX and RX in seconds.
         allow_state_change: Defaults to True; False permits only SID 0x22.
+        wait_for_final_response: If True, keep polling response ID 0x3D after
+            a matching NRC 0x78 without resending the original request.
     Returns:
-        First complete UDS response, including negative responses unchanged.
+        First complete UDS response, or the first non-0x78 response when
+        wait_for_final_response is True.
         Raises QaSkillError for invalid inputs, transport errors or timeout.
-        NRC 0x78 is returned, not automatically polled to a final response.
+        By default NRC 0x78 is returned unchanged.
     Author: Kawhi.He.
     """
     started = time.monotonic()
     sent = False
     try:
         _validate(request, nad, timeout_s, allow_state_change)
+        if type(wait_for_final_response) is not bool:
+            raise ValueError("wait_for_final_response must be a boolean")
         lin_bus.require_healthy()
         deadline = started + timeout_s
 
@@ -126,6 +132,8 @@ def exchange(
         payload = bytearray()
         expected_length = None
         sequence = 1
+        pending_count = 0
+        result = None
         while True:
             check_budget()
             try:
@@ -150,8 +158,7 @@ def exchange(
                     pci = frame[1]
                     if 1 <= pci <= 6 and expected_length is None:
                         result = frame[2:2 + pci]
-                        break
-                    if pci & 0xF0 == 0x10 and expected_length is None:
+                    elif pci & 0xF0 == 0x10 and expected_length is None:
                         expected_length = ((pci & 15) << 8) | frame[2]
                         if expected_length <= 6:
                             raise ValueError(
@@ -164,12 +171,38 @@ def exchange(
                         sequence = (sequence + 1) & 15
                         if len(payload) >= expected_length:
                             result = bytes(payload[:expected_length])
-                            break
                     else:
                         raise ValueError(
                             "invalid diagnostic PCI or "
                             "consecutive-frame sequence"
                         )
+
+                    if result is not None:
+                        is_response_pending = (
+                            len(result) == 3
+                            and result[0] == 0x7F
+                            and result[1] == request[0]
+                            and result[2] == 0x78
+                        )
+                        if wait_for_final_response and is_response_pending:
+                            pending_count += 1
+                            logger.info(
+                                "LIN diagnostic NRC 0x78; continuing RX "
+                                "polling without retransmitting request "
+                                "(pending=%d)",
+                                pending_count,
+                            )
+                            print(
+                                "[LIN exchange] NRC 78 response pending; "
+                                "polling for final response without "
+                                "resending request"
+                            )
+                            result = None
+                            payload.clear()
+                            expected_length = None
+                            sequence = 1
+                        else:
+                            break
             time.sleep(min(0.015, max(0.0, deadline - time.monotonic())))
         print(f"[LIN exchange] response={result.hex(' ').upper()}; "
               f"elapsed_s={time.monotonic() - started:.6f}")

@@ -7,7 +7,7 @@ Skill references:
   - SKILLS.md 4.8 asserts.assert_response (exact byte matching)
   - SKILLS.md 2.1 lin_bus fixture (framework-managed session)
 
-Inputs: Powered radar ECU on LIN with NAD=0x6F; operator confirms preconditions.
+Inputs: Powered radar ECU on LIN with NAD=0x7F; operator confirms preconditions.
 Returns: None on exact positive response match; raises QaSkillError otherwise.
 Author: Kawhi.He.
 """
@@ -31,14 +31,14 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are verified manually by the operator.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     print("Step: 1 - Radar powered and LIN bus ready (manual precondition)")
     print("Preconditions: flat road, radar powered-on, LIN wiring confirmed")
     print("Power-on health and road condition are not automatically verified")
 
     # TEST BODY: Send UDS DiagnosticSessionControl defaultSession (10 01).
-    # Raw LIN frame on wire would be 3C 6F 02 10 01; the exchange API
+    # LIN diagnostic frame uses PID 3C and NAD 7F; the exchange API
     # handles NAD, PID and PCI, so we pass only the UDS payload.
     print("Step: 2 - Send UDS 10 01 to enter customer (default) mode")
     response = lin.exchange(

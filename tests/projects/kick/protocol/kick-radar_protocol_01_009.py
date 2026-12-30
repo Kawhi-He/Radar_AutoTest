@@ -7,7 +7,7 @@ Skill references:
   - SKILLS.md 4.5 lin.enter_fct_mode: legacy FCT entry NOT used; custom 10 62 ... request per user spec.
   - TEST_LOGGING.md: print Step: lines for actions not already emitted by run_steps.
 Scope:
-  - Sends the user-specified UDS request 10 62 52 24 64 59 (NAD 0x6F) and verifies an exact 50 62 positive response.
+    - Sends the user-specified UDS request 10 62 52 24 64 59 (NAD 0x7F) and verifies an exact 50 62 positive response.
   - Voltage measurement and lamp visual check are manual preconditions/observations, not automated here.
 Author: Kawhi.He.
 """
@@ -30,10 +30,10 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are confirmed externally before running.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
-    # UDS payload extracted from user wire frame: 3C 6F 06 10 62 52 24 64 59
-    # -> PID=3C, NAD=6F, SF length=06, UDS = 10 62 52 24 64 59
+    # UDS payload extracted from user wire frame: 3C 7F 06 10 62 52 24 64 59
+    # -> PID=3C, NAD=7F, SF length=06, UDS = 10 62 52 24 64 59
     fct_request = bytes.fromhex("10 62 52 24 64 59")
     # Expected positive response for service 0x10 is 0x50 + sub-function + timing bytes;
     # user did not specify full expected payload, so we match the 50 62 prefix only.

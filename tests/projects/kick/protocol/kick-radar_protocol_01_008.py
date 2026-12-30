@@ -31,7 +31,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Communication parameters; power-on is a manual precondition.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     print("Step: 1 - ECU powered on manually; precondition not verified by script")
 
@@ -40,7 +40,7 @@ def test(lin_bus):
     lin.enter_fct_mode(lin_bus, nad=nad, timeout_s=timeout_s)
 
     # Send UDS read request for DID F194 and match exact negative response.
-    # Wire frame: 3C 6F 03 22 F1 94; request payload passed to exchange is only UDS bytes.
+    # Wire frame: 3C 7F 03 22 F1 94; request payload passed to exchange is only UDS bytes.
     print("Step: 3 - Read DID F194; expect exact negative response 7F 22 31")
     response = lin.exchange(
         lin_bus, bytes.fromhex("22 F1 94"), nad=nad, timeout_s=timeout_s,

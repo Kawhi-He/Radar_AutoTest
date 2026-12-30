@@ -97,7 +97,7 @@ YYYYmmdd_HHMMSS_microseconds_<文件stem>.log
 
 这些是**记录与审查要求，不是插件已经为每个操作生成的固定结构字段**。已有路径未输出某字段时如实标注“未记录/不可观察”，不得填想象值。旧五个业务 LIN API 的最多两次尝试/共享预算不变；通用 `exchange` 则无自动请求重发，SDK读取0字节仅轮询RX，其他SDK异常失败，cooperative预算包括drain/TX/RX且DLL不可抢占，`run_steps` 每条各给预算。日志不能把新路径写成旧“两次尝试”，也不能根据多帧TX条数推断请求重发。
 
-通用接口返回完整 UDS bytes，负响应原样保留，NRC78不自动等待最终响应；不能把“收到响应”当作肯定响应或业务通过。`assert_response` 仅做 exact/prefix/contains/masked 字节匹配，不解释NRC。若预期负响应回显SID与请求不匹配，保留WARNING及原始expected/actual，不改预期、不称其证明该请求被标准拒绝。尤其用户指定 `2E F100 + 00..16` 与 contains `7F22` 的示例，必须保留SID不匹配警告，不解释成标准写入拒绝。
+通用接口返回完整 UDS bytes，负响应原样保留，NRC78默认不等待最终响应；长耗时 routine 可经批准显式使用 `wait_for_final_response=True`，继续接收期间不会重发原请求。不能把“收到响应”当作肯定响应或业务通过。`assert_response` 仅做 exact/prefix/contains/masked 字节匹配，不解释NRC。若预期负响应回显SID与请求不匹配，保留WARNING及原始expected/actual，不改预期、不称其证明该请求被标准拒绝。尤其用户指定 `2E F100 + 00..16` 与 contains `7F22` 的示例，必须保留SID不匹配警告，不解释成标准写入拒绝。
 
 ## 5. Capture snapshot 的限制
 

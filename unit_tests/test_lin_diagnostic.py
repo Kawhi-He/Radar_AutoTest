@@ -177,6 +177,48 @@ def test_any_complete_response_including_pending(payload):
     assert bus.tx == [bytes.fromhex("6F 03 22 F1 00 FF FF FF")]
 
 
+def test_exchange_can_wait_for_final_response_after_pending_without_resend():
+    """Continue RX polling after NRC 0x78 without repeating the request.
+
+    Args: None.
+    Returns: None; the fake transport verifies a single request transmission.
+    Author: Kawhi.He.
+    """
+    bus = Bus([frames(b"\x7F\x31\x78") + frames(b"\x71\x01\xF0\x00")])
+
+    response = lin.exchange(
+        bus,
+        b"\x31\x01\xF0\x00",
+        wait_for_final_response=True,
+        timeout_s=1.0,
+    )
+
+    assert response == b"\x71\x01\xF0\x00"
+    assert bus.tx == [bytes.fromhex("6F 04 31 01 F0 00 FF FF")]
+    assert bus.drains == 1
+
+
+def test_wait_for_final_response_times_out_after_pending_without_resend():
+    """Bound NRC 0x78 waiting by the original exchange budget.
+
+    Args: None.
+    Returns: None; the fake clock advances without real waiting.
+    Author: Kawhi.He.
+    """
+    bus = Bus([frames(b"\x7F\x31\x78")])
+
+    with pytest.raises(QaSkillError, match="timeout_s=0.05"):
+        lin.exchange(
+            bus,
+            b"\x31\x01\xF0\x00",
+            wait_for_final_response=True,
+            timeout_s=0.05,
+        )
+
+    assert bus.tx == [bytes.fromhex("6F 04 31 01 F0 00 FF FF")]
+    assert bus.drains == 1
+
+
 def test_zero_read_result_and_wrong_nad_are_polled_without_resend():
     """Poll only RX. Args: None. Returns: None. Author: Kawhi.He."""
     bus = Bus([[ToomossError("LIN_EX_MasterRead", 0)]
@@ -203,6 +245,7 @@ def test_nonread_services_are_allowed_by_default(uds_request):
     {"nad": True}, {"nad": -1}, {"nad": 256}, {"nad": "6F"},
     {"timeout_s": True}, {"timeout_s": 0}, {"timeout_s": float("nan")},
     {"timeout_s": float("inf")}, {"allow_state_change": "yes"},
+    {"wait_for_final_response": 1},
     {"request": b"\x2E\xF1\x00", "allow_state_change": False},
     {"request": b"\x10\x01", "allow_state_change": False},
 ])

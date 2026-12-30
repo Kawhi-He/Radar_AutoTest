@@ -38,7 +38,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Communication parameters; preconditions are manual.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     # 23-byte SN payload used for the write attempt (data1..23).
     sn_write_payload = bytes(range(23))

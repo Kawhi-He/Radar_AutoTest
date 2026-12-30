@@ -27,7 +27,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are verified externally by the operator.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     request_hex = "22 60 00"
     expected_hex = "7F 22 31"

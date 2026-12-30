@@ -52,6 +52,8 @@ from qa_skills import QaSkillError, asserts, lin, run_steps
 
 硬件 fixture 默认连接真机，`--offline` 显式跳过硬件 fixture，不将业务用例改为 fake 执行。纯 `unit_tests` 使用 fake/mock，无需该开关也不访问真机。领科协议目录内的用例由目录级 autouse fixture 自动依赖 `lin_activation`；根 `tests/` 下带 `fct` 与 `lin` 标记的旧用例也由 [tests/conftest.py](tests/conftest.py) 自动启用；其他生成 LIN 用例须在测试参数中声明该 fixture。激活严格执行 `framework/kick_lin_activation.py` 中的 LDF `FM_Normal_LHZCU_LIN8` 六个调度槽，槽间隔10ms（整轮约60ms），不再要求实验室本地配置激活帧。`KickSnsrDetnEnb_l` 在 frame ID `0x13` 的 bit 5 置 ON，对应 payload `20 00 00 00 00 00 00 11`，使用增强校验；完整帧表见下方。fixture 启动后先运行10秒预热，测试期间持续循环，结束后停止。通用模板及独立写 SN 示例不读取授权 CLI、不传 `allow_state_change`，使用 API 默认 `True`；需要只读限制的 Python 调用可显式传 `False`。JSON 不允许 `allow_state_change` 字段，schema 不变，也不承担运行策略；`allowed_apis` 或审批文字不能代替人工风险审核。单设备禁止 pytest-xdist 并行（`-n`、`--numprocesses`、worker 等）；当前 pytest 配置钩子主动拒绝并行 worker。不得通过另一进程同时占用设备。
 
+**Kick LIN UDS 专用通信配置：**所有 Kick 诊断请求的 NAD 必须显式使用 `0x7F`（JSON 数值为 `127`），包括 `lin.exchange`、`run_steps` 与旧业务诊断 API；不得依赖通用 API 的 NAD 默认值 `111`。诊断请求 PID 固定为 `0x3C`、响应 PID 固定为 `0x3D`，由标准诊断实现管理；它们不是 UDS payload，不要添加到 `request` / `request_hex`，也不要给普通 LIN 帧 API 使用。此专用规则不改变其他项目的通用 NAD 默认值。生成或复制 Kick UDS 用例时，必须显式传 `nad=0x7F`；Kick 普通 LIN 帧用例不使用 UDS NAD。
+
 无参数 `pytest` 会收集业务硬件测试，应始终指定目标文件或 `unit_tests` 目录；不要把整个业务目录当作安全默认执行目标。设备未连接、无响应或连接失败不是正常离线跳过，须按实际 setup/通信错误处理。
 
 ### 2.2 实验室配置
@@ -159,7 +161,7 @@ device=<device>; action=<action>; reason=<reason>
 
 `lin.exchange` 默认 `nad=111`、`timeout_s=3.0`；每次调用只有一次请求发送流程，**无自动请求重发**。协作式预算包含参数/健康检查、drain、TX、RX 及期间调度；DLL 调用不可抢占，返回 Python 后检查预算，不保证严格在 3 s 内返回。这里没有旧业务 API 的“两次尝试/每轮 1.2 s”规则。
 
-返回首个完整 UDS `bytes`（包括原样负响应），不是 `LinReading`；不会核对响应 SID/DID 是否与请求匹配，业务匹配由断言负责。NRC `0x78` 也直接返回，**不自动等待最终响应**。SDK读取返回0字节仅继续轮询RX（不重发请求），其他SDK异常、预算耗尽或帧格式错误即失败；状态可能已改变，不能自动重发。`run_steps` 为每条 exchange 各给独立预算，不是整组步骤共享 3 s，也不涵盖 fixture 生命周期。
+返回首个完整 UDS `bytes`（包括原样负响应），不是 `LinReading`；不会核对响应 SID/DID 是否与请求匹配，业务匹配由断言负责。NRC `0x78` 默认直接返回；调用方可显式启用 `wait_for_final_response=True`，让同一次 exchange 在原总预算内继续轮询响应帧，直到非 `0x78` 最终响应或超时，期间**不重发原请求**。SDK读取返回0字节仅继续轮询RX（不重发请求），其他SDK异常、预算耗尽或帧格式错误即失败；状态可能已改变，不能自动重发。`run_steps` 为每条 exchange 各给独立预算，不是整组步骤共享 3 s，也不涵盖 fixture 生命周期。
 
 ## 4. 公共 API 逐项契约
 
@@ -377,7 +379,7 @@ asserts.assert_equal(b"ABC", b"ABC", label="Binary equality example")
 
 Python 相等不是强制类型相同，如 `1 == True`；需要类型校验时在准备阶段显式验证。二进制传 `data`，不要传 `text` 假装完整值。不能捕获此异常后只打印并继续当作通过；没有批准预期时不得用实测值自比来证明产品值正确。
 
-### 4.7 `lin.exchange(lin_bus: object, request: bytes, *, nad: int = 111, timeout_s: float = 3.0, allow_state_change: bool = True) -> bytes`
+### 4.7 `lin.exchange(lin_bus: object, request: bytes, *, nad: int = 111, timeout_s: float = 3.0, allow_state_change: bool = True, wait_for_final_response: bool = False) -> bytes`
 
 | 参数 | 约束与含义 |
 |---|---|
@@ -386,10 +388,11 @@ Python 相等不是强制类型相同，如 `1 == True`；需要类型校验时�
 | `nad` | 0..255 的真整数，默认 111（0x6F），不接受 bool |
 | `timeout_s` | 有限正 int/float，秒，默认 3.0；不接受 bool，协作式而非硬截止 |
 | `allow_state_change` | 真 bool，默认 True，允许任意符合契约的 SID；显式 False 限制非 0x22 请求，仅用于只读限制，不是审批；不来自 JSON |
+| `wait_for_final_response` | 真 bool，默认 False。True 时仅对与请求 SID 匹配的 `7F <SID> 78` 继续接收，不重新发送请求；共享同一 `timeout_s` 预算 |
 
 接口自动封装标准 LIN 诊断：UDS 长度不超过 6 bytes 使用 SF；更长时 FF 携带前 5 bytes，后续 CF 各携带最多 6 bytes，末帧填充不进入返回值。发送使用 0x3C、接收使用 0x3D，由实现管理 NAD/PCI/序号和重组；**这不是 raw-frame 接口**。标准路径与旧 003 的项目专用发送格式独立，不得擅自替换旧业务路径。
 
-成功返回首个完整 UDS `bytes`，保留 SID、DID、负响应等原始内容，不自动解码、去除业务字段或判定响应业务正确性。NRC 0x78 原样返回，不等待最终响应。无自动请求重发，SDK读取0字节仅继续轮询RX，其他SDK异常立即抛 `QaSkillError`；失败可能已经发送并改变设备状态。时间语义见第 3.4 节。以下断言接口负责按获批准的规则匹配响应。
+默认成功返回首个完整 UDS `bytes`，保留 SID、DID、负响应等原始内容，不自动解码、去除业务字段或判定响应业务正确性。默认 NRC 0x78 原样返回；只有用例按 routine 规范明确启用 `wait_for_final_response=True` 时，才在原预算内继续接收相同诊断响应通道上的帧，舍弃匹配请求 SID 的 NRC 0x78 并等候后续非 NRC 0x78 响应。该模式不重新发送请求；如最终响应在预算内未到达则超时失败。无自动请求重发，SDK读取0字节仅继续轮询RX，其他SDK异常立即抛 `QaSkillError`；失败可能已经发送并改变设备状态。时间语义见第 3.4 节。以下断言接口负责按获批准的规则匹配响应。
 
 ### 4.8 `asserts.assert_response(actual: bytes, expected: bytes, *, mode: str = "exact", mask: bytes = None, length: int = None, label: str = "UDS response") -> None`
 

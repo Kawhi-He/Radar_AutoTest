@@ -47,6 +47,7 @@ electrical_meter。参数从当前平台任务 params.meterComPort 读取。不�
 
 通用请求只含 UDS bytes，不含 3C/3D PID、NAD、PCI 或填充，长度 1..4095。
 默认 nad=111、timeout_s=3.0 秒；NAD 为 0..255 真整数，预算为有限正数，拒绝 bool。
+针对 Kick LDF 项目时覆盖该通用 NAD 默认值：所有 UDS 诊断调用（包括 run_steps 与旧业务诊断 API）均显式传 `nad=0x7F`；JSON 数值写为 `127`。请求 PID `0x3C` 与响应 PID `0x3D` 由实现固定处理，不得放入 UDS payload 或 `request_hex`。不要将 Kick UDS 地址规则套用于普通 LIN 帧测试或其他项目。
 exchange/run_steps 保留 allow_state_change bool，默认 True 允许任意符合契约的 SID；
 显式 False 限制非0x22请求，用于只读限制，不是审批或权限系统。
 模板及独立写SN示例不读取授权 CLI、不传 allow_state_change，使用 API 默认值。
@@ -56,7 +57,7 @@ JSON 不允许 allow_state_change 字段，schema不变；JSON/API集合/审批�
 无参数 pytest 会收集业务硬件测试，必须指定目标文件或 unit_tests 目录。
 真机仍需人工供电/接线/风险审核、设备空闲及单设备串行，禁止 xdist/并发。
 
-exchange 返回首个完整 UDS bytes，负响应原样返回，NRC78 不自动等待最终响应。
+exchange 默认返回首个完整 UDS bytes，负响应原样返回，NRC78 不自动等待最终响应。只有测试规范明确要求等待长耗时 routine 的最终响应时，才给 lin.exchange 显式传 wait_for_final_response=True；该选项在同一预算内继续接收，不重发原请求。timeout_s 必须按 routine 的批准执行时长设置，仍是协作式预算。
 标准 SF/MF 自动分帧重组；不是 raw-frame，和旧003专用路径独立，不得擅自替换旧路径。
 通用 exchange 不自动重发；SDK读取返回0字节仅继续轮询RX，其他SDK异常失败。
 单次协作式预算包含 drain/TX/RX，DLL不可抢占。
@@ -132,7 +133,7 @@ response = lin.read_frame(lin_bus, approved_response_id, timeout_s=1.0)
 
 用于已批准的 UDS 请求 + 完整响应字节匹配。默认使用 `run_steps`，需要显式代码控制且仍满足公开契约时可用 `lin.exchange` + `assert_response`。传入的是 UDS，不是 LIN 帧：长度不超过 6 bytes 使用 SF，长请求 FF 携带 5 bytes、CF 每帧最多 6 bytes；实现管理 PID/NAD/PCI/填充/重组。请求长度 1..4095 bytes，不等于支持任意帧注入或完整刷机协议。
 
-每次 exchange 无自动请求重发；SDK读取0字节视为暂未收到帧，仅轮询RX到预算耗尽，其他SDK异常失败。协作式预算包括 drain/TX/RX，DLL 不能强制抢占；每条步骤各自预算，不是整个用例总超时。负响应（含 NRC78）原样返回，不自动轮询最终响应、不保证响应 SID/DID 相关性。只有匹配规则通过才表示**规定字节条件**成立，不自动证明写入成功、制造正确或某个请求被拒绝。
+每次 exchange 无自动请求重发；SDK读取0字节视为暂未收到帧，仅轮询RX到预算耗尽，其他SDK异常失败。协作式预算包括 drain/TX/RX，DLL 不能强制抢占；每条步骤各自预算，不是整个用例总超时。负响应（含 NRC78）默认原样返回；仅显式 wait_for_final_response=True 时在不重发原请求的前提下等待最终响应。默认不保证响应 SID/DID 相关性。只有匹配规则通过才表示**规定字节条件**成立，不自动证明写入成功、制造正确或某个请求被拒绝。
 
 ### 3.3 可选旧只读 SN profile
 

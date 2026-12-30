@@ -29,7 +29,7 @@ def test_kick_radar_protocol_01_005(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Communication parameters; power-on is a manual precondition.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     request_hex = "22 F1 95"
     expected_prefix_hex = "62 F1 95"

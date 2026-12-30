@@ -33,7 +33,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Validate constants and preconditions; never switch power.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     fct_request = bytes.fromhex("10 62 52 24 64 59")
     fct_expected_prefix = bytes.fromhex("50 62")

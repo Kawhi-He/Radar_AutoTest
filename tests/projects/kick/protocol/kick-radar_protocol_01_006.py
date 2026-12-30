@@ -5,7 +5,7 @@ Skill references:
   - SKILLS.md 4.7 lin.exchange: sends UDS request, returns full UDS response bytes.
   - SKILLS.md 4.8 asserts.assert_response: exact/prefix/contains/masked byte matching.
   - SKILLS.md 2.1 lin_bus fixture: framework-managed session; no raw frame access.
-Inputs: Powered radar ECU on LIN; NAD=0x6F, request SID 22 F1 96.
+Inputs: Powered radar ECU on LIN; NAD=0x7F, request SID 22 F1 96.
 Returns: None on exact negative response match; raises QaSkillError otherwise.
 Author: Kawhi.He.
 """
@@ -28,7 +28,7 @@ def test(lin_bus):
     Author: Kawhi.He.
     """
     # TEST SETUP: Preconditions are externally confirmed.
-    nad = 0x6F
+    nad = 0x7F
     timeout_s = 3.0
     request_hex = "22 F1 96"
     expected_hex = "7F 22 31"
