@@ -47,7 +47,10 @@ def test(lin_bus, lin_activation):
     print("Precondition 'level road' is external; not automatically verified")
 
     print("Step: 2 - Send UDS 22 F1 95 to read internal software version")
-    response = lin.exchange(lin_bus, request, nad=nad, timeout_s=timeout_s)
+    response = lin.exchange(
+      lin_bus, request, nad=nad, timeout_s=timeout_s,
+      wait_for_final_response=True,
+    )
 
     print("Step: 3 - Verify positive response prefix 62 F1 95")
     asserts.assert_response(

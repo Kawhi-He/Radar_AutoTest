@@ -49,6 +49,7 @@ def test(lin_bus):
     print("Step: 3 - Write distance index 0x06 to DID 0x6001; expect positive response 6E 60 01")
     write_response = lin.exchange(
         lin_bus, write_index_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         write_response, expected_write_response, mode="exact",

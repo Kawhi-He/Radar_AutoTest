@@ -47,6 +47,7 @@ def test(lin_bus):
         bytes.fromhex(request_hex),
         nad=nad,
         timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         response,

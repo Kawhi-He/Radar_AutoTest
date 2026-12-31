@@ -50,6 +50,7 @@ def test(lin_bus):
     read_request = bytes([0x22, (did >> 8) & 0xFF, did & 0xFF])
     read_response = lin.exchange(
         lin_bus, read_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         read_response, expected_read_prefix, mode="prefix",
@@ -69,6 +70,7 @@ def test(lin_bus):
     )
     write_response = lin.exchange(
         lin_bus, write_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         write_response, expected_write_response, mode="exact",

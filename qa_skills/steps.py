@@ -68,15 +68,22 @@ def run_steps(
                         "save_as must be a unique nonempty string"
                     )
                 saved_names.add(save_as)
-            prepared.append(
-                (name, request, expected, mode, mask, length, save_as)
+            positive_sid = (request[0] + 0x40) & 0xFF
+            wait_for_final_response = (
+                bool(expected)
+                and expected[0] == positive_sid
             )
+            prepared.append((
+                name, request, expected, mode, mask, length, save_as,
+                wait_for_final_response,
+            ))
     except Exception as exc:
         raise QaSkillError("UTA0504/LIN", "validate_steps", str(exc)) from exc
 
     saved = {}
     for index, entry in enumerate(prepared, 1):
-        name, request, expected, mode, mask, length, save_as = entry
+        (name, request, expected, mode, mask, length, save_as,
+         wait_for_final_response) = entry
         started = perf_counter()
         response = None
         print(f"Step: {name}")
@@ -92,8 +99,11 @@ def run_steps(
                 "not proving request rejection"
             )
         try:
-            response = exchange(lin_bus, request, nad=nad, timeout_s=timeout_s,
-                                allow_state_change=allow_state_change)
+            response = exchange(
+                lin_bus, request, nad=nad, timeout_s=timeout_s,
+                allow_state_change=allow_state_change,
+                wait_for_final_response=wait_for_final_response,
+            )
             asserts.assert_response(response, expected, mode=mode, mask=mask,
                                     length=length, label=name)
         except Exception as exc:

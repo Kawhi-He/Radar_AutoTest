@@ -48,6 +48,7 @@ def test(lin_bus):
     print("Step: 1 - Enter EOL diagnostic session")
     eol_response = lin.exchange(
         lin_bus, eol_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         eol_response, bytes.fromhex("50 64"), mode="prefix",
@@ -58,6 +59,7 @@ def test(lin_bus):
     print("Step: 2 - Read SN DID F18C and verify 20-byte value")
     read_response = lin.exchange(
         lin_bus, read_did, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         read_response, expected_read_prefix, mode="prefix",
@@ -75,6 +77,7 @@ def test(lin_bus):
           "this is a state-changing operation approved manually")
     write_response = lin.exchange(
         lin_bus, write_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         write_response, expected_write_response, mode="exact",

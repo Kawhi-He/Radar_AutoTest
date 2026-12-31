@@ -44,7 +44,10 @@ def test(lin_bus):
 
     # TEST BODY: Send UDS read by identifier 0xF004 and match prefix + length.
     print("Step: 2 - Send 22 F0 04 to read supply voltage")
-    response = lin.exchange(lin_bus, request, nad=nad, timeout_s=timeout_s)
+    response = lin.exchange(
+        lin_bus, request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
+    )
     asserts.assert_response(
         response,
         expected_prefix,

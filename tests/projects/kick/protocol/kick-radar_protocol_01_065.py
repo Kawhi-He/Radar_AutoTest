@@ -46,6 +46,7 @@ def test(lin_bus):
         bytes.fromhex(request_hex),
         nad=nad,
         timeout_s=timeout_s,
+        wait_for_final_response=False,
     )
     print(f"Response HEX: {response.hex(' ').upper()}")
     print("WARNING: NRC 0x78 (requestCorrectlyReceived-ResponsePending) is returned "

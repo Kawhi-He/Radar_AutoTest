@@ -51,6 +51,7 @@ def test(lin_bus):
     print("Step: 2 - Send 22 F1 95 to read software version")
     response = lin.exchange(
         lin_bus, request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     print(f"Response HEX: {response.hex(' ').upper()}")
 

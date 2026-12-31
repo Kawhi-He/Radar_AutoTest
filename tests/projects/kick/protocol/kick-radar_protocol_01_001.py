@@ -54,6 +54,7 @@ def test(lin_bus):
         bytes.fromhex("22 F1 00"),
         nad=nad,
         timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         read_response,
@@ -84,6 +85,7 @@ def test(lin_bus):
         write_request,
         nad=nad,
         timeout_s=timeout_s,
+        wait_for_final_response=False,
     )
     asserts.assert_response(
         write_response,

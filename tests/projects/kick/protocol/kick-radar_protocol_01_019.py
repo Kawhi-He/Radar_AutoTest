@@ -42,6 +42,7 @@ def test(lin_bus):
         bytes.fromhex("10 01"),
         nad=nad,
         timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
 
     # Expected positive response: 50 01 (full UDS; wire 3D 7F 02 50 01).

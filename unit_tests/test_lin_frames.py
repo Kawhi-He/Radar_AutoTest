@@ -89,6 +89,42 @@ def test_send_frame_with_enhanced_checksum():
     ]
 
 
+def test_exchange_frame_reserves_response_from_keepalive():
+    response = bytes.fromhex("00 FF FF FF FF FF FF FF")
+
+    class TransactionDevice(FakeFrameDevice):
+        def lin_read(self, channel, frame_id):
+            if threading.current_thread().name == "lin-keepalive":
+                raise gm.ToomossError("LIN_EX_MasterRead", 0)
+            self.read_ids.append((channel, frame_id))
+            return response
+
+    device = TransactionDevice()
+    bus = DeviceSession(device, lin_channel=2)
+    bus.connected = True
+    keepalive_polling = threading.Event()
+    original_read_lin = bus.read_lin
+
+    def observe_keepalive_poll(frame_id):
+        if threading.current_thread().name == "lin-keepalive":
+            keepalive_polling.set()
+        return original_read_lin(frame_id)
+
+    bus.read_lin = observe_keepalive_poll
+    with lin.keep_active(bus, [("read", 0x14)], interval_s=0.005):
+        assert keepalive_polling.wait(timeout=1.0)
+        actual = lin.exchange_frame(
+            bus, 0x13, bytes.fromhex("20 00 00 00 00 00 00 11"), 0x14,
+            timeout_s=0.2, enhanced_checksum=True,
+        )
+
+    assert actual == response
+    assert device.sent == [
+        (2, 0x13, bytes.fromhex("20 00 00 00 00 00 00 11"), True)
+    ]
+    assert device.read_ids == [(2, 0x14)]
+
+
 def test_read_screenshot_response_frame_payload():
     response = bytes.fromhex("00 FF FF FF FF FF FF")
     bus = make_bus([gm.ToomossError("LIN_EX_MasterRead", 0), response])
@@ -149,6 +185,17 @@ def test_read_timeout_does_not_retransmit_any_frame(monkeypatch):
         lin.read_frame(bus, 0x14, timeout_s=0.03)
     assert len(bus.device.sent) == 1
     assert len(bus.device.read_ids) > 0
+
+
+def test_exchange_frame_validates_response_and_timeout_before_send():
+    bus = make_bus()
+    for rx_frame_id, timeout_s in [(64, 0.1), (0x14, 0)]:
+        with pytest.raises(QaSkillError):
+            lin.exchange_frame(
+                bus, 0x13, b"\x00", rx_frame_id,
+                timeout_s=timeout_s,
+            )
+    assert bus.device.sent == []
 
 
 def test_receive_transport_failure_preserves_cause():

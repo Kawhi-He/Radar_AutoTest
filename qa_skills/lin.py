@@ -6,7 +6,7 @@ Author: Kawhi.He.
 import logging
 import math
 import time
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from dataclasses import dataclass
 from typing import Optional
 
@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 __all__ = [
     "LinReading", "exchange", "read_sn", "read_software_version",
     "read_hardware_version", "enter_customer_mode", "enter_fct_mode",
-    "send_frame", "read_frame", "keep_active",
+    "send_frame", "read_frame", "exchange_frame", "keep_active",
 ]
 
 
@@ -248,6 +248,62 @@ def read_frame(
             _identity(lin_bus), action,
             f"{exc}; elapsed_s={elapsed_s:.3f}; timeout_s={timeout_s!r}",
         ) from exc
+
+
+def exchange_frame(
+    lin_bus: object, tx_frame_id: int, tx_data: bytes, rx_frame_id: int, *,
+    timeout_s: float = 1.0, enhanced_checksum: bool = False,
+) -> bytes:
+    """Send an ordinary LIN frame and read its response without races.
+
+    Args:
+        lin_bus: Existing framework-owned LIN session.
+        tx_frame_id: Six-bit transmit frame ID.
+        tx_data: Transmit payload containing 1 through 8 bytes.
+        rx_frame_id: Six-bit response frame ID reserved during the exchange.
+        timeout_s: Finite positive receive budget in seconds.
+        enhanced_checksum: Whether the transmit frame uses enhanced checksum.
+    Returns:
+        Received response payload bytes; raises QaSkillError on failure.
+    Author: Kawhi.He.
+    """
+    try:
+        _validate_frame_id(tx_frame_id)
+        _validate_frame_id(rx_frame_id)
+    except ValueError as exc:
+        raise QaSkillError(
+            _identity(lin_bus), "exchange_frame", str(exc)
+        ) from exc
+    if not isinstance(tx_data, bytes) or not 1 <= len(tx_data) <= 8:
+        raise QaSkillError(
+            _identity(lin_bus), "exchange_frame",
+            "tx_data must be bytes with length 1..8",
+        )
+    if type(enhanced_checksum) is not bool:
+        raise QaSkillError(
+            _identity(lin_bus), "exchange_frame",
+            "enhanced_checksum must be a boolean",
+        )
+    if (
+        isinstance(timeout_s, bool)
+        or not isinstance(timeout_s, (int, float))
+        or not math.isfinite(timeout_s) or timeout_s <= 0
+    ):
+        raise QaSkillError(
+            _identity(lin_bus), "exchange_frame",
+            "timeout_s must be a finite positive number",
+        )
+    transaction_factory = getattr(lin_bus, "lin_frame_transaction", None)
+    transaction = (
+        transaction_factory((rx_frame_id,))
+        if transaction_factory is not None else nullcontext()
+    )
+    with transaction:
+        send_frame(
+            lin_bus, tx_frame_id, tx_data,
+            enhanced_checksum=enhanced_checksum,
+        )
+        return read_frame(lin_bus, rx_frame_id, timeout_s=timeout_s)
 
 
 @contextmanager

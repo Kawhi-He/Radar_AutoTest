@@ -40,6 +40,7 @@ def test(lin_bus):
     print("Step: 2 - Send FCT mode entry request and expect 50 62 positive prefix")
     response = lin.exchange(
         lin_bus, fct_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         response, expected_prefix, mode="prefix",

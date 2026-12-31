@@ -19,6 +19,7 @@ class DeviceSession:
         self._lin_tx_lock = threading.RLock()
         self._keepalive_active = False
         self._keepalive_read_ids = set()
+        self._keepalive_paused_read_ids = set()
         self._keepalive_worker = None
 
     def connect(self):
@@ -99,14 +100,21 @@ class DeviceSession:
         Author: Kawhi.He.
         """
         self.require_healthy()
-        if (
-            frame_id in self._keepalive_read_ids
-            and threading.current_thread() is not self._keepalive_worker
-        ):
-            raise RuntimeError(
-                f"LIN frame 0x{frame_id:02X} is polled by keepalive"
-            )
+        current_thread = threading.current_thread()
         with self._lin_io_lock:
+            if (
+                frame_id in self._keepalive_paused_read_ids
+                and current_thread is self._keepalive_worker
+            ):
+                return b""
+            if (
+                frame_id in self._keepalive_read_ids
+                and current_thread is not self._keepalive_worker
+                and frame_id not in self._keepalive_paused_read_ids
+            ):
+                raise RuntimeError(
+                    f"LIN frame 0x{frame_id:02X} is polled by keepalive"
+                )
             return self.device.lin_read(self.lin_channel, frame_id)
 
     @contextmanager
@@ -122,6 +130,36 @@ class DeviceSession:
         self.require_healthy()
         with self._lin_tx_lock:
             yield
+
+    @contextmanager
+    def lin_frame_transaction(self, read_frame_ids=()):
+        """Reserve LIN I/O against keepalive for a foreground frame exchange.
+
+        Args:
+            read_frame_ids: Frame IDs the foreground thread will poll while
+                holding this transaction.
+        Returns:
+            A context that pauses keepalive reads of reserved IDs and
+            serializes each LIN operation until the context exits.
+        Author: Kawhi.He.
+        """
+        self.require_healthy()
+        frame_ids = set(read_frame_ids)
+        if any(type(frame_id) is not int or not 0 <= frame_id <= 0x3F
+               for frame_id in frame_ids):
+            raise ValueError(
+                "reserved LIN frame IDs must be integers in 0..63"
+            )
+        self._lin_tx_lock.acquire()
+        self._lin_io_lock.acquire()
+        previous_read_ids = self._keepalive_paused_read_ids
+        self._keepalive_paused_read_ids = previous_read_ids | frame_ids
+        try:
+            yield
+        finally:
+            self._keepalive_paused_read_ids = previous_read_ids
+            self._lin_io_lock.release()
+            self._lin_tx_lock.release()
 
     @contextmanager
     def keep_lin_active(

@@ -1,0 +1,978 @@
+/*************************************************************/
+//                                                                                     
+// Description : LIN description file created by PREEvision  
+// Created     : 4/2/26 8:06 PM
+//                                                                                     
+/*************************************************************/
+
+LIN_description_file;
+LIN_protocol_version = "2.1";
+LIN_language_version = "2.1";
+LIN_speed = 19.2 kbps;
+
+Nodes {
+  Master: LHZCU, 5 ms, 0 ms; 
+  Slaves: KickSnsr, DTSPRL, FLSLMM;
+}
+
+Signals {
+  DrvrDoorOpenSts_l_LHZCU: 2, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  KickSnsrPlayProtn_l: 1, 0, KickSnsr, LHZCU; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  KickSnsrDetnEnb_l: 1, 0, LHZCU, KickSnsr; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  KickSnsrDfct_l: 1, 0, KickSnsr, LHZCU; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  KickSnsrEleDfct_l: 1, 0, KickSnsr, LHZCU; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  KickSnsrKickDetnSts_l: 1, 0, KickSnsr, LHZCU; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  DrvrSeatMsagSwSts_SW_l: 1, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:按摩物理开关状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  VehLckSts_l_LHZCU: 3, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  KickSnsrOvrvltg_l: 1, 0, KickSnsr, LHZCU; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  KickSnsrLINRespErr_l: 1, 0, KickSnsr, LHZCU; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  KickSnsrSts_l: 1, 0, KickSnsr, LHZCU; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  AirbagDpl_l_LHZCU: 1, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:座椅子系统
+  KickSnsrUndrvltg_l: 1, 0, KickSnsr, LHZCU; // Period(ms):TBDSignal Group:null功能安全:null信息安全:null有无服务标签:null发送方描述:null接收方描述:nullMax. acceptable latency(ms):nullRepetition Period(ms):nullNum. Of Repetition:nullSignal Type:ENM备注:null
+  FwdLkngAmbtLghtLvlLIN8_l: 8, 0, LHZCU, KickSnsr; // Period(ms):70(仅供参考，因存在多条调度表导致计算可能存在偏差，请以ldf文件为准)Signal Group:功能安全:ASIL QM信息安全:NA有无服务标签:发送方描述:水平光线流明值接收方描述:KickSnsrMax. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:尾门
+  UsgMd_l_LHZCU: 4, 1, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:VS信号接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+  DrvrSeatSptSpRclCmd_l: 2, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾座椅支撑停止自动调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+  DrvrSeatLumbrSptBRclCmd_l: 8, 255, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托气袋B自动调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:座椅
+  DrvrSeatLumbrSptARclCmd_l: 8, 255, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托气袋A自动调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:座椅
+  DrvrPhysicalKeySts_l: 2, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾物理按键故障状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+  DrvrSeatLumbrSptAPrsSts_l: 8, 255, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾座椅腰托气袋A压力状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:座椅
+  DrvrDetSts_l_LHZCU: 2, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾座椅占位信号接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+  VehMdV_l_LHZCU: 1, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:VS信号接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):NANum. Of Repetition:NASignal Type:ENM备注:座椅
+  DrvrSeatLumbrSptBPrsSts_l: 8, 255, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾座椅腰托气袋B压力状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:座椅
+  DrvrSeatMasgTimeSts_l: 4, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩时间状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+  VehMd_l_LHZCU: 4, 1, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:VS信号接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):NANum. Of Repetition:NASignal Type:ENM备注:座椅
+  UsgMdV_l_LHZCU: 1, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:VS信号接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+  DrvrSeatMasgTimeReq_l: 4, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩时间请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+  VehSideLghtSts_l_LHZCU: 1, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-背光显示接收方描述:左侧-背光显示Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPSunShaReq_l: 3, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-天窗遮阳帘接收方描述:用户按下触摸开关，立刻发信号，发三帧，不区分长短按，不等待松手后再发送。在开关处于任意一个故障时，若用户再次请求到控制开关（例如遮阳帘一键开/关），此时开关依旧保持发0x0（no request）。若故障恢复，若用户再次请求到控制开关（例如遮阳帘一键开/关），此时开关发一次对应的调节请求后恢复到0x0（no request）。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPRrACBloLvlIncReq_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-后排空调风量-右箭头升高挡位接收方描述:短按：触摸时间小于0.6s，松手发三帧0x1，开关段码屏先假显    域控控制空调升挡/降挡，开关操作结束后2s内不做回读，2s后根据收到的域控发来的总线信号直接显示真实挡位。（短按步长1档/次）长按触摸时间≥0.6s触发长按。等于0.6s时，增加1档，之后按如下逻辑顺序升挡/降挡：1档/500ms，1档/400ms，1档/300ms，1档/300ms，1档/300ms…….，开关操作结束后2s内不做回读，2s后根据收到的域控信号直接显示真实挡位。开关信号发送逻辑：仅0x2信号有效，每次升/降档发三帧0x2，再发0x0。升/降档几次，发几轮次的连续三帧0x2。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPRrACTemDsp_l: 6, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-后排空调温度显示接收方描述:左侧-后排空调温度显示Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPRrACOnOffReq_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧后排空调电源按键请求开启/关闭空调接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:
+  LDTSPLockSta_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-面板锁状态反馈接收方描述:DTSP_RL周期性持续发有效的解闭锁状态信号值（0x1/0x2）给LHZCUMax. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPRrACBloLvlRedReq_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-后排空调风量-左箭头降低挡位接收方描述:短按：触摸时间小于0.6s，松手发三帧0x1，开关段码屏先假显    域控控制空调升挡/降挡，开关操作结束后2s内不做回读，2s后根据收到的域控发来的总线信号直接显示真实挡位。（短按步长1档/次）长按触摸时间≥0.6s触发长按。等于0.6s时，增加1档，之后按如下逻辑顺序升挡/降挡：1档/500ms，1档/400ms，1档/300ms，1档/300ms，1档/300ms…….，开关操作结束后2s内不做回读，2s后根据收到的域控信号直接显示真实挡位。开关信号发送逻辑：仅0x2信号有效，每次升/降档发三帧0x2，再发0x0。升/降档几次，发几轮次的连续三帧0x2。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPDiaLinError_l: 1, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-自诊断-LIN通讯故障接收方描述:False：Normal;True：LIN_Response_Error;诊断由空调子系统承接，左域控记录左DTSP(Touch bar)故障，右域控记录右DTSP(Touch bar)故障。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:DTSP
+  LDTSPRrACTemIncReq_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-后排空调温度-右箭头升高温度接收方描述:短按：触摸时间小于0.6s，松手发三帧0x1，开关段码屏先假显    域控控制空调升温/降温，开关操作结束后2s内不做回读，2s后根据收到的域控发来的总线信号直接显示真实温度。（短按步长0.5℃/次）长按触摸时间≥0.6s触发长按。等于0.6s时，增加0.5℃，之后按如下逻辑顺序升温/降温：0.5℃/500ms，0.5℃/400ms，0.5℃/300ms，0.5℃/300ms，0.5℃/300ms…….，开关操作结束后2s内不做回读，2s后根据收到的域控信号直接显示真实温度。开关信号发送逻辑：仅0x2信号有效，每次升温发三帧0x2，再发0x0。升温几次，发几轮次的连续三帧0x2。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPRrSeatHeatReq_l: 1, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-座椅加热-短按切换加热挡位接收方描述:False：No_Request;True：Press;座椅通风加热，按下即发三帧0x1。假显逻辑：开关操作结束后2s内不做回读，2s后根据收到的域控信号直接显示真实挡位Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:DTSP
+  LDTSPDiaButStuError_l: 1, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-自诊断-触摸按键卡滞接收方描述:False：Normal;True：Button_Stuck_Error;诊断由空调子系统承接，左域控记录左DTSP(Touch bar)故障，右域控记录右DTSP(Touch bar)故障。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:DTSP
+  LDTSPRrACBloModChaDsp_l: 3, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-后排空调吹风模式-吹风模式显示接收方描述:左侧-后排空调吹风模式-吹风模式显示Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPRrACOnOffRes_l: 2, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:发送空调开启/关闭状态信号给开关接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:
+  LDTSPRrSeatHeatLvlDsp_l: 2, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-座椅加热-加热挡位显示接收方描述:左侧-座椅加热-加热挡位显示Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPDiaDCDCError_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-自诊断-灯光供电故障接收方描述:诊断由空调子系统承接，左域控记录左DTSP(Touch bar)故障，右域控记录右DTSP(Touch bar)故障。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPDiaLCDICError_l: 1, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-自诊断-LCD驱动IC故障接收方描述:False：Normal;True：LCD_IC_Error;诊断由空调子系统承接，左域控记录左DTSP(Touch bar)故障，右域控记录右DTSP(Touch bar)故障。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:DTSP
+  LDTSPRrSeatVenLvlDsp_l: 2, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-座椅通风-通风挡位显示接收方描述:左侧-座椅通风-通风挡位显示Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPLockReq_l: 2, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-面板锁控制请求接收方描述:中控屏每次按下解/闭锁HMI按键，ZXD发3帧有效请求CAN信号（0x1/0x2）给LHZCU，LHZCU发6帧有效请求LIN信号（0x1/0x2）给DTSP_RLMax. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPDiaPCBATemError_l: 1, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-自诊断-PCBA温度故障接收方描述:False：Normal;True：PCBA_Temp_Error;诊断由空调子系统承接，左域控记录左DTSP(Touch bar)故障，右域控记录右DTSP(Touch bar)故障。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:DTSP
+  LDTSPRrACBloLvlDsp_l: 4, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-后排空调风量-挡位显示接收方描述:左侧-后排空调风量-挡位显示Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPDiaTouICError_l: 1, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-自诊断-触摸故障(IC故障，断路等)接收方描述:False：Normal;True：Touch_IC_Error;诊断由空调子系统承接，左域控记录左DTSP(Touch bar)故障，右域控记录右DTSP(Touch bar)故障。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:DTSP
+  LDTSPRrACBloModChaReq_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧后排空调吹风模式按键请求切换吹风模式接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:
+  LDTSPRrSeatVenReq_l: 1, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-座椅通风-短按切换通风挡位接收方描述:False：No_Request;True：Press;座椅通风加热，按下即发三帧0x1。假显逻辑：开关操作结束后2s内不做回读，2s后根据收到的域控信号直接显示真实挡位Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:DTSP
+  LDTSPRrACTemRedReq_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧-后排空调温度-左箭头降低温度接收方描述:短按：触摸时间小于0.6s，松手发三帧0x1，开关段码屏先假显    域控控制空调升温/降温，开关操作结束后2s内不做回读，2s后根据收到的域控发来的总线信号直接显示真实温度。（短按步长0.5℃/次）长按触摸时间≥0.6s触发长按。等于0.6s时，增加0.5℃，之后按如下逻辑顺序升温/降温：0.5℃/500ms，0.5℃/400ms，0.5℃/300ms，0.5℃/300ms，0.5℃/300ms…….，开关操作结束后2s内不做回读，2s后根据收到的域控信号直接显示真实温度。开关信号发送逻辑：仅0x2信号有效，每次升温发三帧0x2，再发0x0。升温几次，发几轮次的连续三帧0x2。Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  VehSpdAvgDrvn_l_LHZCU: 15, 0, LHZCU, DTSPRL, FLSLMM; // Period(ms):LHZCU_LIN2=100LHZCU_LIN8=50Signal Group:功能安全:N信息安全:N有无服务标签:N发送方描述:车速，用于诊断服务先决条件判断接收方描述:RLSS,车速Max. acceptable latency(ms):nullRepetition Period(ms):NANum. Of Repetition:NASignal Type:UNM备注:RLSS、DTSP
+  VehSpdAvgDrvnV_l_LHZCU: 1, 0, LHZCU, DTSPRL, FLSLMM; // Period(ms):LHZCU_LIN2=100LHZCU_LIN8=50Signal Group:功能安全:N信息安全:N有无服务标签:N发送方描述:车速有效性，用于诊断服务先决条件判断接收方描述:RLSS,车速有效性Max. acceptable latency(ms):nullRepetition Period(ms):NANum. Of Repetition:NASignal Type:ENM备注:RLSS、DTSP
+  SysPwrMd_l_LHZCU_LIN: 2, 0, LHZCU, DTSPRL, FLSLMM; // Period(ms):LHZCU_LIN2=50LHZCU_LIN8=50Signal Group:功能安全:N信息安全:N有无服务标签:N发送方描述:接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):NANum. Of Repetition:NASignal Type:ENM备注:
+  LDTSPRrAUOnOffReq_l: 2, 0, DTSPRL, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧后排空调AUTO按键请求开启/关闭空调AUTO功能。接收方描述:开启/关闭空调AUTOMax. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  LDTSPRrAUOnOffRes_l: 2, 0, LHZCU, DTSPRL; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:发送空调AUTO开启/关闭状态信号给开关接收方描述:本地控制AUTO信标灭/亮Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:DTSP
+  DrvrSeatBndngAdpvWkngSts_l: 2, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:弯道主动支撑工作状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrSeatRSideSptPrsSts_l: 8, 255, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:右侧翼压力状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:电动座椅
+  StrgWhlAng_l_LHZCU: 16, 0, LHZCU, FLSLMM; // Period(ms):10.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:方向盘转角接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:电动座椅
+  DrvrSeatBndngAdpvOnOffSts_l: 2, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:弯道主动支撑设置状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrSeatLSideSptRclCmd_l: 8, 255, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧翼自动调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:电动座椅
+  StrgWhlAngV_l_LHZCU: 1, 0, LHZCU, FLSLMM; // Period(ms):10.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:方向盘转角有效性接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrSeatSideSptAdjtSts_l: 2, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾座椅侧翼调节状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrSeatRSideSptRclCmd_l: 8, 255, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:右侧翼自动调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:电动座椅
+  DrvrSbltAtc_l_LHZCU: 1, 0, LHZCU, FLSLMM; // Period(ms):20.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾安全带状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:BLN备注:电动座椅
+  VSELatAcc_SDM_l_LHZCU: 12, 0, LHZCU, FLSLMM; // Period(ms):20.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:侧向加速度接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:SNM备注:电动座椅
+  DrvrSeatLSideSptPrsSts_l: 8, 255, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:左侧翼压力状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:UNM备注:电动座椅
+  TrShftLvrPosV_l_LHZCU: 1, 0, LHZCU, FLSLMM; // Period(ms):20.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:档位有效性接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  TrShftLvrPos_l_LHZCU: 4, 0, LHZCU, FLSLMM; // Period(ms):20.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:档位接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrSbltAtcV_l_LHZCU: 1, 0, LHZCU, FLSLMM; // Period(ms):20.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:安全带有效性接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  VSELatAccV_SDM_l_LHZCU: 1, 0, LHZCU, FLSLMM; // Period(ms):20.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:侧向加速度有效性接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrSeatSideSptAdjtReq_l: 2, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾座椅侧翼手动调节接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  KickSnsrlamp_I: 2, 0, LHZCU, KickSnsr; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:脚踢灯点亮使能信号接收方描述:脚踢灯点亮执行Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:尾门脚踢
+  EPTRdy_l_LHZCU: 1, 0, LHZCU, DTSPRL; // Period(ms):RLSS:LHZCU_LIN2=100TPMS:LHZCU_LIN3=600;Signal Group:功能安全:信息安全:有无服务标签:发送方描述:接收方描述:动力总成就绪Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:刷新先决条件
+  DrvrLumbrSptBkwdAdjtReq_l: 1, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrLumbrSptBkwdAdjtSts_l: 1, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托执行状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrLumbrSptDwnwdAdjtReq_l: 1, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrLumbrSptDwnwdAdjtSts_l: 1, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托执行状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrLumbrSptFwdAdjtReq_l: 1, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrLumbrSptFwdAdjtSts_l: 1, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托执行状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrLumbrSptUpwdAdjtReq_l: 1, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrLumbrSptUpwdAdjtSts_l: 1, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾腰托执行状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:电动座椅
+  DrvrSeatMsagModuFlt_l: 2, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾模块故障反馈接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+  DrvrSeatMsagIntstReq_l: 4, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩调节请求接收方描述:Max. acceptable latency(ms):Repetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  DrvrSeatMsagIntstSts_l: 4, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩状态接收方描述:Max. acceptable latency(ms):Repetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  DrvrSeatMsagMdReq_l: 4, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩调节请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:
+  DrvrSeatMsagMdSts_l: 4, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩状态接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:
+  DrvrSeatMsagOnOffReq_l: 2, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩调节请求接收方描述:Max. acceptable latency(ms):Repetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  DrvrSeatMsagOnOffSts_l: 2, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩状态接收方描述:Max. acceptable latency(ms):Repetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  DrvrSeatMsagPrtReq_l: 4, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩调节请求接收方描述:Max. acceptable latency(ms):Repetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  DrvrSeatMsagPrtSts_l: 4, 0, FLSLMM, LHZCU; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾按摩状态接收方描述:Max. acceptable latency(ms):Repetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  VehLdShedLvl_l_LHZCU: 3, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:电池电量风险,中高风险需要禁止腰托按摩功能接收方描述:Max. acceptable latency(ms):Repetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅子系统
+  DrvrSeatTiltAssiSwReq_l: 2, 0, LHZCU, FLSLMM; // Period(ms):50.0Signal Group:功能安全:信息安全:有无服务标签:发送方描述:主驾Tilt辅助调节开关请求接收方描述:Max. acceptable latency(ms):nullRepetition Period(ms):Num. Of Repetition:Signal Type:ENM备注:座椅
+}
+
+Diagnostic_signals {
+  MasterReqB0: 8, 0;
+  MasterReqB1: 8, 0;
+  MasterReqB2: 8, 0;
+  MasterReqB3: 8, 0;
+  MasterReqB4: 8, 0;
+  MasterReqB5: 8, 0;
+  MasterReqB6: 8, 0;
+  MasterReqB7: 8, 0;
+  SlaveRespB0: 8, 0;
+  SlaveRespB1: 8, 0;
+  SlaveRespB2: 8, 0;
+  SlaveRespB3: 8, 0;
+  SlaveRespB4: 8, 0;
+  SlaveRespB5: 8, 0;
+  SlaveRespB6: 8, 0;
+  SlaveRespB7: 8, 0;
+}
+
+Frames {
+  FLSLMM_LHZCULIN8_FrP02: 21, FLSLMM, 8 {
+    DrvrLumbrSptBkwdAdjtSts_l, 0;
+    DrvrLumbrSptDwnwdAdjtSts_l, 1;
+    DrvrLumbrSptFwdAdjtSts_l, 2;
+    DrvrLumbrSptUpwdAdjtSts_l, 3;
+    DrvrSeatMsagModuFlt_l, 6;
+    DrvrSeatMsagIntstSts_l, 16;
+    DrvrSeatMsagMdSts_l, 20;
+    DrvrSeatMsagOnOffSts_l, 24;
+    DrvrSeatMsagPrtSts_l, 26;
+    DrvrSeatMsagSwSts_SW_l, 30;
+    DrvrPhysicalKeySts_l, 4;
+    DrvrSeatLumbrSptAPrsSts_l, 56;
+    DrvrSeatLumbrSptBPrsSts_l, 48;
+    DrvrSeatMasgTimeSts_l, 44;
+    DrvrSeatLSideSptPrsSts_l, 8;
+    DrvrSeatRSideSptPrsSts_l, 32;
+    DrvrSeatBndngAdpvWkngSts_l, 40;
+    DrvrSeatSideSptAdjtSts_l, 42;
+  }
+  LHZCU_LHZCULIN8_FrP00: 19, LHZCU, 8 {
+    DrvrLumbrSptBkwdAdjtReq_l, 12;
+    DrvrLumbrSptDwnwdAdjtReq_l, 13;
+    DrvrLumbrSptFwdAdjtReq_l, 14;
+    DrvrLumbrSptUpwdAdjtReq_l, 15;
+    DrvrSeatMsagIntstReq_l, 16;
+    DrvrSeatMsagMdReq_l, 20;
+    DrvrSeatMsagOnOffReq_l, 24;
+    DrvrSeatMsagPrtReq_l, 26;
+    VehLdShedLvl_l_LHZCU, 32;
+    DrvrSeatTiltAssiSwReq_l, 30;
+    VehLckSts_l_LHZCU, 8;
+    DrvrDoorOpenSts_l_LHZCU, 6;
+    AirbagDpl_l_LHZCU, 11;
+    KickSnsrDetnEnb_l, 5;
+    FwdLkngAmbtLghtLvlLIN8_l, 40;
+    UsgMd_l_LHZCU, 56;
+    UsgMdV_l_LHZCU, 37;
+    VehMd_l_LHZCU, 60;
+    VehMdV_l_LHZCU, 38;
+    SysPwrMd_l_LHZCU_LIN, 35;
+    LDTSPRrAUOnOffRes_l, 3;
+    KickSnsrlamp_I, 0;
+  }
+  LHZCU_LHZCULIN8_FrP01: 22, LHZCU, 8 {
+    DrvrDetSts_l_LHZCU, 32;
+    DrvrSeatLumbrSptARclCmd_l, 16;
+    DrvrSeatLumbrSptBRclCmd_l, 24;
+    DrvrSeatMasgTimeReq_l, 36;
+    DrvrSeatSptSpRclCmd_l, 34;
+    LDTSPRrACTemDsp_l, 56;
+    LDTSPRrACOnOffRes_l, 62;
+    LDTSPRrACBloLvlDsp_l, 0;
+    LDTSPRrACBloModChaDsp_l, 4;
+    LDTSPRrSeatVenLvlDsp_l, 8;
+    LDTSPRrSeatHeatLvlDsp_l, 10;
+    VehSideLghtSts_l_LHZCU, 7;
+    LDTSPLockReq_l, 12;
+    EPTRdy_l_LHZCU, 14;
+    VehSpdAvgDrvnV_l_LHZCU, 55;
+    VehSpdAvgDrvn_l_LHZCU, 40;
+  }
+  DTSP_RL_LHZCULIN8_FrP01: 23, DTSPRL, 8 {
+    LDTSPRrACTemRedReq_l, 16;
+    LDTSPRrACTemIncReq_l, 18;
+    LDTSPRrACOnOffReq_l, 20;
+    LDTSPRrACBloLvlRedReq_l, 22;
+    LDTSPRrACBloLvlIncReq_l, 24;
+    LDTSPRrACBloModChaReq_l, 26;
+    LDTSPRrSeatVenReq_l, 28;
+    LDTSPRrSeatHeatReq_l, 29;
+    LDTSPSunShaReq_l, 32;
+    LDTSPLockSta_l, 30;
+    LDTSPDiaLinError_l, 35;
+    LDTSPDiaButStuError_l, 36;
+    LDTSPDiaTouICError_l, 37;
+    LDTSPDiaLCDICError_l, 38;
+    LDTSPDiaDCDCError_l, 40;
+    LDTSPDiaPCBATemError_l, 39;
+    LDTSPRrAUOnOffReq_l, 42;
+  }
+  KickSnsr_LHZCULIN8_FrP01: 20, KickSnsr, 8 {
+    KickSnsrDfct_l, 0;
+    KickSnsrEleDfct_l, 1;
+    KickSnsrKickDetnSts_l, 2;
+    KickSnsrLINRespErr_l, 3;
+    KickSnsrOvrvltg_l, 4;
+    KickSnsrPlayProtn_l, 5;
+    KickSnsrSts_l, 6;
+    KickSnsrUndrvltg_l, 7;
+  }
+  LHZCU_LHZCULIN8_FrP02: 24, LHZCU, 8 {
+    DrvrSeatSideSptAdjtReq_l, 48;
+    DrvrSeatLSideSptRclCmd_l, 0;
+    DrvrSeatRSideSptRclCmd_l, 8;
+    DrvrSeatBndngAdpvOnOffSts_l, 50;
+    StrgWhlAng_l_LHZCU, 16;
+    StrgWhlAngV_l_LHZCU, 52;
+    VSELatAcc_SDM_l_LHZCU, 32;
+    VSELatAccV_SDM_l_LHZCU, 53;
+    DrvrSbltAtc_l_LHZCU, 54;
+    DrvrSbltAtcV_l_LHZCU, 55;
+    TrShftLvrPos_l_LHZCU, 44;
+    TrShftLvrPosV_l_LHZCU, 56;
+  }
+}
+
+Diagnostic_frames {
+  MasterReq: 60 {
+    MasterReqB0, 0;
+    MasterReqB1, 8;
+    MasterReqB2, 16;
+    MasterReqB3, 24;
+    MasterReqB4, 32;
+    MasterReqB5, 40;
+    MasterReqB6, 48;
+    MasterReqB7, 56;
+  }
+  SlaveResp: 61 {
+    SlaveRespB0, 0;
+    SlaveRespB1, 8;
+    SlaveRespB2, 16;
+    SlaveRespB3, 24;
+    SlaveRespB4, 32;
+    SlaveRespB5, 40;
+    SlaveRespB6, 48;
+    SlaveRespB7, 56;
+  }
+}
+
+Node_attributes {
+  KickSnsr {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x6F;
+    initial_NAD = 0x6F;
+    response_error = KickSnsrLINRespErr_l;
+    configurable_frames { 
+      KickSnsr_LHZCULIN8_FrP01;
+      LHZCU_LHZCULIN8_FrP00;
+    }
+  }
+  DTSPRL {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x1;
+    initial_NAD = 0x1;
+    configurable_frames { 
+      DTSP_RL_LHZCULIN8_FrP01;
+      LHZCU_LHZCULIN8_FrP00;
+      LHZCU_LHZCULIN8_FrP01;
+    }
+  }
+  FLSLMM {
+    LIN_protocol = "2.1";
+    configured_NAD = 0x4;
+    initial_NAD = 0x4;
+    configurable_frames { 
+      FLSLMM_LHZCULIN8_FrP02;
+      LHZCU_LHZCULIN8_FrP00;
+      LHZCU_LHZCULIN8_FrP01;
+      LHZCU_LHZCULIN8_FrP02;
+    }
+  }
+}
+
+Schedule_tables {
+  FM_MasterReq_LHZCU_LIN8 {
+    MasterReq delay 10 ms;
+  }
+  FM_Normal_LHZCU_LIN8 {
+    LHZCU_LHZCULIN8_FrP00 delay 10 ms;
+    FLSLMM_LHZCULIN8_FrP02 delay 10 ms;
+    KickSnsr_LHZCULIN8_FrP01 delay 10 ms;
+    LHZCU_LHZCULIN8_FrP01 delay 10 ms;
+    DTSP_RL_LHZCULIN8_FrP01 delay 10 ms;
+    LHZCU_LHZCULIN8_FrP02 delay 10 ms;
+  }
+  FM_SlaveResp_LHZCU_LIN8 {
+    SlaveResp delay 10 ms;
+  }
+}
+
+Signal_encoding_types {
+  EPTRdy_l_LHZCU {
+    logical_value, 0, "EPTRdy_0_NotReady";
+    logical_value, 1, "EPTRdy_1_Ready";
+  }
+  DrvrLumbrSptUpwdAdjtReq_l {
+    logical_value, 0, "DrvrLumbrSptUpwdAdjtReq_l_0_Release";
+    logical_value, 1, "DrvrLumbrSptUpwdAdjtReq_l_1_Press";
+  }
+  DrvrLumbrSptDwnwdAdjtReq_l {
+    logical_value, 0, "DrvrLumbrSptDwnwdAdjtReq_l_0_Release";
+    logical_value, 1, "DrvrLumbrSptDwnwdAdjtReq_l_1_Press";
+  }
+  DrvrLumbrSptFwdAdjtReq_l {
+    logical_value, 0, "DrvrLumbrSptFwdAdjtReq_l_0_Release";
+    logical_value, 1, "DrvrLumbrSptFwdAdjtReq_l_1_Press";
+  }
+  DrvrLumbrSptBkwdAdjtReq_l {
+    logical_value, 0, "DrvrLumbrSptBkwdAdjtReq_l_0_Release";
+    logical_value, 1, "DrvrLumbrSptBkwdAdjtReq_l_1_Press";
+  }
+  DrvrLumbrSptUpwdAdjtSts_l {
+    logical_value, 0, "DrvrLumbrSptUpwdAdjtSts_l_0_Release";
+    logical_value, 1, "DrvrLumbrSptUpwdAdjtSts_l_1_Upward_Active";
+  }
+  DrvrLumbrSptDwnwdAdjtSts_l {
+    logical_value, 0, "DrvrLumbrSptDwnwdAdjtSts_l_0_Release";
+    logical_value, 1, "DrvrLumbrSptDwnwdAdjtSts_l_1_Downward_Active";
+  }
+  DrvrLumbrSptFwdAdjtSts_l {
+    logical_value, 0, "DrvrLumbrSptFwdAdjtSts_l_0_Release";
+    logical_value, 1, "DrvrLumbrSptFwdAdjtSts_l_1_Forward_Active";
+  }
+  DrvrLumbrSptBkwdAdjtSts_l {
+    logical_value, 0, "DrvrLumbrSptBkwdAdjtSts_l_0_Release";
+    logical_value, 1, "DrvrLumbrSptBkwdAdjtSts_l_1_Backward_Active";
+  }
+  DrvrSeatMsagModuFlt_l {
+    logical_value, 0, "SecRowRSeatMsagModuFlt_l_0_Normal";
+    logical_value, 1, "SecRowRSeatMsagModuFlt_l_1_Pump_failure";
+    logical_value, 2, "SecRowRSeatMsagModuFlt_l_2_Valve_failure";
+    logical_value, 3, "SecRowRSeatMsagModuFlt_l_3_Pressure_Leckage_Erkannt";
+  }
+  DrvrSeatMsagOnOffSts_l {
+    logical_value, 0, "DrvrSeatMsagOnOffSts_l_0_No_Request";
+    logical_value, 1, "DrvrSeatMsagOnOffSts_l_1_Close";
+    logical_value, 2, "DrvrSeatMsagOnOffSts_l_2_Open";
+  }
+  DrvrSeatMsagPrtSts_l {
+    logical_value, 0, "DrvrSeatMsagPrtSts_l_0_NoRequest";
+    logical_value, 1, "DrvrSeatMsagPrtSts_l_1_Shoulder";
+    logical_value, 2, "DrvrSeatMsagPrtSts_l_2_Waist";
+    logical_value, 3, "DrvrSeatMsagPrtSts_l_3_LowerBody";
+    logical_value, 4, "DrvrSeatMsagPrtSts_l_4_ShoulderAndWaist";
+    logical_value, 5, "DrvrSeatMsagPrtSts_l_5_ShoulderAndLowerBody";
+    logical_value, 6, "DrvrSeatMsagPrtSts_l_6_WaistAndLowerBody";
+    logical_value, 7, "DrvrSeatMsagPrtSts_l_7_ShoulderAndWaistAndLowerBody";
+  }
+  DrvrSeatMsagMdSts_l {
+    logical_value, 0, "DrvrSeatMsagMdSts_l_0_No_Request";
+    logical_value, 1, "DrvrSeatMsagMdSts_l_1_Mode1";
+    logical_value, 2, "DrvrSeatMsagMdSts_l_2_Mode2";
+    logical_value, 3, "DrvrSeatMsagMdSts_l_3_Mode3";
+    logical_value, 4, "DrvrSeatMsagMdSts_l_4_Mode4";
+    logical_value, 5, "DrvrSeatMsagMdSts_l_5_Mode5";
+    logical_value, 6, "DrvrSeatMsagMdSts_l_6_Mode6";
+    logical_value, 7, "DrvrSeatMsagMdSts_l_7_Mode7";
+    logical_value, 8, "DrvrSeatMsagMdSts_l_8_Mode8";
+    logical_value, 9, "DrvrSeatMsagMdSts_l_9_Mode9";
+    logical_value, 10, "DrvrSeatMsagMdSts_l_10_Mode10";
+    logical_value, 11, "DrvrSeatMsagMdSts_l_11_Mode11";
+    logical_value, 12, "DrvrSeatMsagMdSts_l_12_Mode12";
+    logical_value, 13, "DrvrSeatMsagMdSts_l_13_Mode13";
+  }
+  DrvrSeatMsagIntstSts_l {
+    logical_value, 0, "DrvrSeatMsagIntstSts_l_0_NoRequest";
+    logical_value, 1, "DrvrSeatMsagIntstSts_l_1_Intensity1";
+    logical_value, 2, "DrvrSeatMsagIntstSts_l_2_Intensity2";
+    logical_value, 3, "DrvrSeatMsagIntstSts_l_3_Intensity3";
+    logical_value, 4, "DrvrSeatMsagIntstSts_l_4_Reserved";
+    logical_value, 5, "DrvrSeatMsagIntstSts_l_5_Reserved";
+    logical_value, 6, "DrvrSeatMsagIntstSts_l_6_Reserved";
+    logical_value, 7, "DrvrSeatMsagIntstSts_l_7_Reserved";
+  }
+  DrvrSeatMsagOnOffReq_l {
+    logical_value, 0, "DrvrSeatMsagOnOffReq_l_0_No_Request";
+    logical_value, 1, "DrvrSeatMsagOnOffReq_l_1_Close";
+    logical_value, 2, "DrvrSeatMsagOnOffReq_l_2_Open";
+  }
+  DrvrSeatMsagPrtReq_l {
+    logical_value, 0, "DrvrSeatMsagPrtReq_l_0_NoRequest";
+    logical_value, 1, "DrvrSeatMsagPrtReq_l_1_Shoulder";
+    logical_value, 2, "DrvrSeatMsagPrtReq_l_2_Waist";
+    logical_value, 3, "DrvrSeatMsagPrtReq_l_3_LowerBody";
+    logical_value, 4, "DrvrSeatMsagPrtReq_l_4_ShoulderAndWaist";
+    logical_value, 5, "DrvrSeatMsagPrtReq_l_5_ShoulderAndLowerBody";
+    logical_value, 6, "DrvrSeatMsagPrtReq_l_6_WaistAndLowerBody";
+    logical_value, 7, "DrvrSeatMsagPrtReq_l_7_ShoulderAndWaistAndLowerBody";
+  }
+  DrvrSeatMsagMdReq_l {
+    logical_value, 0, "DrvrSeatMsagMdReq_l_0_No_Request";
+    logical_value, 1, "DrvrSeatMsagMdReq_l_1_Mode1";
+    logical_value, 2, "DrvrSeatMsagMdReq_l_2_Mode2";
+    logical_value, 3, "DrvrSeatMsagMdReq_l_3_Mode3";
+    logical_value, 4, "DrvrSeatMsagMdReq_l_4_Mode4";
+    logical_value, 5, "DrvrSeatMsagMdReq_l_5_Mode5";
+    logical_value, 6, "DrvrSeatMsagMdReq_l_6_Mode6";
+    logical_value, 7, "DrvrSeatMsagMdReq_l_7_Mode7";
+    logical_value, 8, "DrvrSeatMsagMdReq_l_8_Mode8";
+    logical_value, 9, "DrvrSeatMsagMdReq_l_9_Mode9";
+    logical_value, 10, "DrvrSeatMsagMdReq_l_10_Mode10";
+    logical_value, 11, "DrvrSeatMsagMdReq_l_11_Mode11";
+    logical_value, 12, "DrvrSeatMsagMdReq_l_12_Mode12";
+    logical_value, 13, "DrvrSeatMsagMdReq_l_13_Mode13";
+  }
+  DrvrSeatMsagIntstReq_l {
+    logical_value, 0, "DrvrSeatMsagIntstReq_l_0_NoRequest";
+    logical_value, 1, "DrvrSeatMsagIntstReq_l_1_Intensity1";
+    logical_value, 2, "DrvrSeatMsagIntstReq_l_2_Intensity2";
+    logical_value, 3, "DrvrSeatMsagIntstReq_l_3_Intensity3";
+    logical_value, 4, "DrvrSeatMsagIntstReq_l_4_Reserved";
+    logical_value, 5, "DrvrSeatMsagIntstReq_l_5_Reserved";
+    logical_value, 6, "DrvrSeatMsagIntstReq_l_6_Reserved";
+    logical_value, 7, "DrvrSeatMsagIntstReq_l_7_Reserved";
+  }
+  VehLdShedLvl_l_LHZCU {
+    logical_value, 0, "VehLdShedLvl_l_0_No_Power_Risk";
+    logical_value, 1, "VehLdShedLvl_l_1_Low_Power_Risk";
+    logical_value, 2, "VehLdShedLvl_l_2_Middle_Power_Risk";
+    logical_value, 3, "VehLdShedLvl_l_3_High_Power_Risk";
+    logical_value, 4, "VehLdShedLvl_l_4_Power_management_direct_current_converter_PMDC_broken";
+    logical_value, 5, "VehLdShedLvl_l_5_Warning";
+  }
+  DrvrSeatTiltAssiSwReq_l {
+    logical_value, 0, "DrvrSeatTiltAssiSwReq_l_0_NoRequest";
+    logical_value, 1, "DrvrSeatTiltAssiSwReq_l_1_TiltingUpward";
+    logical_value, 2, "DrvrSeatTiltAssiSwReq_l_2_TiltingDownward";
+    logical_value, 3, "DrvrSeatTiltAssiSwReq_l_3_Rersvered";
+  }
+  KickSnsrDetnEnb_l {
+    logical_value, 0, "KickSnsrDetnEnb_l_0_OFF";
+    logical_value, 1, "KickSnsrDetnEnb_l_1_ON";
+  }
+  KickSnsrDfct_l {
+    logical_value, 0, "KickSnsrDfct_l_0_Normal";
+    logical_value, 1, "KickSnsrDfct_l_1_Fault";
+  }
+  KickSnsrEleDfct_l {
+    logical_value, 0, "KickSnsrEleDfct_l_0_Normal";
+    logical_value, 1, "KickSnsrEleDfct_l_1_Fault";
+  }
+  KickSnsrKickDetnSts_l {
+    logical_value, 0, "KickSnsrKickDetnSts_l_0__0No_Kick";
+    logical_value, 1, "KickSnsrKickDetnSts_l_1_Kick";
+  }
+  KickSnsrLINRespErr_l {
+    logical_value, 0, "KickSnsrLINRespErr_l_0_Normal";
+    logical_value, 1, "KickSnsrLINRespErr_l_1_Fault";
+  }
+  KickSnsrOvrvltg_l {
+    logical_value, 0, "KickSnsrOvrvltg_l_0_Normal";
+    logical_value, 1, "KickSnsrOvrvltg_l_1_Fault";
+  }
+  KickSnsrPlayProtn_l {
+    logical_value, 0, "KickSnsrPlayProtn_l_0_Off";
+    logical_value, 1, "KickSnsrPlayProtn_l_1_On";
+  }
+  KickSnsrSts_l {
+    logical_value, 0, "KickSnsrSts_l_0__Not_Active";
+    logical_value, 1, "KickSnsrSts_l_1__Actived";
+  }
+  KickSnsrUndrvltg_l {
+    logical_value, 0, "KickSnsrUndrvltg_l_0_Normal";
+    logical_value, 1, "KickSnsrUndrvltg_l_1_Fault";
+  }
+  DrvrSeatMsagSwSts_SW_l {
+    logical_value, 0, "DrvrSeatMsagSwSts_SW_l_0_Release";
+    logical_value, 1, "DrvrSeatMsagSwSts_SW_l_1_Press";
+  }
+  AirbagDpl_l_LHZCU {
+    logical_value, 0, "AirbagDpl_l_LHZCU_0_False";
+    logical_value, 1, "AirbagDpl_l_LHZCU_1_True";
+  }
+  VehLckSts_l_LHZCU {
+    logical_value, 0, "VehLckSts_l_LHZCU_0_Unlocked";
+    logical_value, 1, "VehLckSts_l_LHZCU_1_Signal_Position_Entry_Unlocked";
+    logical_value, 2, "VehLckSts_l_LHZCU_2_InteriorLocked";
+    logical_value, 3, "VehLckSts_l_LHZCU_3_ExteriorLocked";
+    logical_value, 4, "VehLckSts_l_LHZCU_4_SuperLocked";
+    logical_value, 7, "VehLckSts_l_LHZCU_7_Unknow";
+  }
+  DrvrDoorOpenSts_l_LHZCU {
+    logical_value, 0, "DrvrDoorOpenSts_l_LHZCU_0_Closed";
+    logical_value, 1, "DrvrDoorOpenSts_l_LHZCU_1_CantDetectDoorAjarStatus";
+    logical_value, 2, "DrvrDoorOpenSts_l_LHZCU_2_Ajar";
+    logical_value, 3, "DrvrDoorOpenSts_l_LHZCU_3_Open";
+  }
+  FwdLkngAmbtLghtLvlLIN8_l {
+    physical_value, 0, 255, 20, 0, "null";
+  }
+  DrvrDetSts_l_LHZCU {
+    logical_value, 0, "DrvrDetSts_l_LHZCU_0_NoDriverPresent";
+    logical_value, 1, "DrvrDetSts_l_LHZCU_1_DriverPresent";
+    logical_value, 2, "DrvrDetSts_l_LHZCU_2_SensorFault";
+  }
+  DrvrPhysicalKeySts_l {
+    logical_value, 0, "DrvrPhysicalKeySts_l_0_Normal";
+    logical_value, 1, "DrvrPhysicalKeySts_l_1_Up_Dwn_KeyError";
+    logical_value, 2, "DrvrPhysicalKeySts_l_2_Fwd_Bwd_KeyError";
+    logical_value, 3, "DrvrPhysicalKeySts_l_3_Mass_KeyError";
+  }
+  DrvrSeatLumbrSptAPrsSts_l {
+    logical_value, 255, "DrvrSeatLumbrSptAPrsSts_l_255_Notuse";
+    physical_value, 0, 255, 1, 0, "";
+  }
+  DrvrSeatLumbrSptARclCmd_l {
+    logical_value, 255, "DrvrSeatLumbrSptARclCmd_l_255_NoRequest";
+    physical_value, 0, 255, 1, 0, "";
+  }
+  DrvrSeatLumbrSptBPrsSts_l {
+    logical_value, 255, "DrvrSeatLumbrSptBPrsSts_l_255_Notuse";
+    physical_value, 0, 255, 1, 0, "";
+  }
+  DrvrSeatLumbrSptBRclCmd_l {
+    logical_value, 255, "DrvrSeatLumbrSptBRclCmd_l_255_NoRequest";
+    physical_value, 0, 255, 1, 0, "";
+  }
+  DrvrSeatMasgTimeReq_l {
+    logical_value, 0, "DrvrSeatMasgTimeReq_l_0_No_Request";
+    logical_value, 1, "DrvrSeatMasgTimeReq_l_1_Time1";
+    logical_value, 2, "DrvrSeatMasgTimeReq_l_2_Time2";
+    logical_value, 3, "DrvrSeatMasgTimeReq_l_3_Time3";
+    logical_value, 4, "DrvrSeatMasgTimeReq_l_4_Time4";
+    logical_value, 5, "DrvrSeatMasgTimeReq_l_5_Time5";
+    logical_value, 6, "DrvrSeatMasgTimeReq_l_6_Reserved";
+    logical_value, 7, "DrvrSeatMasgTimeReq_l_7_Reserved";
+  }
+  DrvrSeatMasgTimeSts_l {
+    logical_value, 0, "DrvrSeatMasgTimeSts_l_0_No_Request";
+    logical_value, 1, "DrvrSeatMasgTimeSts_l_1_Time1";
+    logical_value, 2, "DrvrSeatMasgTimeSts_l_2_Time2";
+    logical_value, 3, "DrvrSeatMasgTimeSts_l_3_Time3";
+    logical_value, 4, "DrvrSeatMasgTimeSts_l_4_Time4";
+    logical_value, 5, "DrvrSeatMasgTimeSts_l_5_Time5";
+    logical_value, 6, "DrvrSeatMasgTimeSts_l_6_Reserved";
+    logical_value, 7, "DrvrSeatMasgTimeSts_l_7_Reserved";
+  }
+  DrvrSeatSptSpRclCmd_l {
+    logical_value, 0, "DrvrSeatSptSpRclCmd_l_0_No_request";
+    logical_value, 1, "DrvrSeatSptSpRclCmd_l_1_Stop";
+  }
+  UsgMd_l_LHZCU {
+    logical_value, 0, "UsgMd_l_LHZCU_0_Sleep";
+    logical_value, 1, "UsgMd_l_LHZCU_1_Standby";
+    logical_value, 2, "UsgMd_l_LHZCU_2_Comfortable";
+    logical_value, 3, "UsgMd_l_LHZCU_3_Driving";
+    logical_value, 4, "UsgMd_l_LHZCU_4_AIParking";
+    logical_value, 5, "UsgMd_l_LHZCU_5_AIPilot";
+    logical_value, 6, "UsgMd_l_LHZCU_6_XOTA";
+  }
+  UsgMdV_l_LHZCU {
+    logical_value, 0, "UsgMdV_l_LHZCU_0_Invalid";
+    logical_value, 1, "UsgMdV_l_LHZCU_1_Valid";
+  }
+  VehMd_l_LHZCU {
+    logical_value, 0, "VehMd_l_LHZCU_0_NORMAL";
+    logical_value, 1, "VehMd_l_LHZCU_1_CRASH";
+    logical_value, 2, "VehMd_l_LHZCU_2_FACTORY";
+    logical_value, 3, "VehMd_l_LHZCU_3_TRANSPORT";
+    logical_value, 4, "VehMd_l_LHZCU_4_DYNO";
+    logical_value, 5, "VehMd_l_LHZCU_5_EXHIBITION";
+    logical_value, 6, "VehMd_l_LHZCU_6_Reserved";
+    logical_value, 7, "VehMd_l_LHZCU_7_Reserved";
+    logical_value, 8, "VehMd_l_LHZCU_8_Engineering";
+    logical_value, 9, "VehMd_l_LHZCU_9_Service";
+  }
+  VehMdV_l_LHZCU {
+    logical_value, 0, "VehMdV_l_LHZCU_0_Invalid";
+    logical_value, 1, "VehMdV_l_LHZCU_1_Valid";
+  }
+  LDTSPRrACTemDsp_l {
+    logical_value, 0, "LDTSPRrACTemDsp_l_0_Display_Off";
+    logical_value, 1, "LDTSPRrACTemDsp_l_1_Temperature_Display_LO";
+    logical_value, 2, "LDTSPRrACTemDsp_l_2_Temperature_Display_16";
+    logical_value, 3, "LDTSPRrACTemDsp_l_3_Temperature_Display_16_5";
+    logical_value, 4, "LDTSPRrACTemDsp_l_4_Temperature_Display_17";
+    logical_value, 5, "LDTSPRrACTemDsp_l_5_Temperature_Display_17_5";
+    logical_value, 6, "LDTSPRrACTemDsp_l_6_Temperature_Display_18";
+    logical_value, 7, "LDTSPRrACTemDsp_l_7_Temperature_Display_18_5";
+    logical_value, 8, "LDTSPRrACTemDsp_l_8_Temperature_Display_19";
+    logical_value, 9, "LDTSPRrACTemDsp_l_9_Temperature_Display_19_5";
+    logical_value, 10, "LDTSPRrACTemDsp_l_A_Temperature_Display_20";
+    logical_value, 11, "LDTSPRrACTemDsp_l_B_Temperature_Display_20_5";
+    logical_value, 12, "LDTSPRrACTemDsp_l_C_Temperature_Display_21";
+    logical_value, 13, "LDTSPRrACTemDsp_l_D_Temperature_Display_21_5";
+    logical_value, 14, "LDTSPRrACTemDsp_l_E_Temperature_Display_22";
+    logical_value, 15, "LDTSPRrACTemDsp_l_F_Temperature_Display_22_5";
+    logical_value, 16, "LDTSPRrACTemDsp_l_10_Temperature_Display_23";
+    logical_value, 17, "LDTSPRrACTemDsp_l_11_Temperature_Display_23_5";
+    logical_value, 18, "LDTSPRrACTemDsp_l_12_Temperature_Display_24";
+    logical_value, 19, "LDTSPRrACTemDsp_l_13_Temperature_Display_24_5";
+    logical_value, 20, "LDTSPRrACTemDsp_l_14_Temperature_Display_25";
+    logical_value, 21, "LDTSPRrACTemDsp_l_15_Temperature_Display_25_5";
+    logical_value, 22, "LDTSPRrACTemDsp_l_16_Temperature_Display_26";
+    logical_value, 23, "LDTSPRrACTemDsp_l_17_Temperature_Display_26_5";
+    logical_value, 24, "LDTSPRrACTemDsp_l_18_Temperature_Display_27";
+    logical_value, 25, "LDTSPRrACTemDsp_l_19_Temperature_Display_27_5";
+    logical_value, 26, "LDTSPRrACTemDsp_l_1A_Temperature_Display_28";
+    logical_value, 27, "LDTSPRrACTemDsp_l_1B_Temperature_Display_28_5";
+    logical_value, 28, "LDTSPRrACTemDsp_l_1C_Temperature_Display_29";
+    logical_value, 29, "LDTSPRrACTemDsp_l_1D_Temperature_Display_29_5";
+    logical_value, 30, "LDTSPRrACTemDsp_l_1E_Temperature_Display_30";
+    logical_value, 31, "LDTSPRrACTemDsp_l_1F_Temperature_Display_HI";
+  }
+  LDTSPRrACTemRedReq_l {
+    logical_value, 0, "LDTSPRrACTemRedReq_l_0_No_Request";
+    logical_value, 1, "LDTSPRrACTemRedReq_l_1_Short_Press";
+    logical_value, 2, "LDTSPRrACTemRedReq_l_2_Long_Press";
+    logical_value, 3, "LDTSPRrACTemRedReq_l_3_Reserved";
+  }
+  LDTSPRrACTemIncReq_l {
+    logical_value, 0, "LDTSPRrACTemIncReq_l_0_No_Request";
+    logical_value, 1, "LDTSPRrACTemIncReq_l_1_Short_Press";
+    logical_value, 2, "LDTSPRrACTemIncReq_l_2_Long_Press";
+    logical_value, 3, "LDTSPRrACTemIncReq_l_3_Reserved";
+  }
+  LDTSPRrACOnOffReq_l {
+    logical_value, 0, "LDTSPRrACOnOffReq_l_0_No_Request_Unpress";
+    logical_value, 1, "LDTSPRrACOnOffReq_l_1_Press";
+    logical_value, 2, "LDTSPRrACOnOffReq_l_2_Reserved1";
+    logical_value, 3, "LDTSPRrACOnOffReq_l_3_Reserved2";
+  }
+  LDTSPRrACOnOffRes_l {
+    logical_value, 0, "LDTSPRrACOnOffRes_l_0_Off";
+    logical_value, 1, "LDTSPRrACOnOffRes_l_1_On";
+    logical_value, 2, "LDTSPRrACOnOffRes_l_2_Reserved1";
+    logical_value, 3, "LDTSPRrACOnOffRes_l_3_Reserved2";
+  }
+  LDTSPRrACBloLvlDsp_l {
+    logical_value, 0, "LDTSPRrACBloLvlDsp_l_0_Display_Off";
+    logical_value, 1, "LDTSPRrACBloLvlDsp_l_1_Blower_Level_Display_1";
+    logical_value, 2, "LDTSPRrACBloLvlDsp_l_2_Blower_Level_Display_2";
+    logical_value, 3, "LDTSPRrACBloLvlDsp_l_3_Blower_Level_Display_3";
+    logical_value, 4, "LDTSPRrACBloLvlDsp_l_4_Blower_Level_Display_4";
+    logical_value, 5, "LDTSPRrACBloLvlDsp_l_5_Blower_Level_Display_5";
+    logical_value, 6, "LDTSPRrACBloLvlDsp_l_6_Blower_Level_Display_6";
+    logical_value, 7, "LDTSPRrACBloLvlDsp_l_7_Blower_Level_Display_7";
+    logical_value, 8, "LDTSPRrACBloLvlDsp_l_8_Blower_Level_Display_8";
+    logical_value, 9, "LDTSPRrACBloLvlDsp_l_9_Blower_Level_Display_9";
+    logical_value, 10, "LDTSPRrACBloLvlDsp_l_A_Blower_Level_Display_10";
+    logical_value, 11, "LDTSPRrACBloLvlDsp_l_B_Blower_Level_Display_11";
+    logical_value, 12, "LDTSPRrACBloLvlDsp_l_C_Blower_Level_Display_Auto";
+    logical_value, 13, "LDTSPRrACBloLvlDsp_l_D_Reserved1";
+    logical_value, 14, "LDTSPRrACBloLvlDsp_l_E_Reserved2";
+    logical_value, 15, "LDTSPRrACBloLvlDsp_l_F_Reserved3";
+  }
+  LDTSPRrACBloLvlRedReq_l {
+    logical_value, 0, "LDTSPRrACBloLvlRedReq_l_0_No_Request";
+    logical_value, 1, "LDTSPRrACBloLvlRedReq_l_1_Short_Press";
+    logical_value, 2, "LDTSPRrACBloLvlRedReq_l_2_Long_Press";
+    logical_value, 3, "LDTSPRrACBloLvlRedReq_l_3_Reserved";
+  }
+  LDTSPRrACBloLvlIncReq_l {
+    logical_value, 0, "LDTSPRrACBloLvlIncReq_l_0_No_Request";
+    logical_value, 1, "LDTSPRrACBloLvlIncReq_l_1_Short_Press";
+    logical_value, 2, "LDTSPRrACBloLvlIncReq_l_2_Long_Press";
+    logical_value, 3, "LDTSPRrACBloLvlIncReq_l_3_Reserved";
+  }
+  LDTSPRrACBloModChaReq_l {
+    logical_value, 0, "LDTSPRrACBloModChaReq_l_0_No_Request";
+    logical_value, 1, "LDTSPRrACBloModChaReq_l_1_Press_To_Change_Mode";
+    logical_value, 2, "LDTSPRrACBloModChaReq_l_2_Reserved1";
+    logical_value, 3, "LDTSPRrACBloModChaReq_l_3_Reserved2";
+  }
+  LDTSPRrACBloModChaDsp_l {
+    logical_value, 0, "LDTSPRrACBloModChaDsp_l_0_Display_Off";
+    logical_value, 1, "LDTSPRrACBloModChaDsp_l_1_Face_Mode";
+    logical_value, 2, "LDTSPRrACBloModChaDsp_l_2_Face_And_Feet_Mode";
+    logical_value, 3, "LDTSPRrACBloModChaDsp_l_3_Feet_Mode";
+    logical_value, 4, "LDTSPRrACBloModChaDsp_l_4_Auto_Mode";
+    logical_value, 5, "LDTSPRrACBloModChaDsp_l_5_Reserved";
+  }
+  LDTSPRrSeatVenReq_l {
+    logical_value, 0, "LDTSPRrSeatVenReq_l_0_False";
+    logical_value, 1, "LDTSPRrSeatVenReq_l_1_True";
+  }
+  LDTSPRrSeatVenLvlDsp_l {
+    logical_value, 0, "LDTSPRrSeatVenLvlDsp_l_0_Off";
+    logical_value, 1, "LDTSPRrSeatVenLvlDsp_l_1_Level1";
+    logical_value, 2, "LDTSPRrSeatVenLvlDsp_l_2_Level2";
+    logical_value, 3, "LDTSPRrSeatVenLvlDsp_l_3_Level3";
+  }
+  LDTSPRrSeatHeatReq_l {
+    logical_value, 0, "LDTSPRrSeatHeatReq_l_0_False";
+    logical_value, 1, "LDTSPRrSeatHeatReq_l_1_True";
+  }
+  LDTSPRrSeatHeatLvlDsp_l {
+    logical_value, 0, "LDTSPRrSeatHeatLvlDsp_l_0_Off";
+    logical_value, 1, "LDTSPRrSeatHeatLvlDsp_l_1_Level1";
+    logical_value, 2, "LDTSPRrSeatHeatLvlDsp_l_2_Level2";
+    logical_value, 3, "LDTSPRrSeatHeatLvlDsp_l_3_Level3";
+  }
+  LDTSPSunShaReq_l {
+    logical_value, 0, "LDTSPSunShaReq_l_0_No_Request";
+    logical_value, 1, "LDTSPSunShaReq_l_1_Press_Auto_Open";
+    logical_value, 2, "LDTSPSunShaReq_l_2_Press_Auto_Close";
+    logical_value, 3, "LDTSPSunShaReq_l_3_Reserved1";
+    logical_value, 4, "LDTSPSunShaReq_l_4_Reserved2";
+    logical_value, 5, "LDTSPSunShaReq_l_5_Reserved3";
+    logical_value, 6, "LDTSPSunShaReq_l_6_Reserved4";
+    logical_value, 7, "LDTSPSunShaReq_l_7_Reserved5";
+  }
+  VehSideLghtSts_l_LHZCU {
+    logical_value, 0, "VehSideLghtSts_l_0_OFF";
+    logical_value, 1, "VehSideLghtSts_l_1_On";
+  }
+  LDTSPLockReq_l {
+    logical_value, 0, "LDTSPLockReq_l_0_Default";
+    logical_value, 1, "LDTSPLockReq_l_1_Unlock";
+    logical_value, 2, "LDTSPLockReq_l_2_Lock";
+    logical_value, 3, "LDTSPLockReq_l_3_Reserved";
+  }
+  LDTSPLockSta_l {
+    logical_value, 0, "LDTSPLockSta_l_0_Default";
+    logical_value, 1, "LDTSPLockSta_l_1_Unlock";
+    logical_value, 2, "LDTSPLockSta_l_2_Lock";
+    logical_value, 3, "LDTSPLockSta_l_3_Reserved";
+  }
+  LDTSPDiaLinError_l {
+    logical_value, 0, "LDTSPDiaLinError_l_0_False";
+    logical_value, 1, "LDTSPDiaLinError_l_1_True";
+  }
+  LDTSPDiaButStuError_l {
+    logical_value, 0, "LDTSPDiaButStuError_l_0_False";
+    logical_value, 1, "LDTSPDiaButStuError_l_1_True";
+  }
+  LDTSPDiaTouICError_l {
+    logical_value, 0, "LDTSPDiaTouICError_l_0_False";
+    logical_value, 1, "LDTSPDiaTouICError_l_1_True";
+  }
+  LDTSPDiaLCDICError_l {
+    logical_value, 0, "LDTSPDiaLCDICError_l_0_False";
+    logical_value, 1, "LDTSPDiaLCDICError_l_1_True";
+  }
+  LDTSPDiaDCDCError_l {
+    logical_value, 0, "LDTSPDiaDCDCError_l_0_Normal";
+    logical_value, 1, "LDTSPDiaDCDCError_l_1_Short_Power";
+    logical_value, 2, "LDTSPDiaDCDCError_l_2_Short_GND_Overload";
+    logical_value, 3, "LDTSPDiaDCDCError_l_3_Reserved";
+  }
+  LDTSPDiaPCBATemError_l {
+    logical_value, 0, "LDTSPDiaPCBATemError_l_0_False";
+    logical_value, 1, "LDTSPDiaPCBATemError_l_1_True";
+  }
+  SysPwrMd_l_LHZCU_LIN {
+    logical_value, 0, "SysPwrMd_l_LHZCU_LIN_0_Off";
+    logical_value, 1, "SysPwrMd_l_LHZCU_LIN_1_Accessory";
+    logical_value, 2, "SysPwrMd_l_LHZCU_LIN_2_Run";
+    logical_value, 3, "SysPwrMd_l_LHZCU_LIN_3_Crank_Request";
+  }
+  VehSpdAvgDrvnV_l_LHZCU {
+    logical_value, 0, "VehSpdAvgDrvnV_0_Valid";
+    logical_value, 1, "VehSpdAvgDrvnV_1_Invalid";
+  }
+  VehSpdAvgDrvn_l_LHZCU {
+    physical_value, 0, 32767, 0.015625, 0, "km/h";
+  }
+  LDTSPRrAUOnOffReq_l {
+    logical_value, 0, "LDTSPRrAUOnOffReq_l_0_No_Request_Unpress";
+    logical_value, 1, "LDTSPRrAUOnOffReq_l_1_Press";
+    logical_value, 2, "LDTSPRrAUOnOffReq_l_2_Reserved1";
+    logical_value, 3, "LDTSPRrAUOnOffReq_l_3_Reserved2";
+  }
+  LDTSPRrAUOnOffRes_l {
+    logical_value, 0, "LDTSPRrAUOnOffRes_l_0_Off";
+    logical_value, 1, "LDTSPRrAUOnOffRes_l_1_On";
+    logical_value, 2, "LDTSPRrAUOnOffRes_l_2_Reserved1";
+    logical_value, 3, "LDTSPRrAUOnOffRes_l_3_Reserved2";
+  }
+  DrvrSeatSideSptAdjtReq_l {
+    logical_value, 0, "DrvrSeatSideSptAdjtReq_l_0_No_request";
+    logical_value, 1, "DrvrSeatSideSptAdjtReq_l_1_inflate";
+    logical_value, 2, "DrvrSeatSideSptAdjtReq_l_2_deflate";
+  }
+  DrvrSeatLSideSptRclCmd_l {
+    logical_value, 255, "DrvrSeatLSideSptRclCmd_l_255_NoRequest";
+    physical_value, 0, 255, 1, 0, "";
+  }
+  DrvrSeatRSideSptRclCmd_l {
+    logical_value, 255, "DrvrSeatRSideSptRclCmd_l_255_NoRequest";
+    physical_value, 0, 255, 1, 0, "";
+  }
+  DrvrSeatBndngAdpvOnOffSts_l {
+    logical_value, 0, "DrvrSeatBndngAdpvOnOffSts_l_0_off";
+    logical_value, 1, "DrvrSeatBndngAdpvOnOffSts_l_1_Normal";
+    logical_value, 2, "DrvrSeatBndngAdpvOnOffSts_l_2_Sport";
+  }
+  DrvrSeatSideSptAdjtSts_l {
+    logical_value, 0, "DrvrSeatSideSptAdjtSts_l_0_No_request";
+    logical_value, 1, "DrvrSeatSideSptAdjtSts_l_1_inflate";
+    logical_value, 2, "DrvrSeatSideSptAdjtSts_l_2_deflate";
+  }
+  DrvrSeatLSideSptPrsSts_l {
+    logical_value, 255, "DrvrSeatLSideSptPrsSts_l_255_NoRequest";
+    physical_value, 0, 255, 1, 0, "";
+  }
+  DrvrSeatRSideSptPrsSts_l {
+    logical_value, 255, "DrvrSeatLSideSptPrsSts_l_255_NoRequest";
+    physical_value, 0, 255, 1, 0, "";
+  }
+  DrvrSeatBndngAdpvWkngSts_l {
+    logical_value, 0, "DrvrSeatBndngAdpvWkngSts_l_0_Inactive";
+    logical_value, 1, "DrvrSeatBndngAdpvWkngSts_l_1_Active_Normal";
+    logical_value, 2, "DrvrSeatBndngAdpvWkngSts_l_2_Active_Sportl";
+  }
+  StrgWhlAng_l_LHZCU {
+    logical_value, 65535, "StrgWhlAng_l_LHZCU_65535_ErrorMark";
+    physical_value, 0, 65535, 0.0625, -2048, "";
+  }
+  StrgWhlAngV_l_LHZCU {
+    logical_value, 0, "StrgWhlAngV_l_LHZCU_0_Valid";
+    logical_value, 1, "StrgWhlAngV_l_LHZCU_1_Invalid";
+  }
+  VSELatAcc_SDM_l_LHZCU {
+    physical_value, -2047, 2047, 0.015625, 0, "null";
+  }
+  VSELatAccV_SDM_l_LHZCU {
+    logical_value, 0, "VSELatAccV_SDM_l_LHZCU_0_Valid";
+    logical_value, 1, "VSELatAccV_SDM_l_LHZCU_1_Invalid";
+  }
+  DrvrSbltAtc_l_LHZCU {
+    logical_value, 0, "DrvrSbltAtc_l_LHZCU_0_False";
+    logical_value, 1, "DrvrSbltAtc_l_LHZCU_1_True";
+  }
+  DrvrSbltAtcV_l_LHZCU {
+    logical_value, 0, "DrvrSbltAtcV_l_LHZCU_0_Valid";
+    logical_value, 1, "DrvrSbltAtcV_l_LHZCU_1_Invalid";
+  }
+  TrShftLvrPos_l_LHZCU {
+    logical_value, 0, "TrShftLvrPos_l_LHZCU_0_Between_Ranges";
+    logical_value, 1, "TrShftLvrPos_l_LHZCU_1_Park_Range";
+    logical_value, 2, "TrShftLvrPos_l_LHZCU_2_Reverse_Range";
+    logical_value, 3, "TrShftLvrPos_l_LHZCU_3_Neutral_Range";
+    logical_value, 4, "TrShftLvrPos_l_LHZCU_4_Forward_Range_A";
+    logical_value, 5, "TrShftLvrPos_l_LHZCU_5_Forward_Range_B";
+    logical_value, 6, "TrShftLvrPos_l_LHZCU_6_Forward_Range_C";
+    logical_value, 7, "TrShftLvrPos_l_LHZCU_7_Forward_Range_D";
+    logical_value, 8, "TrShftLvrPos_l_LHZCU_8_Forward_Range_E";
+    logical_value, 9, "TrShftLvrPos_l_LHZCU_9_Forward_Range_F";
+    logical_value, 10, "TrShftLvrPos_l_LHZCU_10_Forward_Range_G";
+    logical_value, 11, "TrShftLvrPos_l_LHZCU_11_Forward_Range_H";
+    logical_value, 12, "TrShftLvrPos_l_LHZCU_12_reserved";
+    logical_value, 13, "TrShftLvrPos_l_LHZCU_13_reserved";
+    logical_value, 14, "TrShftLvrPos_l_LHZCU_14_reserved";
+    logical_value, 15, "TrShftLvrPos_l_LHZCU_15_Lever_Position_Unknown";
+  }
+  TrShftLvrPosV_l_LHZCU {
+    logical_value, 0, "TrShftLvrPosV_l_LHZCU_0_Valid";
+    logical_value, 1, "TrShftLvrPosV_l_LHZCU_1_Invalid";
+  }
+  KickSnsrlamp_I {
+    logical_value, 0, "KickSnsrlamp_I_0__OFF";
+    logical_value, 1, "KickSnsrlamp_I_1__ON";
+    logical_value, 2, "KickSnsrlamp_I_2__ForceOFF";
+    logical_value, 3, "KickSnsrlamp_I_3__Reversed";
+  }
+}
+
+Signal_representation {
+  AirbagDpl_l_LHZCU: AirbagDpl_l_LHZCU;
+  DrvrDetSts_l_LHZCU: DrvrDetSts_l_LHZCU;
+  DrvrDoorOpenSts_l_LHZCU: DrvrDoorOpenSts_l_LHZCU;
+  DrvrLumbrSptBkwdAdjtReq_l: DrvrLumbrSptBkwdAdjtReq_l;
+  DrvrLumbrSptBkwdAdjtSts_l: DrvrLumbrSptBkwdAdjtSts_l;
+  DrvrLumbrSptDwnwdAdjtReq_l: DrvrLumbrSptDwnwdAdjtReq_l;
+  DrvrLumbrSptDwnwdAdjtSts_l: DrvrLumbrSptDwnwdAdjtSts_l;
+  DrvrLumbrSptFwdAdjtReq_l: DrvrLumbrSptFwdAdjtReq_l;
+  DrvrLumbrSptFwdAdjtSts_l: DrvrLumbrSptFwdAdjtSts_l;
+  DrvrLumbrSptUpwdAdjtReq_l: DrvrLumbrSptUpwdAdjtReq_l;
+  DrvrLumbrSptUpwdAdjtSts_l: DrvrLumbrSptUpwdAdjtSts_l;
+  DrvrPhysicalKeySts_l: DrvrPhysicalKeySts_l;
+  DrvrSbltAtcV_l_LHZCU: DrvrSbltAtcV_l_LHZCU;
+  DrvrSbltAtc_l_LHZCU: DrvrSbltAtc_l_LHZCU;
+  DrvrSeatBndngAdpvOnOffSts_l: DrvrSeatBndngAdpvOnOffSts_l;
+  DrvrSeatBndngAdpvWkngSts_l: DrvrSeatBndngAdpvWkngSts_l;
+  DrvrSeatLSideSptPrsSts_l: DrvrSeatLSideSptPrsSts_l;
+  DrvrSeatLSideSptRclCmd_l: DrvrSeatLSideSptRclCmd_l;
+  DrvrSeatLumbrSptAPrsSts_l: DrvrSeatLumbrSptAPrsSts_l;
+  DrvrSeatLumbrSptARclCmd_l: DrvrSeatLumbrSptARclCmd_l;
+  DrvrSeatLumbrSptBPrsSts_l: DrvrSeatLumbrSptBPrsSts_l;
+  DrvrSeatLumbrSptBRclCmd_l: DrvrSeatLumbrSptBRclCmd_l;
+  DrvrSeatMasgTimeReq_l: DrvrSeatMasgTimeReq_l;
+  DrvrSeatMasgTimeSts_l: DrvrSeatMasgTimeSts_l;
+  DrvrSeatMsagIntstReq_l: DrvrSeatMsagIntstReq_l;
+  DrvrSeatMsagIntstSts_l: DrvrSeatMsagIntstSts_l;
+  DrvrSeatMsagMdReq_l: DrvrSeatMsagMdReq_l;
+  DrvrSeatMsagMdSts_l: DrvrSeatMsagMdSts_l;
+  DrvrSeatMsagModuFlt_l: DrvrSeatMsagModuFlt_l;
+  DrvrSeatMsagOnOffReq_l: DrvrSeatMsagOnOffReq_l;
+  DrvrSeatMsagOnOffSts_l: DrvrSeatMsagOnOffSts_l;
+  DrvrSeatMsagPrtReq_l: DrvrSeatMsagPrtReq_l;
+  DrvrSeatMsagPrtSts_l: DrvrSeatMsagPrtSts_l;
+  DrvrSeatMsagSwSts_SW_l: DrvrSeatMsagSwSts_SW_l;
+  DrvrSeatRSideSptPrsSts_l: DrvrSeatRSideSptPrsSts_l;
+  DrvrSeatRSideSptRclCmd_l: DrvrSeatRSideSptRclCmd_l;
+  DrvrSeatSideSptAdjtReq_l: DrvrSeatSideSptAdjtReq_l;
+  DrvrSeatSideSptAdjtSts_l: DrvrSeatSideSptAdjtSts_l;
+  DrvrSeatSptSpRclCmd_l: DrvrSeatSptSpRclCmd_l;
+  DrvrSeatTiltAssiSwReq_l: DrvrSeatTiltAssiSwReq_l;
+  EPTRdy_l_LHZCU: EPTRdy_l_LHZCU;
+  FwdLkngAmbtLghtLvlLIN8_l: FwdLkngAmbtLghtLvlLIN8_l;
+  KickSnsrDetnEnb_l: KickSnsrDetnEnb_l;
+  KickSnsrDfct_l: KickSnsrDfct_l;
+  KickSnsrEleDfct_l: KickSnsrEleDfct_l;
+  KickSnsrKickDetnSts_l: KickSnsrKickDetnSts_l;
+  KickSnsrLINRespErr_l: KickSnsrLINRespErr_l;
+  KickSnsrOvrvltg_l: KickSnsrOvrvltg_l;
+  KickSnsrPlayProtn_l: KickSnsrPlayProtn_l;
+  KickSnsrSts_l: KickSnsrSts_l;
+  KickSnsrUndrvltg_l: KickSnsrUndrvltg_l;
+  KickSnsrlamp_I: KickSnsrlamp_I;
+  LDTSPDiaButStuError_l: LDTSPDiaButStuError_l;
+  LDTSPDiaDCDCError_l: LDTSPDiaDCDCError_l;
+  LDTSPDiaLCDICError_l: LDTSPDiaLCDICError_l;
+  LDTSPDiaLinError_l: LDTSPDiaLinError_l;
+  LDTSPDiaPCBATemError_l: LDTSPDiaPCBATemError_l;
+  LDTSPDiaTouICError_l: LDTSPDiaTouICError_l;
+  LDTSPLockReq_l: LDTSPLockReq_l;
+  LDTSPLockSta_l: LDTSPLockSta_l;
+  LDTSPRrACBloLvlDsp_l: LDTSPRrACBloLvlDsp_l;
+  LDTSPRrACBloLvlIncReq_l: LDTSPRrACBloLvlIncReq_l;
+  LDTSPRrACBloLvlRedReq_l: LDTSPRrACBloLvlRedReq_l;
+  LDTSPRrACBloModChaDsp_l: LDTSPRrACBloModChaDsp_l;
+  LDTSPRrACBloModChaReq_l: LDTSPRrACBloModChaReq_l;
+  LDTSPRrACOnOffReq_l: LDTSPRrACOnOffReq_l;
+  LDTSPRrACOnOffRes_l: LDTSPRrACOnOffRes_l;
+  LDTSPRrACTemDsp_l: LDTSPRrACTemDsp_l;
+  LDTSPRrACTemIncReq_l: LDTSPRrACTemIncReq_l;
+  LDTSPRrACTemRedReq_l: LDTSPRrACTemRedReq_l;
+  LDTSPRrAUOnOffReq_l: LDTSPRrAUOnOffReq_l;
+  LDTSPRrAUOnOffRes_l: LDTSPRrAUOnOffRes_l;
+  LDTSPRrSeatHeatLvlDsp_l: LDTSPRrSeatHeatLvlDsp_l;
+  LDTSPRrSeatHeatReq_l: LDTSPRrSeatHeatReq_l;
+  LDTSPRrSeatVenLvlDsp_l: LDTSPRrSeatVenLvlDsp_l;
+  LDTSPRrSeatVenReq_l: LDTSPRrSeatVenReq_l;
+  LDTSPSunShaReq_l: LDTSPSunShaReq_l;
+  StrgWhlAngV_l_LHZCU: StrgWhlAngV_l_LHZCU;
+  StrgWhlAng_l_LHZCU: StrgWhlAng_l_LHZCU;
+  SysPwrMd_l_LHZCU_LIN: SysPwrMd_l_LHZCU_LIN;
+  TrShftLvrPosV_l_LHZCU: TrShftLvrPosV_l_LHZCU;
+  TrShftLvrPos_l_LHZCU: TrShftLvrPos_l_LHZCU;
+  UsgMdV_l_LHZCU: UsgMdV_l_LHZCU;
+  UsgMd_l_LHZCU: UsgMd_l_LHZCU;
+  VSELatAccV_SDM_l_LHZCU: VSELatAccV_SDM_l_LHZCU;
+  VSELatAcc_SDM_l_LHZCU: VSELatAcc_SDM_l_LHZCU;
+  VehLckSts_l_LHZCU: VehLckSts_l_LHZCU;
+  VehLdShedLvl_l_LHZCU: VehLdShedLvl_l_LHZCU;
+  VehMdV_l_LHZCU: VehMdV_l_LHZCU;
+  VehMd_l_LHZCU: VehMd_l_LHZCU;
+  VehSideLghtSts_l_LHZCU: VehSideLghtSts_l_LHZCU;
+  VehSpdAvgDrvnV_l_LHZCU: VehSpdAvgDrvnV_l_LHZCU;
+  VehSpdAvgDrvn_l_LHZCU: VehSpdAvgDrvn_l_LHZCU;
+}
+

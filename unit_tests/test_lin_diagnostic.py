@@ -219,6 +219,46 @@ def test_wait_for_final_response_times_out_after_pending_without_resend():
     assert bus.drains == 1
 
 
+def test_run_steps_waits_for_final_positive_response_after_pending():
+    """Wait for a positive JSON-step response without retransmitting.
+
+    Args: None.
+    Returns: None; the fake transport verifies the final response and one TX.
+    Author: Kawhi.He.
+    """
+    bus = Bus([frames(b"\x7F\x31\x78") + frames(b"\x71\x01\xF0\x00")])
+    steps = [{
+        "name": "routine start",
+        "request_hex": "31 01 F0 00",
+        "expect": {"mode": "exact", "value_hex": "71 01 F0 00"},
+    }]
+
+    assert run_steps(bus, steps) == {}
+    assert bus.tx == [bytes.fromhex("6F 04 31 01 F0 00 FF FF")]
+    assert bus.drains == 1
+
+
+@pytest.mark.parametrize("expected", ["7F 31 78", "7F 31 22"])
+def test_run_steps_preserves_expected_negative_first_response(expected):
+    """Do not consume expected negative responses while waiting.
+
+    Args: expected: Expected literal negative response.
+    Returns: None; the fake transport verifies the first response is matched.
+    Author: Kawhi.He.
+    """
+    first_response = bytes.fromhex(expected)
+    bus = Bus([frames(first_response) + frames(b"\x71\x01\xF0\x00")])
+    steps = [{
+        "name": "expected negative response",
+        "request_hex": "31 01 F0 00",
+        "expect": {"mode": "exact", "value_hex": expected},
+    }]
+
+    assert run_steps(bus, steps) == {}
+    assert bus.tx == [bytes.fromhex("6F 04 31 01 F0 00 FF FF")]
+    assert bus.drains == 1
+
+
 def test_zero_read_result_and_wrong_nad_are_polled_without_resend():
     """Poll only RX. Args: None. Returns: None. Author: Kawhi.He."""
     bus = Bus([[ToomossError("LIN_EX_MasterRead", 0)]

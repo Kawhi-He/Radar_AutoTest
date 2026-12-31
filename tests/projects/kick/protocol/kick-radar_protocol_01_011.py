@@ -46,6 +46,7 @@ def test(lin_bus):
     print("Step: 2 - Read supply voltage DID F004 in default state")
     resp_default = lin.exchange(
         lin_bus, voltage_did_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         resp_default, voltage_positive_prefix, mode="prefix",
@@ -58,6 +59,7 @@ def test(lin_bus):
     print("Step: 3 - Enter customer mode with 10 01")
     resp_customer_entry = lin.exchange(
         lin_bus, customer_mode_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         resp_customer_entry, customer_mode_expected, mode="exact",
@@ -68,6 +70,7 @@ def test(lin_bus):
     print("Step: 4 - Read supply voltage DID F004 in customer mode")
     resp_customer_volt = lin.exchange(
         lin_bus, voltage_did_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         resp_customer_volt, voltage_positive_prefix, mode="prefix",
@@ -80,6 +83,7 @@ def test(lin_bus):
     print("WARNING: this is a state-changing mode entry; risk reviewed by operator")
     resp_darkbox_entry = lin.exchange(
         lin_bus, darkbox_mode_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         resp_darkbox_entry, darkbox_mode_expected, mode="exact",
@@ -90,6 +94,7 @@ def test(lin_bus):
     print("Step: 6 - Read supply voltage DID F004 in dark-box calibration mode")
     resp_darkbox_volt = lin.exchange(
         lin_bus, voltage_did_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         resp_darkbox_volt, voltage_positive_prefix, mode="prefix",

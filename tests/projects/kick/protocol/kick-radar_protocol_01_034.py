@@ -50,6 +50,7 @@ def test(lin_bus):
     print("Step: 3 - Send UDS read request 22 F1 89 and verify positive response")
     response = lin.exchange(
         lin_bus, did_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         response, expected_prefix, mode="prefix",

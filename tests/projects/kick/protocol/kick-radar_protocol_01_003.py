@@ -59,6 +59,7 @@ def test(lin_bus):
         print("Step: 2 - Enter FCT mode using custom 10 62 52 24 64 59 request")
         fct_resp = lin.exchange(
             lin_bus, fct_request, nad=nad, timeout_s=timeout_s,
+            wait_for_final_response=True,
         )
         asserts.assert_response(
             fct_resp, fct_expected_prefix, mode="prefix",
@@ -71,6 +72,7 @@ def test(lin_bus):
         print("Step: 3 - Read SN before write; expect prefix 62 F1")
         read_before_resp = lin.exchange(
             lin_bus, sn_read_request, nad=nad, timeout_s=timeout_s,
+            wait_for_final_response=True,
         )
         asserts.assert_response(
             read_before_resp, sn_read_expected_prefix, mode="prefix",
@@ -84,6 +86,7 @@ def test(lin_bus):
         write_random_resp = lin.exchange(
             lin_bus, bytes.fromhex("2E F1 00") + random_sn,
             nad=nad, timeout_s=timeout_s,
+            wait_for_final_response=True,
         )
         asserts.assert_response(
             write_random_resp, sn_write_positive_response, mode="exact",
@@ -97,6 +100,7 @@ def test(lin_bus):
         write_default_resp = lin.exchange(
             lin_bus, bytes.fromhex("2E F1 00") + default_sn,
             nad=nad, timeout_s=timeout_s,
+            wait_for_final_response=True,
         )
         asserts.assert_response(
             write_default_resp, sn_write_positive_response, mode="exact",
@@ -113,6 +117,7 @@ def test(lin_bus):
                 restore_resp = lin.exchange(
                     lin_bus, bytes.fromhex("2E F1 00") + default_sn,
                     nad=nad, timeout_s=timeout_s,
+                    wait_for_final_response=True,
                 )
                 asserts.assert_response(
                     restore_resp, sn_write_positive_response, mode="exact",

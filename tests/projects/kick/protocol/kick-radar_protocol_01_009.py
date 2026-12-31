@@ -47,6 +47,7 @@ def test(lin_bus):
     print(f"Request UDS HEX: {fct_request.hex(' ').upper()}")
     response = lin.exchange(
         lin_bus, fct_request, nad=nad, timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     asserts.assert_response(
         response, expected_prefix, mode="prefix",

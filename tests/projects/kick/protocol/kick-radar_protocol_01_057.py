@@ -49,6 +49,7 @@ def test(lin_bus):
         bytes.fromhex(request_hex),
         nad=nad,
         timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
     print(f"Request UDS HEX: {request_hex}")
     print(f"Response UDS HEX: {response.hex(' ').upper()}")

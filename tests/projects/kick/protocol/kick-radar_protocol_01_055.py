@@ -45,6 +45,7 @@ def test(lin_bus):
         bytes.fromhex("22 F1 93"),
         nad=nad,
         timeout_s=timeout_s,
+        wait_for_final_response=True,
     )
 
     print("Step: 3 - Verify positive response starts with 62 F1 93")
